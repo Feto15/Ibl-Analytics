@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { resolveGamePhaseParam, resolveSeasonParam } from "@/lib/server-utils";
 import { idParam } from "@/lib/params";
-import { playerDetailDb, shotsDb } from "@/lib/db";
+import { playerDetailDb, playerCompareDb, shotsDb } from "@/lib/db";
 import { PlayerDetailClient } from "./player-detail-client";
 
 export async function generateMetadata({
@@ -43,11 +43,14 @@ export default async function PlayerDetailPage({
   const profile = await playerDetailDb.getPlayerProfile(parsed.data, season, phase);
   if (!profile) notFound();
 
-  const [games, splits, plusMinus, shots] = await Promise.all([
+  const [games, splits, plusMinus, shots, compareStats, shotDistributions, gameTrends] = await Promise.all([
     playerDetailDb.getPlayerGameStats(parsed.data, season, 50, phase),
     playerDetailDb.getPlayerSplits(parsed.data, season, phase),
     playerDetailDb.getPlayerPlusMinus(parsed.data, season, 30, phase),
     shotsDb.getShots({ playerId: parsed.data, season, phase, limit: 1500 }),
+    playerCompareDb.getPlayersComparison([parsed.data], { season, phase }),
+    playerCompareDb.getPlayerShotDistributions([parsed.data], { season, phase }),
+    playerCompareDb.getPlayerRecentTrends([parsed.data], { season, phase, limit: 10 }),
   ]);
 
   return (
@@ -58,6 +61,9 @@ export default async function PlayerDetailPage({
         splits={splits}
         plusMinus={plusMinus}
         shots={shots}
+        compareStat={compareStats[0] ?? null}
+        shotDistributions={shotDistributions}
+        gameTrends={gameTrends}
         currentSeason={season}
         currentTeam={teamId}
         phase={phase}

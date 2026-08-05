@@ -4,6 +4,8 @@ import { playersQuerySchema } from "@/lib/params";
 import { PlayersClient } from "./players-client";
 import type { GamePhase } from "@/lib/game-phase";
 
+import { PlayerNavTabs } from "@/components/players/player-nav-tabs";
+
 export const metadata = { title: "Players | IBL Analytics" };
 
 export default async function PlayersPage({
@@ -39,6 +41,7 @@ export default async function PlayersPage({
 
   return (
     <div className="p-6">
+      <PlayerNavTabs />
       <PlayersClient
         data={data.rows}
         pagination={data.pagination}

@@ -53,6 +53,7 @@ export async function run<T extends Record<string, unknown>[] = Record<string, u
     const detail =
       err instanceof Error ? err.message.split("\n")[0].slice(0, 160) : "unknown";
     console.error("[db] query failed:", detail);
+    console.error("[db] full error cause:", err);
     throw new DataError("Gagal memuat data dari database.", err);
   }
 }

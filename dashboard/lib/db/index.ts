@@ -15,5 +15,7 @@ export * as teamDetailDb from "./queries/team-detail";
 export * as teamDetailLoaderDb from "./queries/team-detail-loader";
 export * as playerDetailDb from "./queries/player-detail";
 export * as playersListDb from "./queries/players-list";
+export * as playerCompareDb from "./queries/player-compare";
 export * as gameDetailDb from "./queries/game-detail-loader";
 export * from "./player-identity";
+

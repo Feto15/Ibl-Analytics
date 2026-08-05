@@ -7,6 +7,7 @@ import {
   CalendarRange,
   Shield,
   Users,
+  GitCompare,
   UsersRound,
   ClipboardCheck,
   Trophy,
@@ -28,6 +29,7 @@ const nav = [
   { title: "Games", href: "/games", icon: CalendarRange },
   { title: "Teams", href: "/teams", icon: Shield },
   { title: "Players", href: "/players", icon: Users },
+  { title: "Compare Players", href: "/players/compare", icon: GitCompare },
   { title: "Lineups", href: "/lineups", icon: UsersRound },
   { title: "Data Review", href: "/review", icon: ClipboardCheck },
 ];
@@ -57,6 +59,8 @@ export function AppSidebar() {
                 const active =
                   item.href === "/"
                     ? pathname === "/"
+                    : item.href === "/players"
+                    ? pathname === "/players"
                     : pathname.startsWith(item.href);
                 return (
                   <SidebarMenuItem key={item.href}>
