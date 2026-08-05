@@ -5,6 +5,7 @@ from ibl_extract.core import (
     canonicalize_play_by_play_reports,
     classify,
     path_metadata,
+    select_final_box_scores,
 )
 from ibl_extract.parsers import play_by_play, player_evaluation, stats_line
 from ibl_extract.shot_detection import detect_markers, validation_record
@@ -119,12 +120,75 @@ class CoreTest(unittest.TestCase):
         full = classify(Path("FIBA Box Score DUB vs SWS FULL GAME.pdf"))
         implicit_final = classify(Path("FIBA Box Score BHB vs HTJ 15 March.pdf"))
         compact_overtime = classify(Path("FIBA Box Score SMP vs RSB OT1.pdf"))
+        halftime = classify(Path("FIBA Box Score SMP vs KBS HALF.pdf"))
 
         self.assertEqual(compact["report_period"], 4)
         self.assertEqual(full["report_period"], 4)
         self.assertEqual(full["report_scope"], "full")
         self.assertEqual(implicit_final["report_period"], 4)
         self.assertEqual(compact_overtime["report_period"], 5)
+        self.assertEqual(halftime["report_period"], None)
+        self.assertEqual(halftime["report_scope"], "half")
+
+    def test_final_box_score_selection_excludes_halftime(self):
+        half = {
+            "report_type": "box_score",
+            "report_period": 4,
+            "report_scope": "half",
+            "parse_status": "parsed",
+            "team_stats": [{"points": 40}, {"points": 36}],
+            "source_path": "/game/FIBA Box Score AAA vs BBB HALF.pdf",
+            "game": {"source_game_key": "game-a", "period_scores": []},
+        }
+        final = {
+            "report_type": "box_score",
+            "report_period": 4,
+            "report_scope": None,
+            "parse_status": "parsed",
+            "team_stats": [{"points": 80}, {"points": 74}],
+            "source_path": "/game/FIBA Box Score AAA vs BBB Q4.pdf",
+            "game": {"source_game_key": "game-a", "period_scores": [1, 2, 3, 4]},
+        }
+
+        selected = select_final_box_scores([half, final])
+
+        self.assertIs(selected["game-a"], final)
+
+    def test_final_box_score_selection_does_not_promote_q4_for_overtime(self):
+        q4 = {
+            "report_type": "box_score",
+            "report_period": 4,
+            "report_scope": None,
+            "parse_status": "parsed",
+            "team_stats": [{"points": 70}, {"points": 70}],
+            "source_filename": "FIBA Box Score AAA vs BBB Q4.pdf",
+            "game": {"source_game_key": "game-ot"},
+        }
+        overtime = {
+            "report_type": "box_score",
+            "report_period": None,
+            "report_scope": None,
+            "parse_status": "raw_only",
+            "team_stats": [],
+            "source_filename": "FIBA Box Score AAA vs BBB OT1.pdf",
+            "game": {"source_game_key": "game-ot"},
+        }
+
+        selected = select_final_box_scores([q4, overtime])
+
+        self.assertNotIn("game-ot", selected)
+
+    def test_final_box_score_selection_requires_final_period(self):
+        incomplete = {
+            "report_type": "box_score",
+            "report_period": None,
+            "report_scope": None,
+            "parse_status": "parsed",
+            "team_stats": [{"points": 40}, {"points": 36}],
+            "game": {"source_game_key": "game-incomplete"},
+        }
+
+        self.assertEqual(select_final_box_scores([incomplete]), {})
 
     def test_stats(self):
         result = stats_line(

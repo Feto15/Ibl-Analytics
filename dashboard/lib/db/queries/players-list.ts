@@ -90,7 +90,7 @@ export async function getPlayers(
       with filtered as (
         select
           ${canonicalPlayerIdExpression(sql`pgs.player_id`)} as player_id,
-          pgs.team_id,
+          ${canonicalTeamIdExpression(sql`pgs.team_id`, sql`g.season_year`)} as team_id,
           pgs.game_id,
           pgs.minutes_seconds,
           pgs.points,
@@ -149,7 +149,7 @@ export async function getPlayers(
         agg.ts
       from agg
       join players p on p.player_id = agg.player_id
-      left join teams t on t.team_id = ${canonicalTeamIdExpression(sql`agg.team_id`)}
+      left join teams t on t.team_id = agg.team_id
       order by ${orderBy}
       limit ${opts.pageSize} offset ${offset}
     `
