@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from ibl_extract.core import normalize_name
+from ibl_extract.core import normalize_name, select_final_box_scores
 
 
 STAT_FIELDS = (
@@ -45,13 +45,34 @@ def read_jsonl(path: Path | None) -> list[dict[str, Any]]:
 def canonical_games(
     manifest: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    result = {}
+    # Prefer the same complete final report used for team stats. This prevents
+    # a halftime header with a larger intermediate score from becoming the
+    # game's canonical final score.
+    result = {
+        key: (0, report.get("game") or {})
+        for key, report in select_final_box_scores(manifest).items()
+    }
+    games_with_non_half_report = {
+        (report.get("game") or {}).get("source_game_key")
+        for report in manifest
+        if report.get("report_scope") != "half"
+    }
     for report in manifest:
         game = report.get("game") or {}
         key = game.get("source_game_key")
-        if not key:
+        if not key or key in result:
             continue
+        # Keep a HALF-only game discoverable, but never persist its interim
+        # score as the final result when no complete box score exists.
+        if key not in games_with_non_half_report:
+            game = {
+                **game,
+                "home_score": None,
+                "away_score": None,
+                "period_scores": [],
+            }
         rank = (
+            int(report.get("report_scope") != "half"),
             len(game.get("period_scores") or []),
             int(game.get("home_score") or 0)
             + int(game.get("away_score") or 0),
@@ -122,12 +143,16 @@ def build_review_validations(
         )
         validations.append(row)
 
-    if not team_metrics:
-        return validations
-
     metric_counts = Counter(
         row.get("source_game_key") for row in team_metrics
     )
+    metric_team_codes: dict[str, set[str]] = {}
+    for row in team_metrics:
+        game_key = row.get("source_game_key")
+        team_code = row.get("team_code")
+        if game_key and team_code:
+            metric_team_codes.setdefault(str(game_key), set()).add(str(team_code))
+
     reports_by_game: dict[str, list[dict[str, Any]]] = {}
     for report in manifest:
         game_key = (report.get("game") or {}).get("source_game_key")
@@ -139,12 +164,27 @@ def build_review_validations(
             reports,
             key=lambda report: (
                 report.get("report_type") == "box_score",
+                report.get("report_scope") != "half",
                 int(report.get("report_period") or 0),
                 len(report.get("team_stats") or []),
                 str(report.get("source_path") or ""),
             ),
         )
-        available = metric_counts[game_key] >= 2
+        game = source.get("game") or {}
+        expected_team_codes = {
+            code
+            for code in (
+                game.get("home_team_code"),
+                game.get("away_team_code"),
+            )
+            if code
+        }
+        observed_team_codes = metric_team_codes.get(game_key, set())
+        available = (
+            expected_team_codes <= observed_team_codes
+            if len(expected_team_codes) == 2
+            else metric_counts[game_key] >= 2
+        )
         validations.append(
             {
                 "source_path": source.get("source_path"),
@@ -875,19 +915,16 @@ def import_data(
         cursor, "select source_sha256, report_id from reports"
     )
 
-    final_boxes = {}
-    for report in manifest:
-        if (
-            report.get("report_type") == "box_score"
-            and report.get("parse_status") == "parsed"
-            and len(report.get("team_stats") or []) == 2
-        ):
-            key = report["game"]["source_game_key"]
-            current = final_boxes.get(key)
-            if current is None or int(
-                report.get("report_period") or 0
-            ) > int(current.get("report_period") or 0):
-                final_boxes[key] = report
+    final_boxes = select_final_box_scores(manifest)
+
+    # Remove previously derived values for the input scope first. This keeps
+    # an incomplete/new metric file from leaving stale ratings in Neon.
+    metric_game_ids = [game_ids[key] for key in games if key in game_ids]
+    if metric_game_ids:
+        cursor.execute(
+            "delete from team_game_metrics where game_id = any(%s)",
+            (metric_game_ids,),
+        )
 
     team_metric_map = {
         (row["source_game_key"], row["team_code"]): row
@@ -908,7 +945,6 @@ def import_data(
                     report["game"]["away_team_code"],
                 ),
                 report["team_stats"],
-                strict=True,
             )
         ]
         for stats in canonical_stats:

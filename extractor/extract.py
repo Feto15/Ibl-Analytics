@@ -29,6 +29,43 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def load_resume_records(
+    raw_dir: Path,
+    pdfs: list[Path],
+    reprocess_hashes: set[str],
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Load only checkpoints that still match the source and parser version."""
+    current_sources = {str(path): path for path in pdfs}
+    current_hashes: dict[str, str] = {}
+    records: list[dict[str, Any]] = []
+    existing_paths: set[str] = set()
+    for raw_path in raw_dir.glob("*.json"):
+        try:
+            record = json.loads(raw_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        source_path = record.get("source_path")
+        if not source_path or record.get("source_sha256") in reprocess_hashes:
+            continue
+
+        current_source = current_sources.get(source_path)
+        # A removed source must not survive a resumed manifest. A parser
+        # upgrade or changed PDF also invalidates the checkpoint; the current
+        # source will be picked up by the normal extraction queue.
+        if current_source is None:
+            continue
+        if record.get("extractor_version") != __version__:
+            continue
+        if source_path not in current_hashes:
+            current_hashes[source_path] = sha256(current_source)
+        if record.get("source_sha256") != current_hashes[source_path]:
+            continue
+
+        existing_paths.add(source_path)
+        records.append({key: value for key, value in record.items() if key != "pages"})
+    return records, existing_paths
+
+
 def extract(path: Path) -> dict[str, Any]:
     pages = []
     with pdfplumber.open(path) as pdf:
@@ -45,7 +82,11 @@ def extract(path: Path) -> dict[str, Any]:
     players = player_evaluation(text) if report_type == "player_evaluation" else []
     totals = (
         team_totals(text)
-        if report_type == "box_score" and kind["report_period"] in (4, 5)
+        if (
+            report_type == "box_score"
+            and kind["report_scope"] != "half"
+            and kind["report_period"] in (4, 5)
+        )
         else []
     )
     events = play_by_play(text) if report_type == "play_by_play" else []
@@ -95,18 +136,9 @@ def main() -> int:
     existing_paths = set()
     reprocess_hashes = set(args.reprocess_sha)
     if args.resume:
-        for raw_path in raw_dir.glob("*.json"):
-            try:
-                record = json.loads(raw_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            source_path = record.get("source_path")
-            if not source_path:
-                continue
-            if record.get("source_sha256") in reprocess_hashes:
-                continue
-            existing_paths.add(source_path)
-            records.append({key: value for key, value in record.items() if key != "pages"})
+        records, existing_paths = load_resume_records(
+            raw_dir, pdfs, reprocess_hashes
+        )
         if existing_paths:
             print(f"resume: using {len(existing_paths)} existing raw reports", file=sys.stderr)
 

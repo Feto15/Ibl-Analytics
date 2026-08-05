@@ -22,6 +22,7 @@ import {
   getPlayerCategory,
   playerIdMatches,
 } from "../player-identity";
+import { canonicalTeamIdExpression } from "../team-identity";
 
 export async function getPlayerProfile(
   playerId: number,
@@ -48,17 +49,19 @@ export async function getPlayerProfile(
     age: unknown;
   }[]>(
     sql`
-      select distinct on (gr.team_id)
-        gr.team_id::int as team_id, t.code as team_code, t.name as team_name,
+      select
+        ${canonicalTeamIdExpression(sql`gr.team_id`, sql`g.season_year`)}::int as team_id,
+        t.code as team_code, t.name as team_name,
         gr.jersey_no, gr.position,
         gr.height_cm::int as height_cm, gr.age::int as age
       from game_rosters gr
-      join teams t on t.team_id = gr.team_id
       join games g on g.game_id = gr.game_id
+      join teams t on t.team_id = ${canonicalTeamIdExpression(sql`gr.team_id`, sql`g.season_year`)}
       where ${playerIdMatches(sql`gr.player_id`, canonicalId)}
       ${season !== undefined ? sql`and g.season_year = ${season}` : sql``}
       and ${gamePhaseCondition(sql`g.source_game_key`, phase)}
-      order by gr.team_id, g.game_date desc
+      order by g.game_date desc nulls last, g.game_id desc
+      limit 1
     `
   );
   const stats = await run<{
@@ -403,6 +406,7 @@ export async function getPlayerRanks(
         agg.plus_minus
       from agg
       join players p on p.player_id = agg.player_id
+      order by agg.player_id
     `
   );
 
@@ -425,10 +429,14 @@ export async function getPlayerRanks(
   if (!target) return {};
 
   const calcRank = (key: "ppg" | "rpg" | "apg" | "pm" | "mpg"): MetricRankInfo => {
-    const overallSorted = [...parsed].sort((a, b) => b[key] - a[key]);
+    const overallSorted = [...parsed].sort(
+      (a, b) => b[key] - a[key] || a.playerId - b.playerId
+    );
     const categorySorted = overallSorted.filter((p) => p.category === target.category);
-    const overallRank = overallSorted.findIndex((p) => p.playerId === canonicalId) + 1;
-    const categoryRank = categorySorted.findIndex((p) => p.playerId === canonicalId) + 1;
+    const overallRank =
+      1 + overallSorted.filter((p) => p[key] > target[key]).length;
+    const categoryRank =
+      1 + categorySorted.filter((p) => p[key] > target[key]).length;
     return {
       overallRank: overallRank > 0 ? overallRank : 0,
       categoryRank: categoryRank > 0 ? categoryRank : 0,

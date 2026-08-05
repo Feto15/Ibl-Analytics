@@ -46,13 +46,85 @@ def classify(path: Path) -> dict[str, Any]:
         scope = "half"
     elif re.search(r"\b(full|ft|fulltime|full time)\b", name):
         scope = "full"
-    if report_type == "box_score" and period is None:
+    # A halftime report is a partial box score. Keep its period unset so it
+    # cannot be mistaken for the final Q4 report by downstream consumers.
+    if report_type == "box_score" and period is None and scope != "half":
         period = 4
     return {
         "report_type": report_type,
         "report_period": period,
         "report_scope": scope,
     }
+
+
+def final_box_score_rank(
+    report: dict[str, Any],
+) -> tuple[int, int, int, int, str] | None:
+    """Return a deterministic priority for a complete final box score."""
+    period = int(report.get("report_period") or 0)
+    if (
+        report.get("report_type") != "box_score"
+        or report.get("parse_status") != "parsed"
+        or report.get("report_scope") == "half"
+        or period not in (4, 5)
+        or len(report.get("team_stats") or []) != 2
+    ):
+        return None
+    game = report.get("game") or {}
+    return (
+        period,
+        int(report.get("report_scope") == "full"),
+        len(game.get("period_scores") or []),
+        len(report.get("team_stats") or []),
+        str(report.get("source_path") or ""),
+    )
+
+
+def _has_overtime_marker(report: dict[str, Any]) -> bool:
+    if int(report.get("report_period") or 0) >= 5:
+        return True
+    filename = str(report.get("source_filename") or report.get("source_path") or "")
+    return bool(re.search(r"\bot\s*\d*\b", filename, re.I))
+
+
+def select_final_box_scores(
+    reports: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Select one complete final box score per game.
+
+    If an overtime report exists, a parsed Q4 report is not a valid final. A
+    parsed OT report or explicitly full report must be available instead.
+    """
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for report in reports:
+        game_key = (report.get("game") or {}).get("source_game_key")
+        if game_key:
+            grouped[str(game_key)].append(report)
+
+    selected: dict[str, dict[str, Any]] = {}
+    for game_key, game_reports in grouped.items():
+        candidates = [
+            report
+            for report in game_reports
+            if final_box_score_rank(report) is not None
+        ]
+        if any(_has_overtime_marker(report) for report in game_reports):
+            overtime_candidates = [
+                report
+                for report in candidates
+                if int(report.get("report_period") or 0) >= 5
+                or report.get("report_scope") == "full"
+            ]
+            if not overtime_candidates:
+                continue
+            candidates = overtime_candidates
+        if not candidates:
+            continue
+        selected[game_key] = max(
+            candidates,
+            key=lambda report: final_box_score_rank(report) or (0, 0, 0, 0, ""),
+        )
+    return selected
 
 
 def normalize_name(value: str) -> str:

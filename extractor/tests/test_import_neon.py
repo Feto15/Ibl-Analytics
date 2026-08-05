@@ -2,12 +2,76 @@ import unittest
 
 from import_neon import (
     build_review_validations,
+    canonical_games,
     prepare_advanced_rows,
     validation_report_scope,
 )
 
 
 class ImportNeonTest(unittest.TestCase):
+    def test_canonical_game_prefers_final_box_score_over_halftime_header(self):
+        manifest = [
+            {
+                "source_path": "/game/box-half.pdf",
+                "source_sha256": "half",
+                "report_type": "box_score",
+                "report_period": None,
+                "report_scope": "half",
+                "parse_status": "raw_only",
+                "team_stats": [],
+                "game": {
+                    "source_game_key": "game-a",
+                    "home_score": 96,
+                    "away_score": 97,
+                },
+            },
+            {
+                "source_path": "/game/box-q4.pdf",
+                "source_sha256": "q4",
+                "report_type": "box_score",
+                "report_period": 4,
+                "report_scope": None,
+                "parse_status": "parsed",
+                "team_stats": [{}, {}],
+                "game": {
+                    "source_game_key": "game-a",
+                    "home_score": 96,
+                    "away_score": 95,
+                },
+            },
+        ]
+
+        games = canonical_games(manifest)
+
+        self.assertEqual((games["game-a"]["home_score"], games["game-a"]["away_score"]), (96, 95))
+
+    def test_canonical_game_does_not_persist_half_score_without_final(self):
+        manifest = [
+            {
+                "source_path": "/game/box-half.pdf",
+                "source_sha256": "half-only",
+                "report_type": "box_score",
+                "report_period": None,
+                "report_scope": "half",
+                "parse_status": "raw_only",
+                "team_stats": [],
+                "game": {
+                    "source_game_key": "game-half-only",
+                    "home_team_code": "AAA",
+                    "away_team_code": "BBB",
+                    "home_score": 40,
+                    "away_score": 36,
+                    "period_scores": [{"period_no": 1}],
+                },
+            }
+        ]
+
+        games = canonical_games(manifest)
+
+        self.assertIsNone(games["game-half-only"]["home_score"])
+        self.assertIsNone(games["game-half-only"]["away_score"])
+        self.assertEqual(games["game-half-only"]["period_scores"], [])
+
     def test_prepare_advanced_rows_keeps_natural_keys(self):
         advanced = [
             {
@@ -139,6 +203,31 @@ class ImportNeonTest(unittest.TestCase):
         self.assertEqual(
             metric_issues["game-b"]["source_sha256"], "game-b-report"
         )
+
+    def test_review_validations_flag_missing_metrics_when_input_is_empty(self):
+        manifest = [
+            {
+                "source_sha256": "game-a-report",
+                "source_path": "/game-a.pdf",
+                "report_type": "box_score",
+                "report_period": 4,
+                "team_stats": [{}, {}],
+                "game": {
+                    "source_game_key": "game-a",
+                    "home_team_code": "AAA",
+                    "away_team_code": "BBB",
+                },
+            }
+        ]
+
+        validations = build_review_validations(manifest, [], [], [])
+
+        metric_issue = next(
+            row for row in validations
+            if row["rule_code"] == "team_metrics_unavailable"
+        )
+        self.assertEqual(metric_issue["status"], "needs_review")
+        self.assertEqual(metric_issue["team_metric_rows"], 0)
 
 
 if __name__ == "__main__":

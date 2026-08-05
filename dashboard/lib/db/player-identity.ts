@@ -10,6 +10,7 @@ const PLAYER_ID_ALIASES: Readonly<Record<number, number>> = {
   1012: 1011, // Mohammed Aymane Garudi Arip (ID 1012) -> ID 1011
   1864: 1011, // M Aymane Garudi Arip (ID 1864) -> ID 1011
   1876: 1011, // Mohammed Aymane Arip (ID 1876) -> ID 1011
+  1018: 1019, // Muhammad Fhirdan Guntara (ID 1018) -> ID 1019 (Muhammad Fhirdan Maulana Guntara)
   1140: 1141, // Yosua Otto S Judaprajitna -> Yosua Otto Sunarko Judaprajitna
   1738: 1743, // A. A. G. A. B. Paramesvara -> A. A. Gede Agung Bagus Paramesvara
   1739: 1743, // A. A. G. A. Bagus Paramesvara -> A. A. Gede Agung Bagus Paramesvara
@@ -18,6 +19,7 @@ const PLAYER_ID_ALIASES: Readonly<Record<number, number>> = {
   1787: 1788, // Darnell D Cowart Junior -> Darnell Deon Cowart Junior
   1821: 1823, // I Nyoman B B Daneswara -> I Nyoman Bagus Bhaskara Daneswara
   1822: 1823, // I Nyoman B Bhaskara Daneswara -> I Nyoman Bagus Bhaskara Daneswara
+  1826: 1827, // Jabari A. Q. Peter Narcis (ID 1826) -> ID 1827 (Jabari Akins Quami Peter Narcis)
 
   // Rans Simba Bogor (RSB)
   852: 854, // Daniel William T Salamena -> Daniel William Tunasey Salamena
@@ -203,7 +205,6 @@ const FOREIGN_PLAYER_NAMES = new Set<string>([
   "ryan taylor batte",
   "samuel anu itunu dare adewunmi",
   "serhii pavlov",
-  "serigne modou kane",
   "shannon eugene evans ii",
   "stephan lane hurt",
   "stephaun b branch",
@@ -281,10 +282,20 @@ export function isCanonicalPlayerId(playerId: number): boolean {
   return !Object.hasOwn(PLAYER_ID_ALIASES, playerId);
 }
 
+export function normalizePlayerCategoryName(value: string): string {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\(c\)/gi, " ")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
 export function isForeignPlayer(displayName?: string | null): boolean {
   if (!displayName) return false;
-  const norm = displayName.toLowerCase().replace(/[-_]/g, " ").replace(/[^a-z0-9 ]/g, "").trim();
-  return FOREIGN_PLAYER_NAMES.has(norm);
+  return FOREIGN_PLAYER_NAMES.has(normalizePlayerCategoryName(displayName));
 }
 
 export function getPlayerCategory(displayName?: string | null): "import" | "local" {
@@ -297,7 +308,8 @@ export function playerCategoryCondition(
 ): SQL {
   if (!category || category === "all") return sql`true`;
   const names = Array.from(FOREIGN_PLAYER_NAMES);
-  const inClause = sql`replace(replace(lower(${column}), '_', ' '), '-', ' ') in (${sql.join(
+  const normalizedColumn = sql`trim(regexp_replace(lower(${column}), '[^a-z0-9]+', ' ', 'g'))`;
+  const inClause = sql`${normalizedColumn} in (${sql.join(
     names.map((n) => sql`${n}`),
     sql`, `
   )})`;
