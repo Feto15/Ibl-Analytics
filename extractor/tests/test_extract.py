@@ -19,7 +19,7 @@ class ResumeTest(unittest.TestCase):
             stale_version = {
                 "source_path": str(source),
                 "source_sha256": sha256(source),
-                "extractor_version": "0.2.0",
+                "extractor_version": "stale-test-version",
                 "parse_status": "parsed",
                 "pages": [],
             }
