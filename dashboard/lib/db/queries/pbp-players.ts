@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { run } from "../client";
 import { int, num, str } from "./helpers";
 import type { PbpEvent, PlayerBoxScore } from "../types";
+import { canonicalPlayerIdExpression } from "../player-identity";
 
 export async function getPlayerBoxScores(gameId: number): Promise<PlayerBoxScore[]> {
   const rows = await run<{
@@ -11,6 +12,7 @@ export async function getPlayerBoxScores(gameId: number): Promise<PlayerBoxScore
     team_id: unknown;
     team_code: string;
     display_name: string;
+    category: string;
     jersey_no: string | null;
     is_starter: unknown;
     is_captain: unknown;
@@ -32,6 +34,7 @@ export async function getPlayerBoxScores(gameId: number): Promise<PlayerBoxScore
     turnovers: unknown;
     steals: unknown;
     blocks: unknown;
+    personal_fouls: unknown;
     plus_minus: unknown;
     efficiency: unknown;
     efg_percent: unknown;
@@ -39,9 +42,12 @@ export async function getPlayerBoxScores(gameId: number): Promise<PlayerBoxScore
   }[]>(
     sql`
       select
-        pgs.game_id::int as game_id, pgs.player_id::int as player_id,
+        pgs.game_id::int as game_id,
+        ${canonicalPlayerIdExpression(sql`pgs.player_id`)}::int as player_id,
         pgs.team_id::int as team_id, t.code as team_code,
-        p.display_name, pgs.jersey_no,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        coalesce(pi.category, 'local') as category,
+        pgs.jersey_no,
         pgs.is_starter, pgs.is_captain, pgs.did_play,
         pgs.minutes_seconds,
         pgs.points, pgs.fg_made, pgs.fg_attempted,
@@ -49,48 +55,53 @@ export async function getPlayerBoxScores(gameId: number): Promise<PlayerBoxScore
         pgs.three_pt_made, pgs.three_pt_attempted,
         pgs.ft_made, pgs.ft_attempted,
         pgs.offensive_rebounds, pgs.defensive_rebounds, pgs.total_rebounds,
-        pgs.assists, pgs.turnovers, pgs.steals, pgs.blocks,
+        pgs.assists, pgs.turnovers, pgs.steals, pgs.blocks, pgs.personal_fouls,
         pgs.plus_minus, pgs.efficiency,
         pgs.efg_percent::float8 as efg_percent, pgs.ts_percent::float8 as ts_percent
       from player_game_stats pgs
-      join players p on p.player_id = pgs.player_id
+      join players p on p.player_id = ${canonicalPlayerIdExpression(sql`pgs.player_id`)}
+      left join player_identities pi on pi.canonical_player_id = p.player_id
       join teams t on t.team_id = pgs.team_id
       where pgs.game_id = ${gameId} and pgs.did_play = true
       order by pgs.team_id, pgs.is_starter desc nulls last, pgs.points desc nulls last
     `
   );
-  return rows.map((r) => ({
-    gameId: int(r.game_id) ?? 0,
-    playerId: int(r.player_id) ?? 0,
-    teamId: int(r.team_id) ?? 0,
-    teamCode: r.team_code,
-    displayName: r.display_name,
-    jerseyNo: str(r.jersey_no),
-    isStarter: r.is_starter === true || r.is_starter === "t" ? true : r.is_starter === false || r.is_starter === "f" ? false : null,
-    isCaptain: r.is_captain === true || r.is_captain === "t",
-    didPlay: r.did_play === true || r.did_play === "t",
-    minutesSeconds: int(r.minutes_seconds),
-    points: int(r.points),
-    fgMade: int(r.fg_made),
-    fgAttempted: int(r.fg_attempted),
-    twoPtMade: int(r.two_pt_made),
-    twoPtAttempted: int(r.two_pt_attempted),
-    threePtMade: int(r.three_pt_made),
-    threePtAttempted: int(r.three_pt_attempted),
-    ftMade: int(r.ft_made),
-    ftAttempted: int(r.ft_attempted),
-    offensiveRebounds: int(r.offensive_rebounds),
-    defensiveRebounds: int(r.defensive_rebounds),
-    totalRebounds: int(r.total_rebounds),
-    assists: int(r.assists),
-    turnovers: int(r.turnovers),
-    steals: int(r.steals),
-    blocks: int(r.blocks),
-    plusMinus: int(r.plus_minus),
-    efficiency: int(r.efficiency),
-    efgPercent: num(r.efg_percent),
-    tsPercent: num(r.ts_percent),
-  }));
+  return rows.map((r) => {
+    return {
+      gameId: int(r.game_id) ?? 0,
+      playerId: int(r.player_id) ?? 0,
+      teamId: int(r.team_id) ?? 0,
+      teamCode: r.team_code,
+      displayName: r.display_name,
+      category: r.category === "import" ? "import" : "local",
+      jerseyNo: str(r.jersey_no),
+      isStarter: r.is_starter === true || r.is_starter === "t" ? true : r.is_starter === false || r.is_starter === "f" ? false : null,
+      isCaptain: r.is_captain === true || r.is_captain === "t",
+      didPlay: r.did_play === true || r.did_play === "t",
+      minutesSeconds: int(r.minutes_seconds),
+      points: int(r.points),
+      fgMade: int(r.fg_made),
+      fgAttempted: int(r.fg_attempted),
+      twoPtMade: int(r.two_pt_made),
+      twoPtAttempted: int(r.two_pt_attempted),
+      threePtMade: int(r.three_pt_made),
+      threePtAttempted: int(r.three_pt_attempted),
+      ftMade: int(r.ft_made),
+      ftAttempted: int(r.ft_attempted),
+      offensiveRebounds: int(r.offensive_rebounds),
+      defensiveRebounds: int(r.defensive_rebounds),
+      totalRebounds: int(r.total_rebounds),
+      assists: int(r.assists),
+      turnovers: int(r.turnovers),
+      steals: int(r.steals),
+      blocks: int(r.blocks),
+      personalFouls: int(r.personal_fouls),
+      plusMinus: int(r.plus_minus),
+      efficiency: int(r.efficiency),
+      efgPercent: num(r.efg_percent),
+      tsPercent: num(r.ts_percent),
+    };
+  });
 }
 
 const MAX_PBP_PAGE_SIZE = 100;

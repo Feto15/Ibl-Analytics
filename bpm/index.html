@@ -1,0 +1,5725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBL Analytics — Season 2026 BPM 2.0 & VORP</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f5f9;
+      --accent-orange: #ea580c;
+      --accent-blue: #2563eb;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 32px 24px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-ibl {
+      background: var(--text-primary);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Page Views */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Summary KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .kpi-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Control Panel */
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-item label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    select, input {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Scatter Plot & Table Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .scatter-box, .table-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .box-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quadrant-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .legend-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .dot-legend {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* SVG Scatter Plot */
+    .scatter-container {
+      width: 100%;
+      height: 520px;
+      position: relative;
+    }
+
+    svg.scatter-svg {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .zero-axis {
+      stroke: #94a3b8;
+      stroke-width: 1.5;
+    }
+
+    .quadrant-label {
+      fill: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .player-dot {
+      transition: r 0.2s, fill-opacity 0.2s, stroke-width 0.2s;
+      cursor: pointer;
+    }
+
+    .player-dot:hover, .player-dot.highlighted {
+      r: 10 !important;
+      fill-opacity: 1 !important;
+      stroke: #0f172a !important;
+      stroke-width: 2.5px !important;
+    }
+
+    /* Tooltip */
+    .chart-tooltip {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 14px 18px;
+      border-radius: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+      z-index: 100;
+      font-size: 0.85rem;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .tt-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .tt-team {
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+    }
+
+    .tt-val {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 600px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      padding: 14px 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--border-color);
+      cursor: pointer;
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    th:hover {
+      color: var(--accent-blue);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    tr:hover td {
+      background: var(--bg-hover);
+      cursor: pointer;
+    }
+
+    tr.active-row td {
+      background: #eff6ff !important;
+    }
+
+    .badge-pos {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .val-pos { color: var(--accent-green); font-weight: 700; }
+    .val-neg { color: var(--accent-red); font-weight: 700; }
+    .rank-num { font-weight: 700; color: var(--text-muted); }
+    .rank-1 { color: #d97706; }
+    .rank-2 { color: #64748b; }
+    .rank-3 { color: #b45309; }
+
+    /* Editorial Blog Article Styles (Page 2) */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-top: 10px;
+    }
+
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .article-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-orange);
+      margin-bottom: 12px;
+    }
+
+    .article-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .article-meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .article-body p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .article-body h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text-primary);
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+
+    .article-quote {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent-orange);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px 0;
+      font-size: 0.9rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .article-table th {
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border-color);
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .article-table td {
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      color: var(--text-primary);
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-group">
+        <span class="badge-ibl">IBL</span>
+        <div>
+          <h1>IBL Analytics — Player Impact Dashboard</h1>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Season 2026 Box Plus/Minus 2.0 (BPM) & VORP Evaluation Matrix</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs">
+        <button class="nav-tab-btn active" onclick="switchPage('bpm')">📊 Dashboard BPM 2.0</button>
+        <button class="nav-tab-btn" onclick="switchPage('rapm')">🏀 Dashboard RAPM (Play-by-Play)</button>
+        <button class="nav-tab-btn" onclick="switchPage('article')">📖 Buku Panduan & Artikel Metrik</button>
+      </div>
+    </header>
+
+    <!-- PAGE 1: DASHBOARD VIEW -->
+    <div id="page-bpm" class="page-view active">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Total Processed Games</div>
+          <div class="kpi-value" id="kpi-games">132</div>
+          <div class="kpi-sub">Season 2026 Official Reports</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Qualified Players</div>
+          <div class="kpi-value" id="kpi-players">185</div>
+          <div class="kpi-sub">Filtered Dataset</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">League Leader (VORP)</div>
+          <div class="kpi-value" id="kpi-top-vorp" style="color: var(--accent-orange); font-size: 1.35rem;">-</div>
+          <div class="kpi-sub" id="kpi-top-vorp-val">VORP: +0.0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">League Leader (BPM)</div>
+          <div class="kpi-value" id="kpi-top-bpm" style="color: var(--accent-blue); font-size: 1.35rem;">-</div>
+          <div class="kpi-sub" id="kpi-top-bpm-val">BPM: +0.0</div>
+        </div>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="controls-panel">
+        <div class="filter-group">
+          <div class="filter-item">
+            <label>Mode Evaluasi</label>
+            <select id="mode-select" style="font-weight: 700; border-color: var(--accent-blue);">
+              <option value="FINAL" selected>Final BPM (Team Adjusted)</option>
+              <option value="RAW">Raw BPM (Murni Individu 100%)</option>
+                          </select>
+          </div>
+          <div class="filter-item">
+            <label>Cari Pemain / Tim</label>
+            <input type="text" id="search-input" placeholder="Misal: Prastawa, Yudha, PJB..." style="width: 200px;">
+          </div>
+          <div class="filter-item">
+            <label>Filter Tim</label>
+            <select id="team-select">
+              <option value="ALL">Semua Tim IBL</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Kategori Pemain</label>
+            <select id="category-select">
+              <option value="ALL">Semua Pemain (Lokal & Impor)</option>
+              <option value="LOCAL">Pemain Lokal</option>
+              <option value="IMPORT">Pemain Impor</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Min Games Played (GP)</label>
+            <select id="gp-select">
+              <option value="0">Semua Match (> 0 GP)</option>
+              <option value="5">Min 5 GP</option>
+              <option value="10" selected>Min 10 GP</option>
+              <option value="15">Min 15 GP</option>
+              <option value="20">Min 20 GP</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Min Menit / Game (MPG)</label>
+            <select id="mpg-select">
+              <option value="0">Semua Menit (> 0 MPG)</option>
+              <option value="10" selected>Min 10 MPG</option>
+              <option value="15">Min 15 MPG</option>
+              <option value="20">Min 20 MPG</option>
+              <option value="30">Min 30 MPG</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;" id="filter-count">
+          Menampilkan 0 pemain
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="main-grid">
+        <!-- Scatter Plot Box -->
+        <div class="scatter-box">
+          <div class="box-header">
+            <div class="box-title">Matriks Dampak Pemain: OBPM (Offense) vs DBPM (Defense)</div>
+            <div class="quadrant-legend">
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-orange);"></span> Offense Dominant</div>
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-blue);"></span> Defense Dominant</div>
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-green);"></span> All-Around Star</div>
+            </div>
+          </div>
+
+          <div class="scatter-container" id="scatter-container">
+            <svg class="scatter-svg" id="scatter-svg" viewBox="0 0 1000 520">
+              <!-- Rendered dynamically -->
+            </svg>
+
+            <div class="chart-tooltip" id="chart-tooltip">
+              <div class="tt-name" id="tt-name">Player Name</div>
+              <div class="tt-team" id="tt-team">PJB | MPG: 30.0</div>
+              <div style="border-top: 1px solid var(--border-color); margin: 6px 0; padding-top: 6px;">
+                <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Advanced Impact</div>
+                <div class="tt-grid">
+                  <div>BPM: <span class="tt-val" id="tt-bpm">+0.0</span></div>
+                  <div>VORP: <span class="tt-val" id="tt-vorp">+0.0</span></div>
+                  <div>OBPM: <span class="tt-val" id="tt-obpm">+0.0</span></div>
+                  <div>DBPM: <span class="tt-val" id="tt-dbpm">+0.0</span></div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid var(--border-color); margin: 6px 0; padding-top: 6px;">
+                <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Per Game Stats</div>
+                <div class="tt-grid">
+                  <div>PPG: <span class="tt-val" id="tt-ppg">0.0</span></div>
+                  <div>RPG: <span class="tt-val" id="tt-rpg">0.0</span></div>
+                  <div>APG: <span class="tt-val" id="tt-apg">0.0</span></div>
+                  <div>POS: <span class="tt-val" id="tt-pos">3.0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Table Box -->
+        <div class="table-box">
+          <div class="box-header">
+            <div class="box-title">Peringkat Dampak Pemain IBL Season 2026</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Klik header kolom untuk mengurutkan data</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th data-sort="rank">Rank</th>
+                  <th data-sort="player_name">Pemain</th>
+                  <th data-sort="team_code">Tim</th>
+                  <th data-sort="games_played">GP</th>
+                  <th data-sort="mpg">MPG</th>
+                  <th data-sort="ppg">PPG</th>
+                  <th data-sort="rpg">RPG</th>
+                  <th data-sort="apg">APG</th>
+                  <th data-sort="estimated_pos">POS</th>
+                  <th data-sort="obpm">OBPM</th>
+                  <th data-sort="dbpm">DBPM</th>
+                  <th data-sort="bpm">BPM</th>
+                  <th data-sort="vorp">VORP</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: DEDICATED RAPM DASHBOARD VIEW -->
+    <div id="page-rapm" class="page-view">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Total 5v5 Lineup Stints</div>
+          <div class="kpi-value" style="color: var(--accent-blue);">3,663</div>
+          <div class="kpi-sub">Segmen Rotasi dari 131 Match PBP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Regresi Regularisasi</div>
+          <div class="kpi-value" style="color: var(--text-primary);">Ridge L2</div>
+          <div class="kpi-sub">Penalty λ = 300.0 (Anti-Noise)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Top RAPM Player</div>
+          <div class="kpi-value" style="color: var(--accent-orange); font-size: 1.35rem;">Joshua Bryan Ibarra</div>
+          <div class="kpi-sub">Total RAPM: +6.56 per 100 Poss</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Top Defensive Anchor</div>
+          <div class="kpi-value" style="color: var(--accent-green); font-size: 1.35rem;">Vincent Rivaldi Kosasih</div>
+          <div class="kpi-sub">DRAPM: +8.74 (Pencegah Skor Lawan)</div>
+        </div>
+      </div>
+
+      <!-- Info Callout Banner -->
+      <div class="article-quote" style="margin-top: 0; margin-bottom: 24px; border-left-color: var(--accent-blue);">
+        💡 <b>Cara Membaca RAPM (Play-by-Play Stint Based):</b><br>
+        Berbeda dengan BPM yang menghitung statistik individu (poin/rebound/assist di kertas box score), <b>RAPM murni mengukur dampak rotasi 5v5 saat pemain berada di lapangan</b> dari 73.150 event PBP.<br>
+        - <b>ORAPM (Offense):</b> Tambahan poin tim per 100 penguasaan bola saat dia main.<br>
+        - <b>DRAPM (Defense):</b> Poin lawan yang berhasil dicegah (skor positif = pertahanan bagus!).<br>
+        - <b>Total RAPM:</b> Dampak bersih gabungan penyerangan dan pertahanan.
+      </div>
+
+      <!-- Control Panel RAPM -->
+      <div class="controls-panel">
+        <div class="filter-group">
+          <div class="filter-item">
+            <label>Cari Pemain / Tim</label>
+            <input type="text" id="rapm-search-input" placeholder="Misal: Ibarra, Kosasih, DEW..." style="width: 220px;">
+          </div>
+          <div class="filter-item">
+            <label>Filter Tim</label>
+            <select id="rapm-team-select">
+              <option value="ALL">Semua Tim IBL</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Min Menit Stint</label>
+            <select id="rapm-min-select">
+              <option value="15" selected>Min 15 Menit Stint</option>
+              <option value="50">Min 50 Menit Stint</option>
+              <option value="100">Min 100 Menit Stint</option>
+              <option value="200">Min 200 Menit Stint</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;" id="rapm-filter-count">
+          Menampilkan 0 pemain
+        </div>
+      </div>
+
+      <!-- Main Content Grid RAPM -->
+      <div class="main-grid">
+        <!-- Scatter Plot Box RAPM -->
+        <div class="scatter-box">
+          <div class="box-header">
+            <div class="box-title">Matriks Dampak Rotasi Stint: ORAPM (Offense) vs DRAPM (Defense)</div>
+            <div class="quadrant-legend">
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-orange);"></span> Offensive Specialist</div>
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-blue);"></span> Defensive Anchor</div>
+              <div class="legend-tag"><span class="dot-legend" style="background: var(--accent-green);"></span> RAPM All-Star</div>
+            </div>
+          </div>
+
+          <div class="scatter-container" style="position: relative;">
+            <svg class="scatter-svg" id="rapm-scatter-svg" viewBox="0 0 1000 520">
+              <!-- Rendered dynamically -->
+            </svg>
+
+            <div class="chart-tooltip" id="rapm-chart-tooltip">
+              <div class="tt-name" id="rapm-tt-name">Player Name</div>
+              <div class="tt-team" id="rapm-tt-team">PJB | Stint Mins: 300m</div>
+              <div style="border-top: 1px solid var(--border-color); margin: 6px 0; padding-top: 6px;">
+                <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">RAPM Impact (Per 100 Poss)</div>
+                <div class="tt-grid">
+                  <div>ORAPM: <span class="tt-val" id="rapm-tt-orapm">+0.0</span></div>
+                  <div>DRAPM: <span class="tt-val" id="rapm-tt-drapm">+0.0</span></div>
+                  <div>RAPM: <span class="tt-val" id="rapm-tt-total">+0.0</span></div>
+                  <div>STINT: <span class="tt-val" id="rapm-tt-stint">0m</span></div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid var(--border-color); margin: 6px 0; padding-top: 6px;">
+                <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Per Game Stats</div>
+                <div class="tt-grid">
+                  <div>PPG: <span class="tt-val" id="rapm-tt-ppg">0.0</span></div>
+                  <div>RPG: <span class="tt-val" id="rapm-tt-rpg">0.0</span></div>
+                  <div>APG: <span class="tt-val" id="rapm-tt-apg">0.0</span></div>
+                  <div>GP: <span class="tt-val" id="rapm-tt-gp">0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Table Box RAPM -->
+        <div class="table-box">
+          <div class="box-header">
+            <div class="box-title">Peringkat Dampak Rotasi Play-by-Play (RAPM) IBL Season 2026</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Nilai terkalibrasi per 100 penguasaan bola</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="rapm-leaderboard-table">
+              <thead>
+                <tr>
+                  <th data-rapm-sort="rank">Rank</th>
+                  <th data-rapm-sort="player_name">Pemain</th>
+                  <th data-rapm-sort="team_code">Tim</th>
+                  <th data-rapm-sort="games_played">GP</th>
+                  <th data-rapm-sort="stint_minutes">Menit Stint</th>
+                  <th data-rapm-sort="ppg">PPG</th>
+                  <th data-rapm-sort="rpg">RPG</th>
+                  <th data-rapm-sort="apg">APG</th>
+                  <th data-rapm-sort="orapm">ORAPM</th>
+                  <th data-rapm-sort="drapm">DRAPM</th>
+                  <th data-rapm-sort="rapm">Total RAPM</th>
+                </tr>
+              </thead>
+              <tbody id="rapm-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: EDITORIAL COPYWRITER ARTICLE VIEW -->
+    <div id="page-article" class="page-view">
+      <div class="article-wrap">
+        
+        <div class="article-header">
+          <div class="article-tag">ARTIKEL ANALISIS METRIK • BASKETBALL REFERENCE ADAPTATION</div>
+          <h1 class="article-title">Membedah BPM 2.0: Cara Mengukur Dampak Nyata Pemain Basket (Bukan Sekadar Poin!)</h1>
+          <div class="article-meta">Oleh Tim IBL Analytics • Merangkum Metodologi Daniel Myers (Kreator BPM 2.0)</div>
+        </div>
+
+        <div class="article-body">
+          <p>
+            Dalam basket modern, sekadar melihat jumlah poin (Points Per Game/PPG) bisa jadi <b>jebakan batman</b>. Bayangkan ada pemain yang rajin cetak 20 poin tiap pertandingan, tapi timnya selalu hancur lebur saat dia main. Kenapa? Bisa jadi karena tembakannya boros atau pertahanannya jadi titik lemah tim.
+          </p>
+
+          <p>
+            Untuk melihat siapa pemain yang benar-benar membawa dampak positif, Daniel Myers dari <i>Basketball Reference</i> menciptakan metrik bernama <b>Box Plus/Minus 2.0 (BPM 2.0)</b> dan <b>Value Over Replacement Player (VORP)</b>.
+          </p>
+
+          <p style="font-weight: 700; color: var(--accent-orange);">
+            Mari kita bedah cara kerjanya dengan bahasa manusia biasa!
+          </p>
+
+          <h2>1. Apa Sebenarnya BPM Itu?</h2>
+          <p>
+            Singkatnya, <b>BPM 2.0</b> adalah angka rapor yang mengukur dampak bersih (<i>net impact</i>) seorang pemain per 100 penguasaan bola (<i>possessions</i>), dibandingkan dengan pemain rata-rata di liga. Pemain berstatus "rata-rata" akan punya skor <b>0.0</b>.
+          </p>
+
+          <div class="article-quote">
+            💡 <b>Analoginya:</b><br>
+            Kalau Pemain A punya skor BPM <b>+10.0</b>, itu berarti saat dia main dalam 100 kali serangan/bertahan, timnya diprediksi akan unggul <b>10 poin lebih banyak</b> dibandingkan jika posisinya digantikan oleh pemain biasa-biasa saja.
+          </div>
+
+          <p>
+            ⚙️ <b>Dapur Pacunya:</b><br>
+            Metrik ini tidak asal tebak. Ia menggabungkan 11 data box score (Poin, 3PM, Assist, Turnover, Rebound, Steal, Block, Foul, dll), lalu memberinya bobot berdasarkan posisi pemain dan perannya di lapangan.
+          </p>
+
+          <h2>2. Evolusi ke BPM 2.0: Mengatasi "Masalah Rebound Guard"</h2>
+          <p>
+            Dulu di BPM 1.0 (2014), sistem menyamakan nilai rebound seorang Point Guard dengan seorang Center. Hasilnya? Saat Russell Westbrook rajin berburu rebound demi rekor Triple-Double di 2017, skornya meledak tak masuk akal di angka <b>+15.6</b>.
+          </p>
+          <p>
+            Di BPM 2.0 (2020), masalah ini diperbaiki lewat dua cara cerdas:
+          </p>
+          
+          <ul style="margin-left: 20px; margin-bottom: 24px; line-height: 1.8;">
+            <li style="margin-bottom: 8px;"><b>Menyesuaikan Posisi Berdasarkan Gaya Main:</b> Rebound dari seorang Guard sekarang diberi nilai lebih kecil (karena biasanya defensive rebound guard tidak dijaga ketat). Sebaliknya, Assist dari seorang Big Man (Center) diberi bonus nilai lebih tinggi. (Hasilnya: Skor Westbrook turun ke <b>+7.6</b>, jauh lebih realistis!).</li>
+            <li><b>Peredam Pemain Anomali (Bayesian Shrinkage):</b> Kalau ada pemain yang baru main 3 kali (seperti kasus Kennie di IBL) lalu kebetulan main bagus banget, nilainya akan ditarik halus mendekati <b>0.0</b>. Ini mencegah nilai ekstrem karena sampel datanya masih terlalu sedikit.</li>
+          </ul>
+
+          <h2>3. Panduan Membaca Skor BPM (Siapa Bintang, Siapa Beban?)</h2>
+          <p>
+            Berikut adalah patokan skor BPM 2.0 yang dipakai di NBA dan diadaptasi oleh IBL Analytics:
+          </p>
+
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Skor BPM</th>
+                <th>Kategori Kualitas Pemain</th>
+                <th>Contoh Pemain IBL 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>🔥 +10.0 ke atas</b></td>
+                <td><b>MVP / Alien</b> (Paling mendominasi liga)</td>
+                <td>Jeffree David Withey (+17.76), Travin Thibodeaux (+14.72)</td>
+              </tr>
+              <tr>
+                <td><b>⭐ +6.0 s/d +9.9</b></td>
+                <td><b>All-Star / Tulang Punggung</b> (Bintang penggendong tim)</td>
+                <td>Andakara Prastawa (+10.11), Yudha Saputera (+7.19)</td>
+              </tr>
+              <tr>
+                <td><b>✅ +2.0 s/d +5.9</b></td>
+                <td><b>Starter Solid</b> (Pemain inti energi positif)</td>
+                <td>Abraham Damar Grahita (+3.97), Kenyon Buffen (+3.71)</td>
+              </tr>
+              <tr>
+                <td><b>📊 0.0 s/d +1.9</b></td>
+                <td><b>Rata-rata</b> (Pemain rotasi standar)</td>
+                <td>Pemain rotasi standar IBL</td>
+              </tr>
+              <tr>
+                <td><b>📉 -2.0 s/d -0.1</b></td>
+                <td><b>Di Bawah Rata-rata</b> (Pemain cadangan pelapis)</td>
+                <td>Pemain cadangan pelapis</td>
+              </tr>
+              <tr>
+                <td><b>⚠️ &lt; -2.0</b></td>
+                <td><b>Replacement Level</b> (Efisiensi rendah merugikan tim)</td>
+                <td>Pemain butuh evaluasi</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>4. BPM vs VORP: Sprint vs Maraton</h2>
+          <p>
+            BPM mengukur seberapa efisien pemain tersebut saat dia main (mengukur kecepatan). Tapi, sehebat apapun pemain, kalau dia cuma main 5 menit setahun, dampaknya buat tim ya tidak terasa.
+          </p>
+          <p>
+            Di sinilah <b>VORP (Value Over Replacement Player)</b> masuk (mengukur jarak lari).
+          </p>
+
+          <div class="article-quote">
+            <b>Rumus FIBA (40 Menit):</b><br>
+            <code>VORP = (BPM - (-2.0)) × (Total Menit Bermain / 40.0)</code>
+          </div>
+
+          <p>
+            Intinya, VORP adalah hadiah untuk pemain yang tidak cuma jago (BPM tinggi), tapi juga tangguh, jarang cedera, dan terus bermain secara konsisten sepanjang musim.
+          </p>
+
+          <h2>5. Mode Evaluasi Dashboard: Final BPM vs Raw BPM</h2>
+          <p>
+            Di dashboard IBL Analytics, ada dua lensa yang bisa kamu pakai untuk menilai pemain:
+          </p>
+
+          <ul style="margin-left: 20px; line-height: 1.8; margin-bottom: 24px;">
+            <li style="margin-bottom: 8px;"><b>🔵 FINAL BPM (Team Adjusted):</b> Skor ini sudah disesuaikan dengan selisih kemenangan tim (Team Net Rating). Cocok dipakai untuk melihat siapa pemain yang benar-benar berkontribusi membawa timnya menang.</li>
+            <li><b>🟢 RAW BPM (Pure Individual):</b> Murni 100% menghitung statistik individu. Tidak peduli timnya kalah 30 poin atau menang telak, angka ini tetap objektif. Sangat cocok untuk mendeteksi <i>"pemain hebat yang terjebak di tim bapuk"</i>.</li>
+          </ul>
+
+          <h2>6. Kelemahan & Keterbatasan BPM 2.0 (Apa yang Tidak Bisa Diukur Angka?)</h2>
+          <p>
+            Meskipun BPM 2.0 adalah metrik yang sangat hebat, ia tetap memiliki keterbatasan yang wajib dipahami oleh pelatih dan analis:
+          </p>
+
+          <ul style="margin-left: 20px; line-height: 1.8;">
+            <li style="margin-bottom: 10px;">
+              <b>🛑 Hanya Mengandalkan Data Box Score:</b> BPM tidak bisa mengukur aksi krusial tanpa bola di lapangan seperti <i>off-ball defense</i>, <i>screen navigation</i>, <i>box out rebound</i> untuk teman, atau <i>gravity movement</i> penembak jitu.
+            </li>
+            <li style="margin-bottom: 10px;">
+              <b>🛑 DBPM (Pertahanan) Kurang Presisi Dibanding OBPM:</b> Pemain pertahanan elit (<i>lockdown defender</i>) yang memaksa tembakan lawan misset tetapi jarang membuat steal/block sering kali nilai DBPM-nya terestemasi lebih rendah dari performa aslinya.
+            </li>
+            <li style="margin-bottom: 10px;">
+              <b>🛑 Terpengaruh Kualitas Rekan Tim:</b> Playmaker di tim dengan penembak jitu akan lebih mudah mengumpulkan assist dibanding playmaker di tim dengan penembak buruk.
+            </li>
+            <li>
+              <b>🛑 Bukan Metrik Lineup Tracking Murni (RAPM):</b> BPM 2.0 adalah estimasi praktis berbasis box score. Untuk evaluasi sempurna, pelatih tetap perlu mengombinasikannya dengan analisis video rekaman pertandingan (<i>game film</i>).
+            </li>
+          </ul>
+
+          <h2>7. Kelebihan & Keunggulan Utama BPM 2.0 (Mengapa Metrik Ini Sangat Bermanfaat?)</h2>
+          <p>
+            Di balik keterbatasannya, BPM 2.0 tetap menjadi standar emas dalam analitik basket modern karena memiliki berbagai keunggulan besar:
+          </p>
+
+          <ul style="margin-left: 20px; line-height: 1.8;">
+            <li style="margin-bottom: 10px;">
+              <b>🚀 Bebas Bias Tempo / Pace:</b> Menghitung kontribusi per 100 penguasaan bola (<i>possessions</i>), sehingga pemain dari tim bertempo lambat dapat dibandingkan secara adil dengan pemain dari tim bertempo cepat.
+            </li>
+            <li style="margin-bottom: 10px;">
+              <b>🚀 Penilaian Posisi yang Fleksibel:</b> Menggunakan skala posisi kontinu (1.0 s/d 5.0). Umpan matang dari seorang <i>Big Man</i> (Center) dihargai lebih tinggi karena assist dari posisi tersebut sangat langka dan bernilai tinggi.
+            </li>
+            <li style="margin-bottom: 10px;">
+              <b>🚀 Universal & Praktis:</b> Hanya memerlukan statistik <i>box score</i> standar dari PDF pertandingan, tanpa membutuhkan kamera sensor mahal atau statistik play-by-play yang rumit.
+            </li>
+            <li style="margin-bottom: 10px;">
+              <b>🚀 Stabil Terhadap Sampel Kecil (Bayesian Shrinkage):</b> Menjaga agar pemain cadangan yang baru tampil beberapa menit tidak menghasilkan nilai anomali yang meledak di peringkat liga.
+            </li>
+            <li>
+              <b>🚀 Pemisahan Peran Offense & Defense:</b> Memudahkan pelatih membedakan pemain spesialis penyerangan (OBPM), spesialis pertahanan (DBPM), serta total akumulasi kontribusi musim (VORP).
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>IBL Analytics © 2026 — Clean Minimalist Sports Analytics Dashboard</p>
+    </footer>
+  </div>
+
+  <script id="bpm-fallback-data" type="application/json">
+{
+  "season_year": 2026,
+  "total_games_processed": 132,
+  "total_qualified_players": 179,
+  "players": [
+    {
+      "player_name": "Jeffree David Withey",
+      "team_code": "PJB",
+      "games_played": 31,
+      "total_minutes": 987.8,
+      "mpg": 31.9,
+      "ppg": 16.4,
+      "rpg": 12.2,
+      "apg": 2.4,
+      "estimated_pos": 3.8,
+      "bpm": 17.76,
+      "obpm": 10.49,
+      "dbpm": 7.26,
+      "vorp": 487.96,
+      "raw_bpm": 12.34,
+      "raw_obpm": 6.7,
+      "raw_dbpm": 5.64,
+      "raw_vorp": 354.08,
+      "rapm": -1.83,
+      "orapm": 1.65,
+      "drapm": -3.48,
+      "stint_minutes": 984.8
+    },
+    {
+      "player_name": "Travin Marquell Thibodeaux",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 1101.8,
+      "mpg": 34.4,
+      "ppg": 25.2,
+      "rpg": 9.3,
+      "apg": 4.9,
+      "estimated_pos": 2.8,
+      "bpm": 14.72,
+      "obpm": 9.3,
+      "dbpm": 5.43,
+      "vorp": 460.64,
+      "raw_bpm": 16.85,
+      "raw_obpm": 10.79,
+      "raw_dbpm": 6.07,
+      "raw_vorp": 519.35,
+      "rapm": 2.93,
+      "orapm": 5.67,
+      "drapm": -2.74,
+      "stint_minutes": 1029.3
+    },
+    {
+      "player_name": "Stephaun B Branch",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 1107.7,
+      "mpg": 34.6,
+      "ppg": 21.2,
+      "rpg": 7.7,
+      "apg": 5.7,
+      "estimated_pos": 2.5,
+      "bpm": 11.85,
+      "obpm": 6.64,
+      "dbpm": 5.21,
+      "vorp": 383.49,
+      "raw_bpm": 13.95,
+      "raw_obpm": 8.11,
+      "raw_dbpm": 5.84,
+      "raw_vorp": 441.74,
+      "rapm": -2.09,
+      "orapm": 1.6,
+      "drapm": -3.69,
+      "stint_minutes": 1042.8
+    },
+    {
+      "player_name": "Darious Lee Moten",
+      "team_code": "PJB",
+      "games_played": 31,
+      "total_minutes": 934.9,
+      "mpg": 30.2,
+      "ppg": 14.7,
+      "rpg": 5.7,
+      "apg": 2.4,
+      "estimated_pos": 3.1,
+      "bpm": 13.1,
+      "obpm": 8.71,
+      "dbpm": 4.39,
+      "vorp": 352.82,
+      "raw_bpm": 7.79,
+      "raw_obpm": 4.99,
+      "raw_dbpm": 2.8,
+      "raw_vorp": 228.77,
+      "rapm": -4.96,
+      "orapm": 1.83,
+      "drapm": -6.79,
+      "stint_minutes": 906.3
+    },
+    {
+      "player_name": "Kaleb Avery Wesson",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 1140.6,
+      "mpg": 35.6,
+      "ppg": 15.3,
+      "rpg": 11.0,
+      "apg": 2.5,
+      "estimated_pos": 3.6,
+      "bpm": 9.36,
+      "obpm": 5.29,
+      "dbpm": 4.07,
+      "vorp": 323.91,
+      "raw_bpm": 11.29,
+      "raw_obpm": 6.64,
+      "raw_dbpm": 4.64,
+      "raw_vorp": 378.87,
+      "rapm": -3.98,
+      "orapm": -0.29,
+      "drapm": -3.69,
+      "stint_minutes": 1102.9
+    },
+    {
+      "player_name": "Donell Cooper II",
+      "team_code": "DUB",
+      "games_played": 26,
+      "total_minutes": 829.7,
+      "mpg": 31.9,
+      "ppg": 14.7,
+      "rpg": 6.4,
+      "apg": 11.0,
+      "estimated_pos": 1.7,
+      "bpm": 11.71,
+      "obpm": 7.71,
+      "dbpm": 4.0,
+      "vorp": 284.39,
+      "raw_bpm": 15.18,
+      "raw_obpm": 10.14,
+      "raw_dbpm": 5.04,
+      "raw_vorp": 356.32,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Perrin Levon Buford",
+      "team_code": "PJB",
+      "games_played": 17,
+      "total_minutes": 628.9,
+      "mpg": 37.0,
+      "ppg": 20.4,
+      "rpg": 9.2,
+      "apg": 9.4,
+      "estimated_pos": 2.2,
+      "bpm": 13.8,
+      "obpm": 8.61,
+      "dbpm": 5.19,
+      "vorp": 248.44,
+      "raw_bpm": 14.49,
+      "raw_obpm": 9.1,
+      "raw_dbpm": 5.4,
+      "raw_vorp": 259.34,
+      "rapm": -2.9,
+      "orapm": 3.69,
+      "drapm": -6.59,
+      "stint_minutes": 629.0
+    },
+    {
+      "player_name": "Jalen Leonard Jones",
+      "team_code": "SMP",
+      "games_played": 26,
+      "total_minutes": 807.9,
+      "mpg": 31.1,
+      "ppg": 19.4,
+      "rpg": 9.8,
+      "apg": 2.7,
+      "estimated_pos": 3.5,
+      "bpm": 9.85,
+      "obpm": 5.55,
+      "dbpm": 4.31,
+      "vorp": 239.37,
+      "raw_bpm": 9.45,
+      "raw_obpm": 5.27,
+      "raw_dbpm": 4.19,
+      "raw_vorp": 231.35,
+      "rapm": -4.43,
+      "orapm": 0.8,
+      "drapm": -5.23,
+      "stint_minutes": 796.3
+    },
+    {
+      "player_name": "Amorie Anthony Archibald",
+      "team_code": "PJB",
+      "games_played": 14,
+      "total_minutes": 401.8,
+      "mpg": 28.7,
+      "ppg": 17.3,
+      "rpg": 4.7,
+      "apg": 7.6,
+      "estimated_pos": 1.8,
+      "bpm": 20.51,
+      "obpm": 13.83,
+      "dbpm": 6.67,
+      "vorp": 226.09,
+      "raw_bpm": 9.6,
+      "raw_obpm": 6.2,
+      "raw_dbpm": 3.4,
+      "raw_vorp": 116.56,
+      "rapm": 0.34,
+      "orapm": 2.69,
+      "drapm": -2.35,
+      "stint_minutes": 387.9
+    },
+    {
+      "player_name": "Andakara Prastawa Dhyaksa",
+      "team_code": "PJB",
+      "games_played": 31,
+      "total_minutes": 691.7,
+      "mpg": 22.3,
+      "ppg": 10.2,
+      "rpg": 2.4,
+      "apg": 2.1,
+      "estimated_pos": 2.5,
+      "bpm": 10.11,
+      "obpm": 7.02,
+      "dbpm": 3.09,
+      "vorp": 209.34,
+      "raw_bpm": 5.83,
+      "raw_obpm": 4.02,
+      "raw_dbpm": 1.81,
+      "raw_vorp": 135.41,
+      "rapm": -1.12,
+      "orapm": 2.95,
+      "drapm": -4.07,
+      "stint_minutes": 683.2
+    },
+    {
+      "player_name": "Joshua Bryan Ibarra",
+      "team_code": "DUB",
+      "games_played": 22,
+      "total_minutes": 673.9,
+      "mpg": 30.6,
+      "ppg": 19.5,
+      "rpg": 13.0,
+      "apg": 1.8,
+      "estimated_pos": 4.1,
+      "bpm": 10.31,
+      "obpm": 5.69,
+      "dbpm": 4.63,
+      "vorp": 207.42,
+      "raw_bpm": 11.0,
+      "raw_obpm": 6.17,
+      "raw_dbpm": 4.83,
+      "raw_vorp": 219.09,
+      "rapm": 5.09,
+      "orapm": 4.98,
+      "drapm": 0.11,
+      "stint_minutes": 660.1
+    },
+    {
+      "player_name": "Agassi Yeshe Goantara",
+      "team_code": "PJB",
+      "games_played": 28,
+      "total_minutes": 683.1,
+      "mpg": 24.4,
+      "ppg": 8.9,
+      "rpg": 3.0,
+      "apg": 1.6,
+      "estimated_pos": 2.9,
+      "bpm": 8.85,
+      "obpm": 6.02,
+      "dbpm": 2.83,
+      "vorp": 185.26,
+      "raw_bpm": 4.13,
+      "raw_obpm": 2.71,
+      "raw_dbpm": 1.42,
+      "raw_vorp": 104.69,
+      "rapm": 1.09,
+      "orapm": 3.21,
+      "drapm": -2.12,
+      "stint_minutes": 676.8
+    },
+    {
+      "player_name": "Nicholas Julian Hornsby",
+      "team_code": "HTJ",
+      "games_played": 22,
+      "total_minutes": 809.0,
+      "mpg": 36.8,
+      "ppg": 24.0,
+      "rpg": 12.4,
+      "apg": 4.9,
+      "estimated_pos": 3.1,
+      "bpm": 6.8,
+      "obpm": 3.05,
+      "dbpm": 3.75,
+      "vorp": 177.9,
+      "raw_bpm": 12.1,
+      "raw_obpm": 6.76,
+      "raw_dbpm": 5.34,
+      "raw_vorp": 285.15,
+      "rapm": -5.17,
+      "orapm": -0.51,
+      "drapm": -4.66,
+      "stint_minutes": 788.7
+    },
+    {
+      "player_name": "Yudha Saputera",
+      "team_code": "SMP",
+      "games_played": 25,
+      "total_minutes": 709.2,
+      "mpg": 28.4,
+      "ppg": 11.2,
+      "rpg": 3.4,
+      "apg": 5.7,
+      "estimated_pos": 1.8,
+      "bpm": 7.19,
+      "obpm": 4.62,
+      "dbpm": 2.57,
+      "vorp": 162.9,
+      "raw_bpm": 6.25,
+      "raw_obpm": 3.96,
+      "raw_dbpm": 2.29,
+      "raw_vorp": 146.19,
+      "rapm": 0.84,
+      "orapm": 1.67,
+      "drapm": -0.83,
+      "stint_minutes": 669.8
+    },
+    {
+      "player_name": "Troy Akeem Gillenwater",
+      "team_code": "DUB",
+      "games_played": 16,
+      "total_minutes": 504.1,
+      "mpg": 31.5,
+      "ppg": 22.1,
+      "rpg": 8.8,
+      "apg": 2.0,
+      "estimated_pos": 3.7,
+      "bpm": 10.5,
+      "obpm": 6.59,
+      "dbpm": 3.91,
+      "vorp": 157.55,
+      "raw_bpm": 10.47,
+      "raw_obpm": 6.57,
+      "raw_dbpm": 3.9,
+      "raw_vorp": 157.2,
+      "rapm": -2.88,
+      "orapm": 0.27,
+      "drapm": -3.15,
+      "stint_minutes": 475.5
+    },
+    {
+      "player_name": "Chad Teron Brown",
+      "team_code": "SMP",
+      "games_played": 14,
+      "total_minutes": 409.5,
+      "mpg": 29.2,
+      "ppg": 14.5,
+      "rpg": 11.7,
+      "apg": 1.2,
+      "estimated_pos": 4.2,
+      "bpm": 12.24,
+      "obpm": 7.34,
+      "dbpm": 4.91,
+      "vorp": 145.83,
+      "raw_bpm": 7.44,
+      "raw_obpm": 3.97,
+      "raw_dbpm": 3.47,
+      "raw_vorp": 96.61,
+      "rapm": 0.04,
+      "orapm": -0.73,
+      "drapm": 0.77,
+      "stint_minutes": 412.9
+    },
+    {
+      "player_name": "Jordan Treyvon Ivy-Curry",
+      "team_code": "SMP",
+      "games_played": 14,
+      "total_minutes": 337.3,
+      "mpg": 24.1,
+      "ppg": 15.5,
+      "rpg": 5.0,
+      "apg": 3.2,
+      "estimated_pos": 2.9,
+      "bpm": 15.11,
+      "obpm": 10.14,
+      "dbpm": 4.97,
+      "vorp": 144.29,
+      "raw_bpm": 8.01,
+      "raw_obpm": 5.17,
+      "raw_dbpm": 2.84,
+      "raw_vorp": 84.44,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Kentrell Debarus Barkley",
+      "team_code": "KBS",
+      "games_played": 21,
+      "total_minutes": 793.4,
+      "mpg": 37.8,
+      "ppg": 24.2,
+      "rpg": 14.4,
+      "apg": 4.2,
+      "estimated_pos": 3.4,
+      "bpm": 5.07,
+      "obpm": 2.04,
+      "dbpm": 3.03,
+      "vorp": 140.19,
+      "raw_bpm": 13.86,
+      "raw_obpm": 8.19,
+      "raw_dbpm": 5.67,
+      "raw_vorp": 314.59,
+      "rapm": -5.29,
+      "orapm": 1.03,
+      "drapm": -6.32,
+      "stint_minutes": 792.9
+    },
+    {
+      "player_name": "Hendrick Xavi Yonga",
+      "team_code": "PJB",
+      "games_played": 27,
+      "total_minutes": 420.3,
+      "mpg": 15.6,
+      "ppg": 3.9,
+      "rpg": 2.4,
+      "apg": 1.5,
+      "estimated_pos": 3.1,
+      "bpm": 11.19,
+      "obpm": 7.52,
+      "dbpm": 3.67,
+      "vorp": 138.56,
+      "raw_bpm": 4.4,
+      "raw_obpm": 2.77,
+      "raw_dbpm": 1.63,
+      "raw_vorp": 67.24,
+      "rapm": -2.71,
+      "orapm": 0.94,
+      "drapm": -3.65,
+      "stint_minutes": 406.5
+    },
+    {
+      "player_name": "Muhamad Arighi",
+      "team_code": "PJB",
+      "games_played": 30,
+      "total_minutes": 362.8,
+      "mpg": 12.1,
+      "ppg": 1.9,
+      "rpg": 1.1,
+      "apg": 0.8,
+      "estimated_pos": 2.8,
+      "bpm": 13.05,
+      "obpm": 9.24,
+      "dbpm": 3.81,
+      "vorp": 136.52,
+      "raw_bpm": 2.66,
+      "raw_obpm": 1.97,
+      "raw_dbpm": 0.69,
+      "raw_vorp": 42.28,
+      "rapm": 0.21,
+      "orapm": 2.48,
+      "drapm": -2.27,
+      "stint_minutes": 335.7
+    },
+    {
+      "player_name": "Rayvonte Detra Rice",
+      "team_code": "KBS",
+      "games_played": 12,
+      "total_minutes": 475.7,
+      "mpg": 39.6,
+      "ppg": 24.8,
+      "rpg": 6.0,
+      "apg": 4.9,
+      "estimated_pos": 2.4,
+      "bpm": 7.48,
+      "obpm": 4.45,
+      "dbpm": 3.03,
+      "vorp": 112.69,
+      "raw_bpm": 13.28,
+      "raw_obpm": 8.51,
+      "raw_dbpm": 4.77,
+      "raw_vorp": 181.72,
+      "rapm": -1.16,
+      "orapm": 4.98,
+      "drapm": -6.14,
+      "stint_minutes": 484.2
+    },
+    {
+      "player_name": "Kenyon Joseph Buffen",
+      "team_code": "RSB",
+      "games_played": 22,
+      "total_minutes": 778.2,
+      "mpg": 35.4,
+      "ppg": 21.5,
+      "rpg": 11.3,
+      "apg": 7.5,
+      "estimated_pos": 2.6,
+      "bpm": 3.71,
+      "obpm": 1.14,
+      "dbpm": 2.57,
+      "vorp": 110.99,
+      "raw_bpm": 12.85,
+      "raw_obpm": 7.54,
+      "raw_dbpm": 5.32,
+      "raw_vorp": 289.0,
+      "rapm": -0.33,
+      "orapm": 3.58,
+      "drapm": -3.91,
+      "stint_minutes": 738.9
+    },
+    {
+      "player_name": "Vincent Rivaldi Kosasih",
+      "team_code": "PJB",
+      "games_played": 27,
+      "total_minutes": 416.3,
+      "mpg": 15.4,
+      "ppg": 3.7,
+      "rpg": 2.9,
+      "apg": 0.8,
+      "estimated_pos": 3.6,
+      "bpm": 7.93,
+      "obpm": 5.37,
+      "dbpm": 2.55,
+      "vorp": 103.31,
+      "raw_bpm": 2.82,
+      "raw_obpm": 1.8,
+      "raw_dbpm": 1.02,
+      "raw_vorp": 50.13,
+      "rapm": 2.69,
+      "orapm": 5.93,
+      "drapm": -3.24,
+      "stint_minutes": 392.7
+    },
+    {
+      "player_name": "Abraham Damar Grahita",
+      "team_code": "SMP",
+      "games_played": 26,
+      "total_minutes": 675.8,
+      "mpg": 26.0,
+      "ppg": 9.3,
+      "rpg": 2.8,
+      "apg": 2.4,
+      "estimated_pos": 2.3,
+      "bpm": 3.97,
+      "obpm": 2.46,
+      "dbpm": 1.51,
+      "vorp": 100.89,
+      "raw_bpm": 3.66,
+      "raw_obpm": 2.25,
+      "raw_dbpm": 1.41,
+      "raw_vorp": 95.61,
+      "rapm": -3.01,
+      "orapm": 1.77,
+      "drapm": -4.78,
+      "stint_minutes": 641.4
+    },
+    {
+      "player_name": "Rakeem Maleek Christmas",
+      "team_code": "HTJ",
+      "games_played": 21,
+      "total_minutes": 715.5,
+      "mpg": 34.1,
+      "ppg": 17.7,
+      "rpg": 9.9,
+      "apg": 2.0,
+      "estimated_pos": 3.8,
+      "bpm": 3.37,
+      "obpm": 0.86,
+      "dbpm": 2.51,
+      "vorp": 96.13,
+      "raw_bpm": 7.59,
+      "raw_obpm": 3.81,
+      "raw_dbpm": 3.77,
+      "raw_vorp": 171.47,
+      "rapm": -1.2,
+      "orapm": 0.24,
+      "drapm": -1.44,
+      "stint_minutes": 710.5
+    },
+    {
+      "player_name": "M Sandy Ibrahim Aziz",
+      "team_code": "SMP",
+      "games_played": 25,
+      "total_minutes": 347.1,
+      "mpg": 13.9,
+      "ppg": 3.4,
+      "rpg": 1.7,
+      "apg": 0.8,
+      "estimated_pos": 3.2,
+      "bpm": 8.16,
+      "obpm": 5.76,
+      "dbpm": 2.4,
+      "vorp": 88.12,
+      "raw_bpm": 3.87,
+      "raw_obpm": 2.76,
+      "raw_dbpm": 1.11,
+      "raw_vorp": 50.94,
+      "rapm": -2.44,
+      "orapm": 1.22,
+      "drapm": -3.66,
+      "stint_minutes": 340.2
+    },
+    {
+      "player_name": "Aaron Craig Fuller",
+      "team_code": "RSB",
+      "games_played": 22,
+      "total_minutes": 785.6,
+      "mpg": 35.7,
+      "ppg": 23.5,
+      "rpg": 10.5,
+      "apg": 2.4,
+      "estimated_pos": 3.6,
+      "bpm": 2.34,
+      "obpm": 0.59,
+      "dbpm": 1.74,
+      "vorp": 85.16,
+      "raw_bpm": 11.83,
+      "raw_obpm": 7.24,
+      "raw_dbpm": 4.6,
+      "raw_vorp": 271.71,
+      "rapm": -1.09,
+      "orapm": 3.43,
+      "drapm": -4.52,
+      "stint_minutes": 756.6
+    },
+    {
+      "player_name": "Niven Antone Glover",
+      "team_code": "SMP",
+      "games_played": 10,
+      "total_minutes": 353.3,
+      "mpg": 35.3,
+      "ppg": 23.3,
+      "rpg": 8.2,
+      "apg": 4.5,
+      "estimated_pos": 2.7,
+      "bpm": 6.8,
+      "obpm": 4.03,
+      "dbpm": 2.78,
+      "vorp": 77.77,
+      "raw_bpm": 11.5,
+      "raw_obpm": 7.31,
+      "raw_dbpm": 4.19,
+      "raw_vorp": 119.27,
+      "rapm": 5.18,
+      "orapm": 5.5,
+      "drapm": -0.32,
+      "stint_minutes": 329.8
+    },
+    {
+      "player_name": "Antoni Erga",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 848.5,
+      "mpg": 26.5,
+      "ppg": 5.9,
+      "rpg": 2.6,
+      "apg": 5.1,
+      "estimated_pos": 1.8,
+      "bpm": 1.55,
+      "obpm": 0.98,
+      "dbpm": 0.57,
+      "vorp": 75.21,
+      "raw_bpm": 3.15,
+      "raw_obpm": 2.1,
+      "raw_dbpm": 1.05,
+      "raw_vorp": 109.3,
+      "rapm": 0.6,
+      "orapm": 5.24,
+      "drapm": -4.64,
+      "stint_minutes": 775.6
+    },
+    {
+      "player_name": "Muhammad Fhirdan Maulana Guntara",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 470.6,
+      "mpg": 14.7,
+      "ppg": 3.0,
+      "rpg": 3.1,
+      "apg": 1.8,
+      "estimated_pos": 3.0,
+      "bpm": 4.34,
+      "obpm": 2.84,
+      "dbpm": 1.5,
+      "vorp": 74.57,
+      "raw_bpm": 3.48,
+      "raw_obpm": 2.24,
+      "raw_dbpm": 1.24,
+      "raw_vorp": 64.43,
+      "rapm": -1.3,
+      "orapm": 2.59,
+      "drapm": -3.89,
+      "stint_minutes": 432.1
+    },
+    {
+      "player_name": "Dame Diagne",
+      "team_code": "SMP",
+      "games_played": 26,
+      "total_minutes": 308.9,
+      "mpg": 11.9,
+      "ppg": 3.1,
+      "rpg": 2.8,
+      "apg": 0.5,
+      "estimated_pos": 3.9,
+      "bpm": 7.32,
+      "obpm": 4.58,
+      "dbpm": 2.73,
+      "vorp": 71.95,
+      "raw_bpm": 3.73,
+      "raw_obpm": 2.08,
+      "raw_dbpm": 1.66,
+      "raw_vorp": 44.28,
+      "rapm": -3.03,
+      "orapm": -0.17,
+      "drapm": -2.86,
+      "stint_minutes": 274.7
+    },
+    {
+      "player_name": "Joao Vitor Franca Dos Santos",
+      "team_code": "THB",
+      "games_played": 13,
+      "total_minutes": 477.5,
+      "mpg": 36.7,
+      "ppg": 25.0,
+      "rpg": 14.2,
+      "apg": 2.2,
+      "estimated_pos": 3.9,
+      "bpm": 4.01,
+      "obpm": 1.16,
+      "dbpm": 2.85,
+      "vorp": 71.69,
+      "raw_bpm": 10.48,
+      "raw_obpm": 5.69,
+      "raw_dbpm": 4.79,
+      "raw_vorp": 148.94,
+      "rapm": -0.25,
+      "orapm": -2.17,
+      "drapm": 1.92,
+      "stint_minutes": 472.7
+    },
+    {
+      "player_name": "Chanceler James Gettys",
+      "team_code": "KBS",
+      "games_played": 12,
+      "total_minutes": 410.4,
+      "mpg": 34.2,
+      "ppg": 18.0,
+      "rpg": 11.9,
+      "apg": 3.9,
+      "estimated_pos": 3.3,
+      "bpm": 4.31,
+      "obpm": 2.19,
+      "dbpm": 2.11,
+      "vorp": 64.69,
+      "raw_bpm": 11.46,
+      "raw_obpm": 7.2,
+      "raw_dbpm": 4.26,
+      "raw_vorp": 138.11,
+      "rapm": 1.51,
+      "orapm": 4.08,
+      "drapm": -2.57,
+      "stint_minutes": 414.0
+    },
+    {
+      "player_name": "David Liberty Nuban",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 744.0,
+      "mpg": 23.2,
+      "ppg": 5.9,
+      "rpg": 1.3,
+      "apg": 1.0,
+      "estimated_pos": 2.8,
+      "bpm": 1.19,
+      "obpm": 0.96,
+      "dbpm": 0.23,
+      "vorp": 59.33,
+      "raw_bpm": 3.96,
+      "raw_obpm": 2.9,
+      "raw_dbpm": 1.06,
+      "raw_vorp": 110.83,
+      "rapm": -3.78,
+      "orapm": 4.82,
+      "drapm": -8.6,
+      "stint_minutes": 662.6
+    },
+    {
+      "player_name": "Widyanta Putra Teja",
+      "team_code": "SMP",
+      "games_played": 23,
+      "total_minutes": 314.1,
+      "mpg": 13.7,
+      "ppg": 3.7,
+      "rpg": 1.5,
+      "apg": 2.0,
+      "estimated_pos": 2.3,
+      "bpm": 4.99,
+      "obpm": 3.4,
+      "dbpm": 1.59,
+      "vorp": 54.88,
+      "raw_bpm": 2.34,
+      "raw_obpm": 1.55,
+      "raw_dbpm": 0.79,
+      "raw_vorp": 34.06,
+      "rapm": -4.2,
+      "orapm": 1.08,
+      "drapm": -5.28,
+      "stint_minutes": 302.8
+    },
+    {
+      "player_name": "Jeantal Cylla",
+      "team_code": "THB",
+      "games_played": 22,
+      "total_minutes": 772.0,
+      "mpg": 35.1,
+      "ppg": 24.4,
+      "rpg": 6.4,
+      "apg": 4.7,
+      "estimated_pos": 2.6,
+      "bpm": 0.6,
+      "obpm": -0.83,
+      "dbpm": 1.42,
+      "vorp": 50.09,
+      "raw_bpm": 11.18,
+      "raw_obpm": 6.58,
+      "raw_dbpm": 4.6,
+      "raw_vorp": 254.28,
+      "rapm": 0.08,
+      "orapm": 3.63,
+      "drapm": -3.55,
+      "stint_minutes": 712.2
+    },
+    {
+      "player_name": "Anto Febryanto Boyratan",
+      "team_code": "PJB",
+      "games_played": 17,
+      "total_minutes": 123.6,
+      "mpg": 7.3,
+      "ppg": 2.2,
+      "rpg": 1.5,
+      "apg": 0.4,
+      "estimated_pos": 3.7,
+      "bpm": 14.2,
+      "obpm": 9.79,
+      "dbpm": 4.4,
+      "vorp": 50.05,
+      "raw_bpm": 1.63,
+      "raw_obpm": 1.0,
+      "raw_dbpm": 0.63,
+      "raw_vorp": 11.21,
+      "rapm": 1.21,
+      "orapm": 4.27,
+      "drapm": -3.06,
+      "stint_minutes": 107.7
+    },
+    {
+      "player_name": "Jabari Akins Quami Peter Narcis",
+      "team_code": "RSB",
+      "games_played": 10,
+      "total_minutes": 330.0,
+      "mpg": 33.0,
+      "ppg": 15.8,
+      "rpg": 9.7,
+      "apg": 2.0,
+      "estimated_pos": 3.6,
+      "bpm": 3.87,
+      "obpm": 1.88,
+      "dbpm": 2.0,
+      "vorp": 48.43,
+      "raw_bpm": 5.02,
+      "raw_obpm": 2.68,
+      "raw_dbpm": 2.34,
+      "raw_vorp": 57.91,
+      "rapm": -2.68,
+      "orapm": 0.14,
+      "drapm": -2.82,
+      "stint_minutes": 328.7
+    },
+    {
+      "player_name": "Joshua Marckus Cunningham",
+      "team_code": "THB",
+      "games_played": 14,
+      "total_minutes": 513.2,
+      "mpg": 36.7,
+      "ppg": 14.7,
+      "rpg": 9.3,
+      "apg": 3.5,
+      "estimated_pos": 3.2,
+      "bpm": 1.63,
+      "obpm": 0.61,
+      "dbpm": 1.02,
+      "vorp": 46.56,
+      "raw_bpm": 8.57,
+      "raw_obpm": 5.47,
+      "raw_dbpm": 3.11,
+      "raw_vorp": 135.64,
+      "rapm": -1.36,
+      "orapm": 1.49,
+      "drapm": -2.85,
+      "stint_minutes": 490.8
+    },
+    {
+      "player_name": "Giorgi Bezhanishvili",
+      "team_code": "SMP",
+      "games_played": 9,
+      "total_minutes": 303.8,
+      "mpg": 33.8,
+      "ppg": 16.9,
+      "rpg": 10.2,
+      "apg": 3.6,
+      "estimated_pos": 3.2,
+      "bpm": 3.73,
+      "obpm": 2.08,
+      "dbpm": 1.66,
+      "vorp": 43.54,
+      "raw_bpm": 6.84,
+      "raw_obpm": 4.25,
+      "raw_dbpm": 2.59,
+      "raw_vorp": 67.17,
+      "rapm": 2.59,
+      "orapm": 0.68,
+      "drapm": 1.91,
+      "stint_minutes": 294.0
+    },
+    {
+      "player_name": "Julian Alexandre Chalias",
+      "team_code": "SMP",
+      "games_played": 25,
+      "total_minutes": 237.7,
+      "mpg": 9.5,
+      "ppg": 1.7,
+      "rpg": 2.6,
+      "apg": 0.3,
+      "estimated_pos": 4.4,
+      "bpm": 5.32,
+      "obpm": 3.55,
+      "dbpm": 1.77,
+      "vorp": 43.48,
+      "raw_bpm": 2.18,
+      "raw_obpm": 1.35,
+      "raw_dbpm": 0.83,
+      "raw_vorp": 24.85,
+      "rapm": -0.15,
+      "orapm": 1.99,
+      "drapm": -2.14,
+      "stint_minutes": 231.5
+    },
+    {
+      "player_name": "Jarvis Terrell Summers",
+      "team_code": "HTJ",
+      "games_played": 6,
+      "total_minutes": 208.5,
+      "mpg": 34.8,
+      "ppg": 17.7,
+      "rpg": 6.0,
+      "apg": 7.2,
+      "estimated_pos": 2.1,
+      "bpm": 6.12,
+      "obpm": 4.12,
+      "dbpm": 2.0,
+      "vorp": 42.34,
+      "raw_bpm": 6.87,
+      "raw_obpm": 4.64,
+      "raw_dbpm": 2.23,
+      "raw_vorp": 46.25,
+      "rapm": -0.98,
+      "orapm": 1.17,
+      "drapm": -2.15,
+      "stint_minutes": 203.2
+    },
+    {
+      "player_name": "Kelvin Sanjaya",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 268.3,
+      "mpg": 8.4,
+      "ppg": 1.8,
+      "rpg": 1.9,
+      "apg": 0.3,
+      "estimated_pos": 4.1,
+      "bpm": 4.22,
+      "obpm": 2.88,
+      "dbpm": 1.34,
+      "vorp": 41.72,
+      "raw_bpm": 2.75,
+      "raw_obpm": 1.85,
+      "raw_dbpm": 0.9,
+      "raw_vorp": 31.83,
+      "rapm": 0.8,
+      "orapm": 3.37,
+      "drapm": -2.57,
+      "stint_minutes": 243.5
+    },
+    {
+      "player_name": "Victory Jacob Emilio Lobbu",
+      "team_code": "PJB",
+      "games_played": 17,
+      "total_minutes": 113.0,
+      "mpg": 6.6,
+      "ppg": 1.8,
+      "rpg": 0.7,
+      "apg": 0.7,
+      "estimated_pos": 2.8,
+      "bpm": 12.16,
+      "obpm": 8.48,
+      "dbpm": 3.68,
+      "vorp": 40.0,
+      "raw_bpm": 1.28,
+      "raw_obpm": 0.87,
+      "raw_dbpm": 0.42,
+      "raw_vorp": 9.27,
+      "rapm": -4.4,
+      "orapm": -1.54,
+      "drapm": -2.86,
+      "stint_minutes": 98.0
+    },
+    {
+      "player_name": "Hardianus Hardianus",
+      "team_code": "DUB",
+      "games_played": 26,
+      "total_minutes": 426.4,
+      "mpg": 16.4,
+      "ppg": 4.7,
+      "rpg": 1.7,
+      "apg": 2.1,
+      "estimated_pos": 2.2,
+      "bpm": 1.51,
+      "obpm": 1.17,
+      "dbpm": 0.34,
+      "vorp": 37.37,
+      "raw_bpm": 3.39,
+      "raw_obpm": 2.48,
+      "raw_dbpm": 0.9,
+      "raw_vorp": 57.41,
+      "rapm": -2.62,
+      "orapm": 1.68,
+      "drapm": -4.3,
+      "stint_minutes": 405.9
+    },
+    {
+      "player_name": "Pandu Wiguna",
+      "team_code": "SMP",
+      "games_played": 21,
+      "total_minutes": 212.0,
+      "mpg": 10.1,
+      "ppg": 2.0,
+      "rpg": 2.4,
+      "apg": 0.6,
+      "estimated_pos": 3.7,
+      "bpm": 4.57,
+      "obpm": 3.11,
+      "dbpm": 1.47,
+      "vorp": 34.83,
+      "raw_bpm": 2.65,
+      "raw_obpm": 1.76,
+      "raw_dbpm": 0.89,
+      "raw_vorp": 24.67,
+      "rapm": -6.52,
+      "orapm": -0.76,
+      "drapm": -5.76,
+      "stint_minutes": 193.7
+    },
+    {
+      "player_name": "Sevly Victory Adolf Rondonuwu",
+      "team_code": "BHB",
+      "games_played": 32,
+      "total_minutes": 411.0,
+      "mpg": 12.8,
+      "ppg": 4.6,
+      "rpg": 0.8,
+      "apg": 0.6,
+      "estimated_pos": 3.2,
+      "bpm": 1.34,
+      "obpm": 1.02,
+      "dbpm": 0.32,
+      "vorp": 34.32,
+      "raw_bpm": 2.78,
+      "raw_obpm": 2.03,
+      "raw_dbpm": 0.75,
+      "raw_vorp": 49.13,
+      "rapm": -1.78,
+      "orapm": 3.07,
+      "drapm": -4.85,
+      "stint_minutes": 259.4
+    },
+    {
+      "player_name": "Rio Disi",
+      "team_code": "DUB",
+      "games_played": 26,
+      "total_minutes": 625.3,
+      "mpg": 24.1,
+      "ppg": 10.6,
+      "rpg": 2.1,
+      "apg": 2.3,
+      "estimated_pos": 2.4,
+      "bpm": 0.15,
+      "obpm": -0.4,
+      "dbpm": 0.56,
+      "vorp": 33.67,
+      "raw_bpm": 4.36,
+      "raw_obpm": 2.54,
+      "raw_dbpm": 1.82,
+      "raw_vorp": 99.42,
+      "rapm": -4.0,
+      "orapm": 2.39,
+      "drapm": -6.39,
+      "stint_minutes": 574.9
+    },
+    {
+      "player_name": "Dio Tirta Saputra",
+      "team_code": "DUB",
+      "games_played": 26,
+      "total_minutes": 583.9,
+      "mpg": 22.5,
+      "ppg": 9.4,
+      "rpg": 2.1,
+      "apg": 0.8,
+      "estimated_pos": 3.3,
+      "bpm": 0.13,
+      "obpm": -0.21,
+      "dbpm": 0.34,
+      "vorp": 31.03,
+      "raw_bpm": 3.94,
+      "raw_obpm": 2.45,
+      "raw_dbpm": 1.48,
+      "raw_vorp": 86.65,
+      "rapm": 0.66,
+      "orapm": 3.5,
+      "drapm": -2.84,
+      "stint_minutes": 524.8
+    },
+    {
+      "player_name": "Vander Lee Blue II",
+      "team_code": "HTJ",
+      "games_played": 15,
+      "total_minutes": 524.6,
+      "mpg": 35.0,
+      "ppg": 16.0,
+      "rpg": 5.1,
+      "apg": 3.1,
+      "estimated_pos": 3.0,
+      "bpm": 0.18,
+      "obpm": -0.48,
+      "dbpm": 0.66,
+      "vorp": 28.54,
+      "raw_bpm": 7.16,
+      "raw_obpm": 4.4,
+      "raw_dbpm": 2.75,
+      "raw_vorp": 120.1,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Hans Abraham",
+      "team_code": "BHB",
+      "games_played": 20,
+      "total_minutes": 132.9,
+      "mpg": 6.6,
+      "ppg": 1.6,
+      "rpg": 0.3,
+      "apg": 0.5,
+      "estimated_pos": 2.8,
+      "bpm": 6.5,
+      "obpm": 4.49,
+      "dbpm": 2.01,
+      "vorp": 28.24,
+      "raw_bpm": 2.11,
+      "raw_obpm": 1.42,
+      "raw_dbpm": 0.69,
+      "raw_vorp": 13.65,
+      "rapm": -4.99,
+      "orapm": -1.77,
+      "drapm": -3.22,
+      "stint_minutes": 107.2
+    },
+    {
+      "player_name": "Putu J. Satria Pande",
+      "team_code": "PJB",
+      "games_played": 21,
+      "total_minutes": 154.2,
+      "mpg": 7.3,
+      "ppg": 1.6,
+      "rpg": 1.5,
+      "apg": 0.6,
+      "estimated_pos": 3.2,
+      "bpm": 5.18,
+      "obpm": 3.6,
+      "dbpm": 1.58,
+      "vorp": 27.66,
+      "raw_bpm": 1.94,
+      "raw_obpm": 1.33,
+      "raw_dbpm": 0.61,
+      "raw_vorp": 15.2,
+      "rapm": 0.17,
+      "orapm": 2.57,
+      "drapm": -2.4,
+      "stint_minutes": 145.5
+    },
+    {
+      "player_name": "Mckenzie Zachary Moore",
+      "team_code": "RJM",
+      "games_played": 5,
+      "total_minutes": 180.5,
+      "mpg": 36.1,
+      "ppg": 19.6,
+      "rpg": 11.4,
+      "apg": 11.4,
+      "estimated_pos": 2.1,
+      "bpm": 4.05,
+      "obpm": 2.03,
+      "dbpm": 2.01,
+      "vorp": 27.28,
+      "raw_bpm": 11.01,
+      "raw_obpm": 6.91,
+      "raw_dbpm": 4.1,
+      "raw_vorp": 58.7,
+      "rapm": -5.96,
+      "orapm": -2.96,
+      "drapm": -3.0,
+      "stint_minutes": 182.2
+    },
+    {
+      "player_name": "Patrick Nikolas",
+      "team_code": "DUB",
+      "games_played": 25,
+      "total_minutes": 435.0,
+      "mpg": 17.4,
+      "ppg": 3.7,
+      "rpg": 3.4,
+      "apg": 0.9,
+      "estimated_pos": 3.5,
+      "bpm": 0.34,
+      "obpm": -0.01,
+      "dbpm": 0.35,
+      "vorp": 25.49,
+      "raw_bpm": 2.48,
+      "raw_obpm": 1.49,
+      "raw_dbpm": 1.0,
+      "raw_vorp": 48.77,
+      "rapm": -4.32,
+      "orapm": 2.19,
+      "drapm": -6.51,
+      "stint_minutes": 388.8
+    },
+    {
+      "player_name": "Muhamad Hafizh",
+      "team_code": "RSB",
+      "games_played": 20,
+      "total_minutes": 251.3,
+      "mpg": 12.6,
+      "ppg": 3.3,
+      "rpg": 1.5,
+      "apg": 2.2,
+      "estimated_pos": 2.2,
+      "bpm": 2.0,
+      "obpm": 1.2,
+      "dbpm": 0.8,
+      "vorp": 25.12,
+      "raw_bpm": 2.86,
+      "raw_obpm": 1.8,
+      "raw_dbpm": 1.05,
+      "raw_vorp": 30.51,
+      "rapm": -1.46,
+      "orapm": 0.02,
+      "drapm": -1.48,
+      "stint_minutes": 237.7
+    },
+    {
+      "player_name": "Radithyo Wibowo",
+      "team_code": "DUB",
+      "games_played": 19,
+      "total_minutes": 153.9,
+      "mpg": 8.1,
+      "ppg": 1.9,
+      "rpg": 0.6,
+      "apg": 0.8,
+      "estimated_pos": 2.6,
+      "bpm": 3.72,
+      "obpm": 2.42,
+      "dbpm": 1.3,
+      "vorp": 22.0,
+      "raw_bpm": 1.15,
+      "raw_obpm": 0.62,
+      "raw_dbpm": 0.53,
+      "raw_vorp": 12.13,
+      "rapm": 2.93,
+      "orapm": 6.53,
+      "drapm": -3.6,
+      "stint_minutes": 132.2
+    },
+    {
+      "player_name": "Daniel Timothy Wenas",
+      "team_code": "BHB",
+      "games_played": 21,
+      "total_minutes": 176.4,
+      "mpg": 8.4,
+      "ppg": 2.6,
+      "rpg": 1.0,
+      "apg": 0.5,
+      "estimated_pos": 3.2,
+      "bpm": 2.42,
+      "obpm": 1.79,
+      "dbpm": 0.63,
+      "vorp": 19.49,
+      "raw_bpm": 2.01,
+      "raw_obpm": 1.5,
+      "raw_dbpm": 0.51,
+      "raw_vorp": 17.68,
+      "rapm": -4.52,
+      "orapm": 1.12,
+      "drapm": -5.64,
+      "stint_minutes": 174.8
+    },
+    {
+      "player_name": "Andrew William Lensun",
+      "team_code": "PJB",
+      "games_played": 8,
+      "total_minutes": 56.9,
+      "mpg": 7.1,
+      "ppg": 0.8,
+      "rpg": 0.9,
+      "apg": 1.0,
+      "estimated_pos": 2.8,
+      "bpm": 10.37,
+      "obpm": 7.28,
+      "dbpm": 3.08,
+      "vorp": 17.59,
+      "raw_bpm": 1.07,
+      "raw_obpm": 0.77,
+      "raw_dbpm": 0.29,
+      "raw_vorp": 4.36,
+      "rapm": 0.18,
+      "orapm": 3.12,
+      "drapm": -2.94,
+      "stint_minutes": 48.1
+    },
+    {
+      "player_name": "Muhammed Aofar Hedyan",
+      "team_code": "HTJ",
+      "games_played": 22,
+      "total_minutes": 411.7,
+      "mpg": 18.7,
+      "ppg": 3.9,
+      "rpg": 1.3,
+      "apg": 2.2,
+      "estimated_pos": 1.8,
+      "bpm": -0.57,
+      "obpm": -0.61,
+      "dbpm": 0.04,
+      "vorp": 14.72,
+      "raw_bpm": 2.71,
+      "raw_obpm": 1.69,
+      "raw_dbpm": 1.02,
+      "raw_vorp": 48.47,
+      "rapm": -2.81,
+      "orapm": 2.15,
+      "drapm": -4.96,
+      "stint_minutes": 391.3
+    },
+    {
+      "player_name": "Sahid Muhamad Abdul Kasim",
+      "team_code": "HTJ",
+      "games_played": 18,
+      "total_minutes": 177.8,
+      "mpg": 9.9,
+      "ppg": 2.5,
+      "rpg": 1.3,
+      "apg": 0.7,
+      "estimated_pos": 3.3,
+      "bpm": 1.23,
+      "obpm": 0.92,
+      "dbpm": 0.32,
+      "vorp": 14.38,
+      "raw_bpm": 2.48,
+      "raw_obpm": 1.79,
+      "raw_dbpm": 0.69,
+      "raw_vorp": 19.9,
+      "rapm": -1.39,
+      "orapm": 2.68,
+      "drapm": -4.07,
+      "stint_minutes": 166.2
+    },
+    {
+      "player_name": "Aldy Izzatur Rachman",
+      "team_code": "PJB",
+      "games_played": 9,
+      "total_minutes": 47.6,
+      "mpg": 5.3,
+      "ppg": 1.1,
+      "rpg": 0.7,
+      "apg": 0.1,
+      "estimated_pos": 4.1,
+      "bpm": 9.37,
+      "obpm": 6.47,
+      "dbpm": 2.9,
+      "vorp": 13.53,
+      "raw_bpm": 1.06,
+      "raw_obpm": 0.65,
+      "raw_dbpm": 0.41,
+      "raw_vorp": 3.64,
+      "rapm": -2.42,
+      "orapm": -1.22,
+      "drapm": -1.2,
+      "stint_minutes": 38.9
+    },
+    {
+      "player_name": "Yesaya Alessandro Saudale",
+      "team_code": "THB",
+      "games_played": 12,
+      "total_minutes": 377.0,
+      "mpg": 31.4,
+      "ppg": 9.6,
+      "rpg": 5.2,
+      "apg": 5.8,
+      "estimated_pos": 2.2,
+      "bpm": -0.64,
+      "obpm": -1.23,
+      "dbpm": 0.59,
+      "vorp": 12.8,
+      "raw_bpm": 6.26,
+      "raw_obpm": 3.6,
+      "raw_dbpm": 2.66,
+      "raw_vorp": 77.87,
+      "rapm": -1.72,
+      "orapm": 2.09,
+      "drapm": -3.81,
+      "stint_minutes": 540.1
+    },
+    {
+      "player_name": "Bryan Fernando Korisano",
+      "team_code": "DUB",
+      "games_played": 11,
+      "total_minutes": 151.1,
+      "mpg": 13.7,
+      "ppg": 3.2,
+      "rpg": 0.6,
+      "apg": 0.5,
+      "estimated_pos": 2.9,
+      "bpm": 1.3,
+      "obpm": 0.86,
+      "dbpm": 0.44,
+      "vorp": 12.46,
+      "raw_bpm": 0.94,
+      "raw_obpm": 0.62,
+      "raw_dbpm": 0.33,
+      "raw_vorp": 11.12,
+      "rapm": -4.16,
+      "orapm": 1.74,
+      "drapm": -5.9,
+      "stint_minutes": 138.5
+    },
+    {
+      "player_name": "Danny Ray",
+      "team_code": "RSB",
+      "games_played": 21,
+      "total_minutes": 247.3,
+      "mpg": 11.8,
+      "ppg": 3.4,
+      "rpg": 1.1,
+      "apg": 0.9,
+      "estimated_pos": 2.8,
+      "bpm": -0.31,
+      "obpm": -0.06,
+      "dbpm": -0.25,
+      "vorp": 10.47,
+      "raw_bpm": 2.83,
+      "raw_obpm": 2.13,
+      "raw_dbpm": 0.69,
+      "raw_vorp": 29.83,
+      "rapm": -1.79,
+      "orapm": 0.93,
+      "drapm": -2.72,
+      "stint_minutes": 240.4
+    },
+    {
+      "player_name": "Arki Dikania Wisnu",
+      "team_code": "DUB",
+      "games_played": 21,
+      "total_minutes": 278.3,
+      "mpg": 13.3,
+      "ppg": 4.2,
+      "rpg": 1.5,
+      "apg": 1.0,
+      "estimated_pos": 3.3,
+      "bpm": -0.55,
+      "obpm": -0.68,
+      "dbpm": 0.13,
+      "vorp": 10.1,
+      "raw_bpm": 2.46,
+      "raw_obpm": 1.42,
+      "raw_dbpm": 1.03,
+      "raw_vorp": 31.02,
+      "rapm": -4.9,
+      "orapm": 1.56,
+      "drapm": -6.46,
+      "stint_minutes": 242.6
+    },
+    {
+      "player_name": "Erick Ibrahim Junior",
+      "team_code": "DUB",
+      "games_played": 20,
+      "total_minutes": 361.3,
+      "mpg": 18.1,
+      "ppg": 6.8,
+      "rpg": 2.9,
+      "apg": 0.9,
+      "estimated_pos": 3.5,
+      "bpm": -0.9,
+      "obpm": -1.06,
+      "dbpm": 0.17,
+      "vorp": 9.97,
+      "raw_bpm": 4.14,
+      "raw_obpm": 2.46,
+      "raw_dbpm": 1.68,
+      "raw_vorp": 55.47,
+      "rapm": -2.28,
+      "orapm": 2.38,
+      "drapm": -4.66,
+      "stint_minutes": 310.0
+    },
+    {
+      "player_name": "Kennie Elbert Kristanto",
+      "team_code": "DUB",
+      "games_played": 3,
+      "total_minutes": 36.1,
+      "mpg": 12.0,
+      "ppg": 2.7,
+      "rpg": 1.7,
+      "apg": 1.7,
+      "estimated_pos": 2.8,
+      "bpm": 8.33,
+      "obpm": 5.73,
+      "dbpm": 2.6,
+      "vorp": 9.32,
+      "raw_bpm": 0.24,
+      "raw_obpm": 0.07,
+      "raw_dbpm": 0.17,
+      "raw_vorp": 2.02,
+      "rapm": -4.3,
+      "orapm": -2.24,
+      "drapm": -2.06,
+      "stint_minutes": 27.9
+    },
+    {
+      "player_name": "Arthur Vadel Krisma Putra",
+      "team_code": "DUB",
+      "games_played": 10,
+      "total_minutes": 59.8,
+      "mpg": 6.0,
+      "ppg": 1.6,
+      "rpg": 1.5,
+      "apg": 0.0,
+      "estimated_pos": 4.7,
+      "bpm": 4.06,
+      "obpm": 2.73,
+      "dbpm": 1.33,
+      "vorp": 9.06,
+      "raw_bpm": 0.86,
+      "raw_obpm": 0.49,
+      "raw_dbpm": 0.37,
+      "raw_vorp": 4.27,
+      "rapm": -3.35,
+      "orapm": -1.81,
+      "drapm": -1.54,
+      "stint_minutes": 46.5
+    },
+    {
+      "player_name": "Greans Chandra Bartes Tangkulung",
+      "team_code": "SMP",
+      "games_played": 5,
+      "total_minutes": 32.9,
+      "mpg": 6.6,
+      "ppg": 2.0,
+      "rpg": 1.6,
+      "apg": 1.6,
+      "estimated_pos": 2.6,
+      "bpm": 8.99,
+      "obpm": 6.33,
+      "dbpm": 2.66,
+      "vorp": 9.04,
+      "raw_bpm": 0.96,
+      "raw_obpm": 0.71,
+      "raw_dbpm": 0.25,
+      "raw_vorp": 2.44,
+      "rapm": 1.93,
+      "orapm": 3.68,
+      "drapm": -1.75,
+      "stint_minutes": 26.9
+    },
+    {
+      "player_name": "Rheza Saputra Butarbutar",
+      "team_code": "RSB",
+      "games_played": 14,
+      "total_minutes": 50.6,
+      "mpg": 3.6,
+      "ppg": 1.1,
+      "rpg": 0.6,
+      "apg": 0.2,
+      "estimated_pos": 3.3,
+      "bpm": 4.88,
+      "obpm": 3.45,
+      "dbpm": 1.43,
+      "vorp": 8.71,
+      "raw_bpm": 0.69,
+      "raw_obpm": 0.52,
+      "raw_dbpm": 0.18,
+      "raw_vorp": 3.41,
+      "rapm": 5.19,
+      "orapm": 3.32,
+      "drapm": 1.87,
+      "stint_minutes": 36.7
+    },
+    {
+      "player_name": "Calvin Chrissler",
+      "team_code": "BHB",
+      "games_played": 11,
+      "total_minutes": 52.6,
+      "mpg": 4.8,
+      "ppg": 0.6,
+      "rpg": 0.1,
+      "apg": 0.3,
+      "estimated_pos": 2.3,
+      "bpm": 4.18,
+      "obpm": 2.93,
+      "dbpm": 1.26,
+      "vorp": 8.13,
+      "raw_bpm": 0.72,
+      "raw_obpm": 0.5,
+      "raw_dbpm": 0.22,
+      "raw_vorp": 3.58,
+      "rapm": -6.16,
+      "orapm": -5.69,
+      "drapm": -0.47,
+      "stint_minutes": 48.1
+    },
+    {
+      "player_name": "Raden Muhammad Raisha Ramadhan Ma'Mur",
+      "team_code": "SMP",
+      "games_played": 6,
+      "total_minutes": 29.6,
+      "mpg": 4.9,
+      "ppg": 2.2,
+      "rpg": 1.0,
+      "apg": 0.3,
+      "estimated_pos": 3.2,
+      "bpm": 8.55,
+      "obpm": 5.99,
+      "dbpm": 2.56,
+      "vorp": 7.8,
+      "raw_bpm": 1.05,
+      "raw_obpm": 0.74,
+      "raw_dbpm": 0.31,
+      "raw_vorp": 2.26,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Muhammad Rizal Falconi",
+      "team_code": "HTJ",
+      "games_played": 10,
+      "total_minutes": 149.2,
+      "mpg": 14.9,
+      "ppg": 2.6,
+      "rpg": 3.1,
+      "apg": 0.9,
+      "estimated_pos": 3.8,
+      "bpm": -0.11,
+      "obpm": -0.22,
+      "dbpm": 0.11,
+      "vorp": 7.04,
+      "raw_bpm": 1.4,
+      "raw_obpm": 0.83,
+      "raw_dbpm": 0.56,
+      "raw_vorp": 12.67,
+      "rapm": 1.63,
+      "orapm": 3.87,
+      "drapm": -2.24,
+      "stint_minutes": 144.0
+    },
+    {
+      "player_name": "Daniel William Tunasey Salamena",
+      "team_code": "RSB",
+      "games_played": 21,
+      "total_minutes": 309.6,
+      "mpg": 14.7,
+      "ppg": 4.3,
+      "rpg": 1.2,
+      "apg": 1.2,
+      "estimated_pos": 2.3,
+      "bpm": -1.15,
+      "obpm": -0.84,
+      "dbpm": -0.31,
+      "vorp": 6.58,
+      "raw_bpm": 3.87,
+      "raw_obpm": 2.67,
+      "raw_dbpm": 1.2,
+      "raw_vorp": 45.41,
+      "rapm": -1.42,
+      "orapm": 4.54,
+      "drapm": -5.96,
+      "stint_minutes": 288.7
+    },
+    {
+      "player_name": "Januar Kuntara",
+      "team_code": "HTJ",
+      "games_played": 15,
+      "total_minutes": 182.8,
+      "mpg": 12.2,
+      "ppg": 1.9,
+      "rpg": 1.1,
+      "apg": 1.2,
+      "estimated_pos": 2.2,
+      "bpm": -0.71,
+      "obpm": -0.52,
+      "dbpm": -0.18,
+      "vorp": 5.91,
+      "raw_bpm": 2.25,
+      "raw_obpm": 1.55,
+      "raw_dbpm": 0.7,
+      "raw_vorp": 19.42,
+      "rapm": -1.6,
+      "orapm": -0.74,
+      "drapm": -0.86,
+      "stint_minutes": 178.0
+    },
+    {
+      "player_name": "Fernando Fransco Manansang",
+      "team_code": "RSB",
+      "games_played": 11,
+      "total_minutes": 45.6,
+      "mpg": 4.1,
+      "ppg": 1.7,
+      "rpg": 0.5,
+      "apg": 0.1,
+      "estimated_pos": 3.4,
+      "bpm": 2.97,
+      "obpm": 2.09,
+      "dbpm": 0.88,
+      "vorp": 5.67,
+      "raw_bpm": 0.71,
+      "raw_obpm": 0.51,
+      "raw_dbpm": 0.2,
+      "raw_vorp": 3.09,
+      "rapm": 1.43,
+      "orapm": 2.08,
+      "drapm": -0.65,
+      "stint_minutes": 41.4
+    },
+    {
+      "player_name": "Habib Tito Aji",
+      "team_code": "RSB",
+      "games_played": 10,
+      "total_minutes": 45.4,
+      "mpg": 4.5,
+      "ppg": 1.3,
+      "rpg": 0.4,
+      "apg": 0.1,
+      "estimated_pos": 3.3,
+      "bpm": 2.39,
+      "obpm": 1.68,
+      "dbpm": 0.7,
+      "vorp": 4.98,
+      "raw_bpm": 0.68,
+      "raw_obpm": 0.49,
+      "raw_dbpm": 0.19,
+      "raw_vorp": 3.04,
+      "rapm": -2.62,
+      "orapm": -1.12,
+      "drapm": -1.5,
+      "stint_minutes": 25.4
+    },
+    {
+      "player_name": "Brandon Van Dorn Jawato",
+      "team_code": "PJB",
+      "games_played": 11,
+      "total_minutes": 186.5,
+      "mpg": 17.0,
+      "ppg": 4.2,
+      "rpg": 1.4,
+      "apg": 0.5,
+      "estimated_pos": 3.6,
+      "bpm": -1.03,
+      "obpm": -0.7,
+      "dbpm": -0.33,
+      "vorp": 4.52,
+      "raw_bpm": 1.34,
+      "raw_obpm": 0.96,
+      "raw_dbpm": 0.38,
+      "raw_vorp": 15.58,
+      "rapm": -1.41,
+      "orapm": 0.69,
+      "drapm": -2.1,
+      "stint_minutes": 189.5
+    },
+    {
+      "player_name": "Almando Davin Nepa Bait",
+      "team_code": "BHB",
+      "games_played": 10,
+      "total_minutes": 29.1,
+      "mpg": 2.9,
+      "ppg": 0.6,
+      "rpg": 0.6,
+      "apg": 0.3,
+      "estimated_pos": 3.0,
+      "bpm": 4.15,
+      "obpm": 2.91,
+      "dbpm": 1.25,
+      "vorp": 4.48,
+      "raw_bpm": 0.59,
+      "raw_obpm": 0.41,
+      "raw_dbpm": 0.18,
+      "raw_vorp": 1.88,
+      "rapm": -0.45,
+      "orapm": 0.69,
+      "drapm": -1.14,
+      "stint_minutes": 20.0
+    },
+    {
+      "player_name": "Richard Kornelius",
+      "team_code": "HTJ",
+      "games_played": 13,
+      "total_minutes": 97.9,
+      "mpg": 7.5,
+      "ppg": 2.0,
+      "rpg": 0.9,
+      "apg": 0.1,
+      "estimated_pos": 4.3,
+      "bpm": -0.35,
+      "obpm": -0.23,
+      "dbpm": -0.12,
+      "vorp": 4.04,
+      "raw_bpm": 1.32,
+      "raw_obpm": 0.94,
+      "raw_dbpm": 0.38,
+      "raw_vorp": 8.13,
+      "rapm": 2.95,
+      "orapm": 3.67,
+      "drapm": -0.72,
+      "stint_minutes": 90.5
+    },
+    {
+      "player_name": "Fatur Dzikri Shihab",
+      "team_code": "RSB",
+      "games_played": 11,
+      "total_minutes": 72.6,
+      "mpg": 6.6,
+      "ppg": 1.8,
+      "rpg": 0.5,
+      "apg": 0.4,
+      "estimated_pos": 2.9,
+      "bpm": -0.1,
+      "obpm": -0.14,
+      "dbpm": 0.04,
+      "vorp": 3.44,
+      "raw_bpm": 0.54,
+      "raw_obpm": 0.31,
+      "raw_dbpm": 0.23,
+      "raw_vorp": 4.61,
+      "rapm": -5.75,
+      "orapm": -0.21,
+      "drapm": -5.54,
+      "stint_minutes": 68.7
+    },
+    {
+      "player_name": "Juan Laurent Kokodiputra",
+      "team_code": "RSB",
+      "games_played": 20,
+      "total_minutes": 283.9,
+      "mpg": 14.2,
+      "ppg": 2.9,
+      "rpg": 2.1,
+      "apg": 1.1,
+      "estimated_pos": 3.1,
+      "bpm": -1.56,
+      "obpm": -1.22,
+      "dbpm": -0.34,
+      "vorp": 3.14,
+      "raw_bpm": 1.67,
+      "raw_obpm": 1.04,
+      "raw_dbpm": 0.64,
+      "raw_vorp": 26.08,
+      "rapm": -1.79,
+      "orapm": 2.23,
+      "drapm": -4.02,
+      "stint_minutes": 262.9
+    },
+    {
+      "player_name": "James Muwardi",
+      "team_code": "HTJ",
+      "games_played": 10,
+      "total_minutes": 32.7,
+      "mpg": 3.3,
+      "ppg": 0.4,
+      "rpg": 0.5,
+      "apg": 0.1,
+      "estimated_pos": 3.4,
+      "bpm": 1.62,
+      "obpm": 1.13,
+      "dbpm": 0.48,
+      "vorp": 2.96,
+      "raw_bpm": 0.41,
+      "raw_obpm": 0.29,
+      "raw_dbpm": 0.12,
+      "raw_vorp": 1.97,
+      "rapm": -2.44,
+      "orapm": -1.68,
+      "drapm": -0.76,
+      "stint_minutes": 31.1
+    },
+    {
+      "player_name": "Karl Patrick Utiarahman",
+      "team_code": "SMP",
+      "games_played": 3,
+      "total_minutes": 22.5,
+      "mpg": 7.5,
+      "ppg": 1.3,
+      "rpg": 0.3,
+      "apg": 0.3,
+      "estimated_pos": 2.4,
+      "bpm": 3.13,
+      "obpm": 2.22,
+      "dbpm": 0.91,
+      "vorp": 2.89,
+      "raw_bpm": 0.35,
+      "raw_obpm": 0.27,
+      "raw_dbpm": 0.08,
+      "raw_vorp": 1.32,
+      "rapm": 0.16,
+      "orapm": 1.16,
+      "drapm": -1.0,
+      "stint_minutes": 17.0
+    },
+    {
+      "player_name": "Elang Satria Rajendra Dewanto",
+      "team_code": "DUB",
+      "games_played": 2,
+      "total_minutes": 17.2,
+      "mpg": 8.6,
+      "ppg": 1.5,
+      "rpg": 1.0,
+      "apg": 1.0,
+      "estimated_pos": 2.4,
+      "bpm": 4.08,
+      "obpm": 2.88,
+      "dbpm": 1.21,
+      "vorp": 2.62,
+      "raw_bpm": 0.57,
+      "raw_obpm": 0.42,
+      "raw_dbpm": 0.15,
+      "raw_vorp": 1.11,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Oka Ananta Yogiswara",
+      "team_code": "PJB",
+      "games_played": 4,
+      "total_minutes": 15.1,
+      "mpg": 3.8,
+      "ppg": 1.5,
+      "rpg": 1.2,
+      "apg": 0.8,
+      "estimated_pos": 2.7,
+      "bpm": 3.63,
+      "obpm": 2.54,
+      "dbpm": 1.09,
+      "vorp": 2.12,
+      "raw_bpm": 0.79,
+      "raw_obpm": 0.55,
+      "raw_dbpm": 0.24,
+      "raw_vorp": 1.05,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Yesaya A. Saudale",
+      "team_code": "THB",
+      "games_played": 6,
+      "total_minutes": 168.1,
+      "mpg": 28.0,
+      "ppg": 4.3,
+      "rpg": 5.3,
+      "apg": 6.5,
+      "estimated_pos": 2.0,
+      "bpm": -1.56,
+      "obpm": -1.59,
+      "dbpm": 0.04,
+      "vorp": 1.87,
+      "raw_bpm": 1.87,
+      "raw_obpm": 0.81,
+      "raw_dbpm": 1.07,
+      "raw_vorp": 16.28,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Galank Gunawan",
+      "team_code": "RSB",
+      "games_played": 22,
+      "total_minutes": 142.5,
+      "mpg": 6.5,
+      "ppg": 0.4,
+      "rpg": 2.0,
+      "apg": 0.2,
+      "estimated_pos": 4.4,
+      "bpm": -1.73,
+      "obpm": -1.2,
+      "dbpm": -0.54,
+      "vorp": 0.96,
+      "raw_bpm": 1.4,
+      "raw_obpm": 1.0,
+      "raw_dbpm": 0.41,
+      "raw_vorp": 12.13,
+      "rapm": 0.16,
+      "orapm": 1.32,
+      "drapm": -1.16,
+      "stint_minutes": 125.3
+    },
+    {
+      "player_name": "Arlan Alexander Sisnowidono Sitorus",
+      "team_code": "HTJ",
+      "games_played": 10,
+      "total_minutes": 56.7,
+      "mpg": 5.7,
+      "ppg": 1.2,
+      "rpg": 0.5,
+      "apg": 0.0,
+      "estimated_pos": 3.9,
+      "bpm": -1.42,
+      "obpm": -0.99,
+      "dbpm": -0.43,
+      "vorp": 0.82,
+      "raw_bpm": 0.86,
+      "raw_obpm": 0.61,
+      "raw_dbpm": 0.25,
+      "raw_vorp": 4.05,
+      "rapm": 1.12,
+      "orapm": 2.61,
+      "drapm": -1.49,
+      "stint_minutes": 53.4
+    },
+    {
+      "player_name": "Matthew Bryan Maranata",
+      "team_code": "HTJ",
+      "games_played": 21,
+      "total_minutes": 149.5,
+      "mpg": 7.1,
+      "ppg": 1.0,
+      "rpg": 0.8,
+      "apg": 0.5,
+      "estimated_pos": 3.3,
+      "bpm": -1.78,
+      "obpm": -1.23,
+      "dbpm": -0.55,
+      "vorp": 0.81,
+      "raw_bpm": 1.48,
+      "raw_obpm": 1.06,
+      "raw_dbpm": 0.43,
+      "raw_vorp": 13.02,
+      "rapm": 1.2,
+      "orapm": 3.5,
+      "drapm": -2.3,
+      "stint_minutes": 140.9
+    },
+    {
+      "player_name": "Paschal Christopher Daniel Tansil",
+      "team_code": "HTJ",
+      "games_played": 4,
+      "total_minutes": 17.2,
+      "mpg": 4.3,
+      "ppg": 1.8,
+      "rpg": 0.5,
+      "apg": 0.0,
+      "estimated_pos": 3.6,
+      "bpm": -0.78,
+      "obpm": -0.54,
+      "dbpm": -0.24,
+      "vorp": 0.53,
+      "raw_bpm": 0.32,
+      "raw_obpm": 0.24,
+      "raw_dbpm": 0.09,
+      "raw_vorp": 1.0,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Muhammad Rizky Ari Daffa",
+      "team_code": "BHB",
+      "games_played": 3,
+      "total_minutes": 13.9,
+      "mpg": 4.6,
+      "ppg": 0.7,
+      "rpg": 0.7,
+      "apg": 0.3,
+      "estimated_pos": 2.4,
+      "bpm": -0.47,
+      "obpm": -0.32,
+      "dbpm": -0.15,
+      "vorp": 0.53,
+      "raw_bpm": 0.04,
+      "raw_obpm": 0.04,
+      "raw_dbpm": -0.0,
+      "raw_vorp": 0.71,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Andrian Danny Christianto",
+      "team_code": "RJM",
+      "games_played": 2,
+      "total_minutes": 18.8,
+      "mpg": 9.4,
+      "ppg": 1.5,
+      "rpg": 1.5,
+      "apg": 0.0,
+      "estimated_pos": 4.9,
+      "bpm": -0.93,
+      "obpm": -0.67,
+      "dbpm": -0.26,
+      "vorp": 0.5,
+      "raw_bpm": 0.2,
+      "raw_obpm": 0.13,
+      "raw_dbpm": 0.08,
+      "raw_vorp": 1.04,
+      "rapm": -1.01,
+      "orapm": 0.12,
+      "drapm": -1.13,
+      "stint_minutes": 18.2
+    },
+    {
+      "player_name": "M. Aulaz Ariezky",
+      "team_code": "PCF",
+      "games_played": 1,
+      "total_minutes": 5.5,
+      "mpg": 5.5,
+      "ppg": 0.0,
+      "rpg": 0.0,
+      "apg": 0.0,
+      "estimated_pos": 3.0,
+      "bpm": 0.72,
+      "obpm": 0.51,
+      "dbpm": 0.21,
+      "vorp": 0.37,
+      "raw_bpm": 0.04,
+      "raw_obpm": 0.03,
+      "raw_dbpm": 0.01,
+      "raw_vorp": 0.28,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Padre Taranngiar Hosbach",
+      "team_code": "HTJ",
+      "games_played": 15,
+      "total_minutes": 65.6,
+      "mpg": 4.4,
+      "ppg": 0.9,
+      "rpg": 1.1,
+      "apg": 0.2,
+      "estimated_pos": 3.6,
+      "bpm": -1.79,
+      "obpm": -1.28,
+      "dbpm": -0.5,
+      "vorp": 0.35,
+      "raw_bpm": 1.24,
+      "raw_obpm": 0.84,
+      "raw_dbpm": 0.41,
+      "raw_vorp": 5.32,
+      "rapm": -2.28,
+      "orapm": 0.95,
+      "drapm": -3.23,
+      "stint_minutes": 61.9
+    },
+    {
+      "player_name": "Oktora Raihan Azzuri Andhiky",
+      "team_code": "BHB",
+      "games_played": 1,
+      "total_minutes": 2.4,
+      "mpg": 2.4,
+      "ppg": 0.0,
+      "rpg": 1.0,
+      "apg": 0.0,
+      "estimated_pos": 5.0,
+      "bpm": 0.47,
+      "obpm": 0.33,
+      "dbpm": 0.14,
+      "vorp": 0.15,
+      "raw_bpm": 0.03,
+      "raw_obpm": 0.02,
+      "raw_dbpm": 0.01,
+      "raw_vorp": 0.12,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Hosea Kenneth",
+      "team_code": "SMP",
+      "games_played": 1,
+      "total_minutes": 2.2,
+      "mpg": 2.2,
+      "ppg": 0.0,
+      "rpg": 0.0,
+      "apg": 0.0,
+      "estimated_pos": 3.0,
+      "bpm": 0.39,
+      "obpm": 0.28,
+      "dbpm": 0.12,
+      "vorp": 0.13,
+      "raw_bpm": 0.05,
+      "raw_obpm": 0.04,
+      "raw_dbpm": 0.01,
+      "raw_vorp": 0.11,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Frederico Nathaniel Darmawan",
+      "team_code": "PCF",
+      "games_played": 4,
+      "total_minutes": 4.8,
+      "mpg": 1.2,
+      "ppg": 0.0,
+      "rpg": 0.5,
+      "apg": 0.0,
+      "estimated_pos": 4.2,
+      "bpm": -1.09,
+      "obpm": -0.77,
+      "dbpm": -0.33,
+      "vorp": 0.11,
+      "raw_bpm": 0.09,
+      "raw_obpm": 0.06,
+      "raw_dbpm": 0.03,
+      "raw_vorp": 0.25,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "I Nyoman Bagus Bhaskara Daneswara",
+      "team_code": "THB",
+      "games_played": 3,
+      "total_minutes": 4.0,
+      "mpg": 1.3,
+      "ppg": 0.0,
+      "rpg": 0.0,
+      "apg": 0.0,
+      "estimated_pos": 3.0,
+      "bpm": -1.08,
+      "obpm": -0.75,
+      "dbpm": -0.33,
+      "vorp": 0.09,
+      "raw_bpm": 0.07,
+      "raw_obpm": 0.06,
+      "raw_dbpm": 0.02,
+      "raw_vorp": 0.21,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Candra Irawan",
+      "team_code": "PJB",
+      "games_played": 1,
+      "total_minutes": 1.1,
+      "mpg": 1.1,
+      "ppg": 0.0,
+      "rpg": 0.0,
+      "apg": 0.0,
+      "estimated_pos": 3.0,
+      "bpm": 0.24,
+      "obpm": 0.17,
+      "dbpm": 0.07,
+      "vorp": 0.06,
+      "raw_bpm": 0.03,
+      "raw_obpm": 0.02,
+      "raw_dbpm": 0.01,
+      "raw_vorp": 0.06,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Raden Nathaniq Sardy",
+      "team_code": "SWS",
+      "games_played": 1,
+      "total_minutes": 3.9,
+      "mpg": 3.9,
+      "ppg": 0.0,
+      "rpg": 0.0,
+      "apg": 0.0,
+      "estimated_pos": 3.0,
+      "bpm": -1.81,
+      "obpm": -1.27,
+      "dbpm": -0.54,
+      "vorp": 0.02,
+      "raw_bpm": -0.04,
+      "raw_obpm": -0.03,
+      "raw_dbpm": -0.01,
+      "raw_vorp": 0.19,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Muhammad Bayu Keanu Syahputra",
+      "team_code": "RJM",
+      "games_played": 1,
+      "total_minutes": 5.4,
+      "mpg": 5.4,
+      "ppg": 1.0,
+      "rpg": 1.0,
+      "apg": 0.0,
+      "estimated_pos": 5.0,
+      "bpm": -1.92,
+      "obpm": -1.37,
+      "dbpm": -0.56,
+      "vorp": 0.01,
+      "raw_bpm": 0.1,
+      "raw_obpm": 0.05,
+      "raw_dbpm": 0.05,
+      "raw_vorp": 0.28,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Yordan Ezra Marcellino",
+      "team_code": "KBS",
+      "games_played": 2,
+      "total_minutes": 7.4,
+      "mpg": 3.7,
+      "ppg": 2.0,
+      "rpg": 0.5,
+      "apg": 1.5,
+      "estimated_pos": 1.6,
+      "bpm": -2.39,
+      "obpm": -1.65,
+      "dbpm": -0.75,
+      "vorp": -0.07,
+      "raw_bpm": 0.2,
+      "raw_obpm": 0.17,
+      "raw_dbpm": 0.03,
+      "raw_vorp": 0.41,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Luis Jovan Golung",
+      "team_code": "HTJ",
+      "games_played": 6,
+      "total_minutes": 51.3,
+      "mpg": 8.6,
+      "ppg": 1.8,
+      "rpg": 0.5,
+      "apg": 0.8,
+      "estimated_pos": 1.7,
+      "bpm": -2.1,
+      "obpm": -1.48,
+      "dbpm": -0.62,
+      "vorp": -0.13,
+      "raw_bpm": 1.35,
+      "raw_obpm": 0.94,
+      "raw_dbpm": 0.41,
+      "raw_vorp": 4.3,
+      "rapm": -0.38,
+      "orapm": 1.67,
+      "drapm": -2.05,
+      "stint_minutes": 48.7
+    },
+    {
+      "player_name": "Syadzili Aufa Rizal",
+      "team_code": "THB",
+      "games_played": 11,
+      "total_minutes": 46.1,
+      "mpg": 4.2,
+      "ppg": 0.7,
+      "rpg": 0.5,
+      "apg": 0.1,
+      "estimated_pos": 3.7,
+      "bpm": -2.18,
+      "obpm": -1.56,
+      "dbpm": -0.62,
+      "vorp": -0.21,
+      "raw_bpm": 0.25,
+      "raw_obpm": 0.14,
+      "raw_dbpm": 0.11,
+      "raw_vorp": 2.59,
+      "rapm": -4.45,
+      "orapm": -2.8,
+      "drapm": -1.65,
+      "stint_minutes": 41.8
+    },
+    {
+      "player_name": "Likemo Victor Deo Putra Conrad",
+      "team_code": "RJM",
+      "games_played": 7,
+      "total_minutes": 36.9,
+      "mpg": 5.3,
+      "ppg": 1.0,
+      "rpg": 1.0,
+      "apg": 0.3,
+      "estimated_pos": 4.1,
+      "bpm": -2.81,
+      "obpm": -1.98,
+      "dbpm": -0.82,
+      "vorp": -0.74,
+      "raw_bpm": 0.65,
+      "raw_obpm": 0.43,
+      "raw_dbpm": 0.21,
+      "raw_vorp": 2.44,
+      "rapm": -2.51,
+      "orapm": -2.29,
+      "drapm": -0.22,
+      "stint_minutes": 33.2
+    },
+    {
+      "player_name": "Muhammad Iqbal Hardianto",
+      "team_code": "PCF",
+      "games_played": 3,
+      "total_minutes": 15.6,
+      "mpg": 5.2,
+      "ppg": 1.0,
+      "rpg": 0.7,
+      "apg": 0.0,
+      "estimated_pos": 4.9,
+      "bpm": -4.11,
+      "obpm": -2.88,
+      "dbpm": -1.23,
+      "vorp": -0.82,
+      "raw_bpm": 0.22,
+      "raw_obpm": 0.15,
+      "raw_dbpm": 0.06,
+      "raw_vorp": 0.87,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Leonardo Effendy",
+      "team_code": "RJM",
+      "games_played": 11,
+      "total_minutes": 57.7,
+      "mpg": 5.2,
+      "ppg": 1.4,
+      "rpg": 1.5,
+      "apg": 0.0,
+      "estimated_pos": 4.6,
+      "bpm": -3.08,
+      "obpm": -2.22,
+      "dbpm": -0.86,
+      "vorp": -1.56,
+      "raw_bpm": 0.91,
+      "raw_obpm": 0.57,
+      "raw_dbpm": 0.33,
+      "raw_vorp": 4.2,
+      "rapm": -2.7,
+      "orapm": -1.16,
+      "drapm": -1.54,
+      "stint_minutes": 47.3
+    },
+    {
+      "player_name": "Yogi Saputra Chan",
+      "team_code": "HTJ",
+      "games_played": 8,
+      "total_minutes": 57.9,
+      "mpg": 7.2,
+      "ppg": 0.6,
+      "rpg": 0.6,
+      "apg": 0.2,
+      "estimated_pos": 3.5,
+      "bpm": -3.55,
+      "obpm": -2.45,
+      "dbpm": -1.1,
+      "vorp": -2.24,
+      "raw_bpm": 0.42,
+      "raw_obpm": 0.33,
+      "raw_dbpm": 0.09,
+      "raw_vorp": 3.51,
+      "rapm": -2.07,
+      "orapm": 0.75,
+      "drapm": -2.82,
+      "stint_minutes": 56.0
+    },
+    {
+      "player_name": "Laurentius Steven Oei",
+      "team_code": "DUB",
+      "games_played": 4,
+      "total_minutes": 38.4,
+      "mpg": 9.6,
+      "ppg": 2.5,
+      "rpg": 1.2,
+      "apg": 0.2,
+      "estimated_pos": 3.7,
+      "bpm": -4.48,
+      "obpm": -3.26,
+      "dbpm": -1.22,
+      "vorp": -2.38,
+      "raw_bpm": 0.67,
+      "raw_obpm": 0.34,
+      "raw_dbpm": 0.33,
+      "raw_vorp": 2.56,
+      "rapm": -3.55,
+      "orapm": -0.72,
+      "drapm": -2.83,
+      "stint_minutes": 31.4
+    },
+    {
+      "player_name": "Indra Muhamad",
+      "team_code": "KBS",
+      "games_played": 12,
+      "total_minutes": 60.1,
+      "mpg": 5.0,
+      "ppg": 1.0,
+      "rpg": 0.6,
+      "apg": 0.4,
+      "estimated_pos": 3.2,
+      "bpm": -3.95,
+      "obpm": -2.83,
+      "dbpm": -1.12,
+      "vorp": -2.93,
+      "raw_bpm": 1.84,
+      "raw_obpm": 1.22,
+      "raw_dbpm": 0.62,
+      "raw_vorp": 5.77,
+      "rapm": -2.9,
+      "orapm": 2.17,
+      "drapm": -5.07,
+      "stint_minutes": 45.5
+    },
+    {
+      "player_name": "Jordan Lavell Adams",
+      "team_code": "DUB",
+      "games_played": 1,
+      "total_minutes": 25.8,
+      "mpg": 25.8,
+      "ppg": 15.0,
+      "rpg": 7.0,
+      "apg": 2.0,
+      "estimated_pos": 3.3,
+      "bpm": -6.64,
+      "obpm": -4.83,
+      "dbpm": -1.82,
+      "vorp": -3.0,
+      "raw_bpm": 1.66,
+      "raw_obpm": 0.99,
+      "raw_dbpm": 0.67,
+      "raw_vorp": 2.36,
+      "rapm": 0.0,
+      "orapm": 0.0,
+      "drapm": 0.0,
+      "stint_minutes": 0.0
+    },
+    {
+      "player_name": "Renard Ichthus Hernando",
+      "team_code": "PCF",
+      "games_played": 8,
+      "total_minutes": 24.6,
+      "mpg": 3.1,
+      "ppg": 0.4,
+      "rpg": 0.4,
+      "apg": 0.0,
+      "estimated_pos": 3.6,
+      "bpm": -7.12,
+      "obpm": -4.99,
+      "dbpm": -2.13,
+      "vorp": -3.15,
+      "raw_bpm": 0.31,
+      "raw_obpm": 0.21,
+      "raw_dbpm": 0.1,
+      "raw_vorp": 1.42,
+      "rapm": -2.06,
+      "orapm": -0.35,
+      "drapm": -1.71,
+      "stint_minutes": 19.6
+    },
+    {
+      "player_name": "Keefe Fitrano Yoshe",
+      "team_code": "THB",
+      "games_played": 7,
+      "total_minutes": 31.1,
+      "mpg": 4.4,
+      "ppg": 1.0,
+      "rpg": 0.6,
+      "apg": 0.1,
+      "estimated_pos": 4.0,
+      "bpm": -6.16,
+      "obpm": -4.31,
+      "dbpm": -1.85,
+      "vorp": -3.24,
+      "raw_bpm": 0.52,
+      "raw_obpm": 0.37,
+      "raw_dbpm": 0.15,
+      "raw_vorp": 1.96,
+      "rapm": -0.14,
+      "orapm": 2.43,
+      "drapm": -2.57,
+      "stint_minutes": 20.4
+    },
+    {
+      "player_name": "Diftha Pratama",
+      "team_code": "HTJ",
+      "games_played": 22,
+      "total_minutes": 429.7,
+      "mpg": 19.5,
+      "ppg": 5.6,
+      "rpg": 3.0,
+      "apg": 1.1,
+      "estimated_pos": 3.6,
+      "bpm": -2.35,
+      "obpm": -1.74,
+      "dbpm": -0.61,
+      "vorp": -3.73,
+      "raw_bpm": 2.45,
+      "raw_obpm": 1.62,
+      "raw_dbpm": 0.83,
+      "raw_vorp": 47.85,
+      "rapm": -4.66,
+      "orapm": 0.9,
+      "drapm": -5.56,
+      "stint_minutes": 419.4
+    },
+    {
+      "player_name": "Danu Satria Fajar Aprilianto",
+      "team_code": "PCF",
+      "games_played": 10,
+      "total_minutes": 38.3,
+      "mpg": 3.8,
+      "ppg": 1.2,
+      "rpg": 0.4,
+      "apg": 0.3,
+      "estimated_pos": 2.8,
+      "bpm": -7.16,
+      "obpm": -5.07,
+      "dbpm": -2.09,
+      "vorp": -4.94,
+      "raw_bpm": 0.97,
+      "raw_obpm": 0.62,
+      "raw_dbpm": 0.35,
+      "raw_vorp": 2.85,
+      "rapm": 0.34,
+      "orapm": 1.65,
+      "drapm": -1.31,
+      "stint_minutes": 29.3
+    },
+    {
+      "player_name": "Julius Caesar Wongso",
+      "team_code": "RJM",
+      "games_played": 7,
+      "total_minutes": 37.3,
+      "mpg": 5.3,
+      "ppg": 0.6,
+      "rpg": 0.9,
+      "apg": 0.0,
+      "estimated_pos": 4.1,
+      "bpm": -7.32,
+      "obpm": -5.11,
+      "dbpm": -2.21,
+      "vorp": -4.96,
+      "raw_bpm": 0.57,
+      "raw_obpm": 0.41,
+      "raw_dbpm": 0.16,
+      "raw_vorp": 2.4,
+      "rapm": -1.01,
+      "orapm": 0.22,
+      "drapm": -1.23,
+      "stint_minutes": 33.2
+    },
+    {
+      "player_name": "Deon Marshall Thompson",
+      "team_code": "KBS",
+      "games_played": 8,
+      "total_minutes": 271.7,
+      "mpg": 34.0,
+      "ppg": 11.0,
+      "rpg": 12.1,
+      "apg": 1.6,
+      "estimated_pos": 4.0,
+      "bpm": -2.81,
+      "obpm": -3.03,
+      "dbpm": 0.23,
+      "vorp": -5.48,
+      "raw_bpm": 5.02,
+      "raw_obpm": 2.44,
+      "raw_dbpm": 2.58,
+      "raw_vorp": 47.67,
+      "rapm": 4.33,
+      "orapm": 4.18,
+      "drapm": 0.15,
+      "stint_minutes": 266.1
+    },
+    {
+      "player_name": "Andre Rorimpandey",
+      "team_code": "KBS",
+      "games_played": 10,
+      "total_minutes": 65.6,
+      "mpg": 6.6,
+      "ppg": 2.8,
+      "rpg": 0.5,
+      "apg": 0.3,
+      "estimated_pos": 3.0,
+      "bpm": -5.96,
+      "obpm": -4.19,
+      "dbpm": -1.77,
+      "vorp": -6.49,
+      "raw_bpm": 1.25,
+      "raw_obpm": 0.86,
+      "raw_dbpm": 0.4,
+      "raw_vorp": 5.34,
+      "rapm": -3.28,
+      "orapm": 0.08,
+      "drapm": -3.36,
+      "stint_minutes": 48.2
+    },
+    {
+      "player_name": "David Ebenezer Frans",
+      "team_code": "RJM",
+      "games_played": 16,
+      "total_minutes": 89.7,
+      "mpg": 5.6,
+      "ppg": 1.3,
+      "rpg": 1.5,
+      "apg": 0.2,
+      "estimated_pos": 4.2,
+      "bpm": -4.92,
+      "obpm": -3.51,
+      "dbpm": -1.41,
+      "vorp": -6.54,
+      "raw_bpm": 1.15,
+      "raw_obpm": 0.74,
+      "raw_dbpm": 0.41,
+      "raw_vorp": 7.06,
+      "rapm": -5.07,
+      "orapm": -3.93,
+      "drapm": -1.14,
+      "stint_minutes": 79.5
+    },
+    {
+      "player_name": "Rashad Deandre Vaughn",
+      "team_code": "KBS",
+      "games_played": 8,
+      "total_minutes": 280.0,
+      "mpg": 35.0,
+      "ppg": 20.1,
+      "rpg": 5.0,
+      "apg": 2.5,
+      "estimated_pos": 3.0,
+      "bpm": -3.0,
+      "obpm": -2.78,
+      "dbpm": -0.22,
+      "vorp": -7.03,
+      "raw_bpm": 5.95,
+      "raw_obpm": 3.49,
+      "raw_dbpm": 2.47,
+      "raw_vorp": 55.67,
+      "rapm": -0.14,
+      "orapm": 4.49,
+      "drapm": -4.63,
+      "stint_minutes": 252.9
+    },
+    {
+      "player_name": "Brandone Francis",
+      "team_code": "RJM",
+      "games_played": 11,
+      "total_minutes": 381.7,
+      "mpg": 34.7,
+      "ppg": 18.5,
+      "rpg": 4.3,
+      "apg": 4.3,
+      "estimated_pos": 2.1,
+      "bpm": -2.75,
+      "obpm": -2.69,
+      "dbpm": -0.07,
+      "vorp": -7.2,
+      "raw_bpm": 7.99,
+      "raw_obpm": 4.83,
+      "raw_dbpm": 3.16,
+      "raw_vorp": 95.31,
+      "rapm": 0.27,
+      "orapm": 4.1,
+      "drapm": -3.83,
+      "stint_minutes": 344.5
+    },
+    {
+      "player_name": "Majur Mabior Mayuek Majak",
+      "team_code": "RJM",
+      "games_played": 5,
+      "total_minutes": 163.1,
+      "mpg": 32.6,
+      "ppg": 8.0,
+      "rpg": 10.0,
+      "apg": 1.4,
+      "estimated_pos": 4.2,
+      "bpm": -3.89,
+      "obpm": -3.82,
+      "dbpm": -0.08,
+      "vorp": -7.73,
+      "raw_bpm": 3.7,
+      "raw_obpm": 1.5,
+      "raw_dbpm": 2.2,
+      "raw_vorp": 23.24,
+      "rapm": -2.39,
+      "orapm": -2.47,
+      "drapm": 0.08,
+      "stint_minutes": 165.1
+    },
+    {
+      "player_name": "Alexandro Manuel",
+      "team_code": "RJM",
+      "games_played": 13,
+      "total_minutes": 111.0,
+      "mpg": 8.5,
+      "ppg": 1.0,
+      "rpg": 1.1,
+      "apg": 1.7,
+      "estimated_pos": 1.9,
+      "bpm": -5.39,
+      "obpm": -3.73,
+      "dbpm": -1.66,
+      "vorp": -9.41,
+      "raw_bpm": 1.33,
+      "raw_obpm": 0.97,
+      "raw_dbpm": 0.36,
+      "raw_vorp": 9.25,
+      "rapm": -3.88,
+      "orapm": -1.51,
+      "drapm": -2.37,
+      "stint_minutes": 105.4
+    },
+    {
+      "player_name": "Aven Ryan Pratama",
+      "team_code": "KBS",
+      "games_played": 14,
+      "total_minutes": 129.3,
+      "mpg": 9.2,
+      "ppg": 2.8,
+      "rpg": 1.0,
+      "apg": 0.4,
+      "estimated_pos": 3.5,
+      "bpm": -5.04,
+      "obpm": -3.63,
+      "dbpm": -1.42,
+      "vorp": -9.84,
+      "raw_bpm": 1.66,
+      "raw_obpm": 1.07,
+      "raw_dbpm": 0.59,
+      "raw_vorp": 11.84,
+      "rapm": -1.26,
+      "orapm": 2.36,
+      "drapm": -3.62,
+      "stint_minutes": 116.1
+    },
+    {
+      "player_name": "Yosua Otto Sunarko Judaprajitna",
+      "team_code": "THB",
+      "games_played": 13,
+      "total_minutes": 66.5,
+      "mpg": 5.1,
+      "ppg": 1.7,
+      "rpg": 0.5,
+      "apg": 0.2,
+      "estimated_pos": 3.4,
+      "bpm": -8.45,
+      "obpm": -5.96,
+      "dbpm": -2.49,
+      "vorp": -10.73,
+      "raw_bpm": 1.43,
+      "raw_obpm": 0.95,
+      "raw_dbpm": 0.47,
+      "raw_vorp": 5.69,
+      "rapm": -3.73,
+      "orapm": -1.42,
+      "drapm": -2.31,
+      "stint_minutes": 58.7
+    },
+    {
+      "player_name": "Darryl Sebastian",
+      "team_code": "RJM",
+      "games_played": 11,
+      "total_minutes": 91.1,
+      "mpg": 8.3,
+      "ppg": 2.3,
+      "rpg": 1.1,
+      "apg": 0.5,
+      "estimated_pos": 3.1,
+      "bpm": -6.8,
+      "obpm": -4.85,
+      "dbpm": -1.95,
+      "vorp": -10.93,
+      "raw_bpm": 1.01,
+      "raw_obpm": 0.62,
+      "raw_dbpm": 0.39,
+      "raw_vorp": 6.85,
+      "rapm": -2.86,
+      "orapm": 2.04,
+      "drapm": -4.9,
+      "stint_minutes": 93.8
+    },
+    {
+      "player_name": "Althof Dwira Satrio",
+      "team_code": "HTJ",
+      "games_played": 19,
+      "total_minutes": 312.6,
+      "mpg": 16.5,
+      "ppg": 3.3,
+      "rpg": 1.2,
+      "apg": 0.9,
+      "estimated_pos": 2.6,
+      "bpm": -3.42,
+      "obpm": -2.42,
+      "dbpm": -1.0,
+      "vorp": -11.1,
+      "raw_bpm": 3.28,
+      "raw_obpm": 2.27,
+      "raw_dbpm": 1.01,
+      "raw_vorp": 41.24,
+      "rapm": -5.69,
+      "orapm": -0.51,
+      "drapm": -5.18,
+      "stint_minutes": 303.2
+    },
+    {
+      "player_name": "Darryl Winata",
+      "team_code": "RJM",
+      "games_played": 8,
+      "total_minutes": 87.3,
+      "mpg": 10.9,
+      "ppg": 1.6,
+      "rpg": 1.4,
+      "apg": 1.0,
+      "estimated_pos": 3.1,
+      "bpm": -7.37,
+      "obpm": -5.45,
+      "dbpm": -1.92,
+      "vorp": -11.72,
+      "raw_bpm": 0.66,
+      "raw_obpm": 0.17,
+      "raw_dbpm": 0.49,
+      "raw_vorp": 5.8,
+      "rapm": 0.0,
+      "orapm": 1.61,
+      "drapm": -1.61,
+      "stint_minutes": 86.1
+    },
+    {
+      "player_name": "A. A. Gede Agung Bagus Paramesvara",
+      "team_code": "THB",
+      "games_played": 20,
+      "total_minutes": 159.6,
+      "mpg": 8.0,
+      "ppg": 1.6,
+      "rpg": 1.3,
+      "apg": 0.2,
+      "estimated_pos": 4.0,
+      "bpm": -4.98,
+      "obpm": -3.53,
+      "dbpm": -1.44,
+      "vorp": -11.88,
+      "raw_bpm": 1.79,
+      "raw_obpm": 1.21,
+      "raw_dbpm": 0.59,
+      "raw_vorp": 15.14,
+      "rapm": -1.04,
+      "orapm": 1.78,
+      "drapm": -2.82,
+      "stint_minutes": 150.1
+    },
+    {
+      "player_name": "Dino Butorac",
+      "team_code": "PCF",
+      "games_played": 3,
+      "total_minutes": 77.2,
+      "mpg": 25.7,
+      "ppg": 8.3,
+      "rpg": 2.3,
+      "apg": 4.0,
+      "estimated_pos": 2.0,
+      "bpm": -10.51,
+      "obpm": -7.37,
+      "dbpm": -3.13,
+      "vorp": -16.42,
+      "raw_bpm": 3.38,
+      "raw_obpm": 2.35,
+      "raw_dbpm": 1.03,
+      "raw_vorp": 10.39,
+      "rapm": 0.6,
+      "orapm": 0.86,
+      "drapm": -0.26,
+      "stint_minutes": 72.1
+    },
+    {
+      "player_name": "Nuke Tri Saputra",
+      "team_code": "KBS",
+      "games_played": 19,
+      "total_minutes": 264.8,
+      "mpg": 13.9,
+      "ppg": 3.6,
+      "rpg": 0.9,
+      "apg": 0.8,
+      "estimated_pos": 2.7,
+      "bpm": -4.58,
+      "obpm": -3.19,
+      "dbpm": -1.39,
+      "vorp": -17.09,
+      "raw_bpm": 2.71,
+      "raw_obpm": 1.91,
+      "raw_dbpm": 0.8,
+      "raw_vorp": 31.17,
+      "rapm": -6.33,
+      "orapm": 2.1,
+      "drapm": -8.43,
+      "stint_minutes": 259.0
+    },
+    {
+      "player_name": "Yeremia Yeremia",
+      "team_code": "RJM",
+      "games_played": 16,
+      "total_minutes": 123.8,
+      "mpg": 7.7,
+      "ppg": 1.1,
+      "rpg": 1.0,
+      "apg": 0.1,
+      "estimated_pos": 4.1,
+      "bpm": -7.61,
+      "obpm": -5.29,
+      "dbpm": -2.32,
+      "vorp": -17.36,
+      "raw_bpm": 1.11,
+      "raw_obpm": 0.82,
+      "raw_dbpm": 0.3,
+      "raw_vorp": 9.64,
+      "rapm": -1.53,
+      "orapm": 1.67,
+      "drapm": -3.2,
+      "stint_minutes": 103.4
+    },
+    {
+      "player_name": "Kevin Moses Eliazer Poetiray",
+      "team_code": "KBS",
+      "games_played": 18,
+      "total_minutes": 258.5,
+      "mpg": 14.4,
+      "ppg": 1.7,
+      "rpg": 0.8,
+      "apg": 1.2,
+      "estimated_pos": 2.0,
+      "bpm": -4.78,
+      "obpm": -3.25,
+      "dbpm": -1.53,
+      "vorp": -17.98,
+      "raw_bpm": 0.72,
+      "raw_obpm": 0.6,
+      "raw_dbpm": 0.12,
+      "raw_vorp": 17.59,
+      "rapm": 2.02,
+      "orapm": 5.22,
+      "drapm": -3.2,
+      "stint_minutes": 267.3
+    },
+    {
+      "player_name": "Darnell Deon Cowart Junior",
+      "team_code": "THB",
+      "games_played": 9,
+      "total_minutes": 277.8,
+      "mpg": 30.9,
+      "ppg": 16.4,
+      "rpg": 8.0,
+      "apg": 4.6,
+      "estimated_pos": 2.6,
+      "bpm": -4.78,
+      "obpm": -4.24,
+      "dbpm": -0.54,
+      "vorp": -19.28,
+      "raw_bpm": 5.73,
+      "raw_obpm": 3.12,
+      "raw_dbpm": 2.61,
+      "raw_vorp": 53.7,
+      "rapm": -0.97,
+      "orapm": 2.49,
+      "drapm": -3.46,
+      "stint_minutes": 259.8
+    },
+    {
+      "player_name": "Miguel Angel Miranda",
+      "team_code": "PCF",
+      "games_played": 2,
+      "total_minutes": 68.8,
+      "mpg": 34.4,
+      "ppg": 14.0,
+      "rpg": 4.5,
+      "apg": 3.0,
+      "estimated_pos": 2.5,
+      "bpm": -13.3,
+      "obpm": -9.63,
+      "dbpm": -3.67,
+      "vorp": -19.43,
+      "raw_bpm": 2.36,
+      "raw_obpm": 1.34,
+      "raw_dbpm": 1.03,
+      "raw_vorp": 7.5,
+      "rapm": -4.19,
+      "orapm": 1.84,
+      "drapm": -6.03,
+      "stint_minutes": 68.1
+    },
+    {
+      "player_name": "Mas Kahono Alif Bintang",
+      "team_code": "SWS",
+      "games_played": 16,
+      "total_minutes": 72.4,
+      "mpg": 4.5,
+      "ppg": 0.9,
+      "rpg": 0.8,
+      "apg": 0.1,
+      "estimated_pos": 4.0,
+      "bpm": -12.88,
+      "obpm": -9.04,
+      "dbpm": -3.84,
+      "vorp": -19.69,
+      "raw_bpm": 1.17,
+      "raw_obpm": 0.79,
+      "raw_dbpm": 0.38,
+      "raw_vorp": 5.74,
+      "rapm": 0.27,
+      "orapm": 3.45,
+      "drapm": -3.18,
+      "stint_minutes": 58.5
+    },
+    {
+      "player_name": "Argus Sanyudy",
+      "team_code": "KBS",
+      "games_played": 21,
+      "total_minutes": 191.4,
+      "mpg": 9.1,
+      "ppg": 1.3,
+      "rpg": 2.2,
+      "apg": 0.3,
+      "estimated_pos": 4.1,
+      "bpm": -6.19,
+      "obpm": -4.39,
+      "dbpm": -1.8,
+      "vorp": -20.05,
+      "raw_bpm": 2.09,
+      "raw_obpm": 1.41,
+      "raw_dbpm": 0.68,
+      "raw_vorp": 19.55,
+      "rapm": 6.32,
+      "orapm": 2.6,
+      "drapm": 3.72,
+      "stint_minutes": 178.8
+    },
+    {
+      "player_name": "Mohammed Aymane Garudi Arip",
+      "team_code": "THB",
+      "games_played": 19,
+      "total_minutes": 175.1,
+      "mpg": 9.2,
+      "ppg": 1.3,
+      "rpg": 1.5,
+      "apg": 0.6,
+      "estimated_pos": 3.4,
+      "bpm": -6.88,
+      "obpm": -4.93,
+      "dbpm": -1.95,
+      "vorp": -21.36,
+      "raw_bpm": 2.44,
+      "raw_obpm": 1.59,
+      "raw_dbpm": 0.84,
+      "raw_vorp": 19.43,
+      "rapm": -2.65,
+      "orapm": 1.2,
+      "drapm": -3.85,
+      "stint_minutes": 155.3
+    },
+    {
+      "player_name": "Ponsianus Nyoman Indrawan",
+      "team_code": "KBS",
+      "games_played": 21,
+      "total_minutes": 189.8,
+      "mpg": 9.0,
+      "ppg": 2.8,
+      "rpg": 1.3,
+      "apg": 0.6,
+      "estimated_pos": 3.2,
+      "bpm": -6.66,
+      "obpm": -4.53,
+      "dbpm": -2.14,
+      "vorp": -22.12,
+      "raw_bpm": 2.74,
+      "raw_obpm": 2.05,
+      "raw_dbpm": 0.68,
+      "raw_vorp": 22.47,
+      "rapm": 3.02,
+      "orapm": 5.43,
+      "drapm": -2.41,
+      "stint_minutes": 184.3
+    },
+    {
+      "player_name": "Yehezkiel Mahesvara Rahadiyanto",
+      "team_code": "SWS",
+      "games_played": 15,
+      "total_minutes": 91.4,
+      "mpg": 6.1,
+      "ppg": 1.0,
+      "rpg": 0.5,
+      "apg": 0.7,
+      "estimated_pos": 2.3,
+      "bpm": -12.3,
+      "obpm": -8.66,
+      "dbpm": -3.64,
+      "vorp": -23.53,
+      "raw_bpm": 0.92,
+      "raw_obpm": 0.6,
+      "raw_dbpm": 0.32,
+      "raw_vorp": 6.67,
+      "rapm": -1.93,
+      "orapm": 2.36,
+      "drapm": -4.29,
+      "stint_minutes": 83.1
+    },
+    {
+      "player_name": "Antonio Kurtis Hester",
+      "team_code": "RJM",
+      "games_played": 20,
+      "total_minutes": 765.0,
+      "mpg": 38.2,
+      "ppg": 25.1,
+      "rpg": 11.6,
+      "apg": 3.5,
+      "estimated_pos": 3.4,
+      "bpm": -3.48,
+      "obpm": -3.91,
+      "dbpm": 0.43,
+      "vorp": -28.31,
+      "raw_bpm": 11.07,
+      "raw_obpm": 6.28,
+      "raw_dbpm": 4.79,
+      "raw_vorp": 249.98,
+      "rapm": 0.28,
+      "orapm": 4.04,
+      "drapm": -3.76,
+      "stint_minutes": 722.9
+    },
+    {
+      "player_name": "Darren Vai Celosse",
+      "team_code": "PCF",
+      "games_played": 15,
+      "total_minutes": 123.7,
+      "mpg": 8.2,
+      "ppg": 0.9,
+      "rpg": 1.1,
+      "apg": 0.3,
+      "estimated_pos": 3.4,
+      "bpm": -11.32,
+      "obpm": -8.06,
+      "dbpm": -3.26,
+      "vorp": -28.82,
+      "raw_bpm": -0.03,
+      "raw_obpm": -0.15,
+      "raw_dbpm": 0.13,
+      "raw_vorp": 6.11,
+      "rapm": -0.15,
+      "orapm": 1.64,
+      "drapm": -1.79,
+      "stint_minutes": 121.9
+    },
+    {
+      "player_name": "Gregoryshon Derek Magee",
+      "team_code": "PCF",
+      "games_played": 4,
+      "total_minutes": 147.7,
+      "mpg": 36.9,
+      "ppg": 10.0,
+      "rpg": 9.8,
+      "apg": 1.5,
+      "estimated_pos": 4.2,
+      "bpm": -10.67,
+      "obpm": -8.32,
+      "dbpm": -2.35,
+      "vorp": -32.02,
+      "raw_bpm": 3.98,
+      "raw_obpm": 1.94,
+      "raw_dbpm": 2.04,
+      "raw_vorp": 22.09,
+      "rapm": -1.5,
+      "orapm": -2.51,
+      "drapm": 1.01,
+      "stint_minutes": 144.8
+    },
+    {
+      "player_name": "Gabriel Batistuta Risky",
+      "team_code": "THB",
+      "games_played": 21,
+      "total_minutes": 285.9,
+      "mpg": 13.6,
+      "ppg": 4.0,
+      "rpg": 0.7,
+      "apg": 0.2,
+      "estimated_pos": 3.6,
+      "bpm": -6.72,
+      "obpm": -4.76,
+      "dbpm": -1.96,
+      "vorp": -33.73,
+      "raw_bpm": 3.65,
+      "raw_obpm": 2.49,
+      "raw_dbpm": 1.15,
+      "raw_vorp": 40.36,
+      "rapm": -3.21,
+      "orapm": 1.05,
+      "drapm": -4.26,
+      "stint_minutes": 264.4
+    },
+    {
+      "player_name": "Xavier Charles Cannefax",
+      "team_code": "PCF",
+      "games_played": 10,
+      "total_minutes": 395.0,
+      "mpg": 39.5,
+      "ppg": 17.3,
+      "rpg": 2.7,
+      "apg": 5.9,
+      "estimated_pos": 1.7,
+      "bpm": -5.42,
+      "obpm": -3.97,
+      "dbpm": -1.45,
+      "vorp": -33.77,
+      "raw_bpm": 7.33,
+      "raw_obpm": 4.95,
+      "raw_dbpm": 2.37,
+      "raw_vorp": 92.1,
+      "rapm": -5.91,
+      "orapm": 1.68,
+      "drapm": -7.59,
+      "stint_minutes": 311.3
+    },
+    {
+      "player_name": "Surliyadin Surliyadin",
+      "team_code": "RSB",
+      "games_played": 16,
+      "total_minutes": 323.2,
+      "mpg": 20.2,
+      "ppg": 5.6,
+      "rpg": 1.8,
+      "apg": 1.1,
+      "estimated_pos": 3.3,
+      "bpm": -6.18,
+      "obpm": -4.34,
+      "dbpm": -1.84,
+      "vorp": -33.78,
+      "raw_bpm": 4.18,
+      "raw_obpm": 2.91,
+      "raw_dbpm": 1.27,
+      "raw_vorp": 49.94,
+      "rapm": -4.89,
+      "orapm": -0.41,
+      "drapm": -4.48,
+      "stint_minutes": 285.3
+    },
+    {
+      "player_name": "Justin Jaya Wiyanto",
+      "team_code": "THB",
+      "games_played": 22,
+      "total_minutes": 240.0,
+      "mpg": 10.9,
+      "ppg": 2.9,
+      "rpg": 0.9,
+      "apg": 1.1,
+      "estimated_pos": 2.3,
+      "bpm": -7.78,
+      "obpm": -5.4,
+      "dbpm": -2.38,
+      "vorp": -34.68,
+      "raw_bpm": 2.04,
+      "raw_obpm": 1.47,
+      "raw_dbpm": 0.57,
+      "raw_vorp": 24.24,
+      "rapm": -3.08,
+      "orapm": 1.59,
+      "drapm": -4.67,
+      "stint_minutes": 229.4
+    },
+    {
+      "player_name": "William Javonta Brown",
+      "team_code": "THB",
+      "games_played": 8,
+      "total_minutes": 243.4,
+      "mpg": 30.4,
+      "ppg": 12.5,
+      "rpg": 8.4,
+      "apg": 0.4,
+      "estimated_pos": 4.6,
+      "bpm": -7.82,
+      "obpm": -6.5,
+      "dbpm": -1.31,
+      "vorp": -35.39,
+      "raw_bpm": 5.88,
+      "raw_obpm": 3.08,
+      "raw_dbpm": 2.8,
+      "raw_vorp": 47.96,
+      "rapm": 0.38,
+      "orapm": 0.29,
+      "drapm": 0.09,
+      "stint_minutes": 237.4
+    },
+    {
+      "player_name": "Toluwalope Joseph Obasa",
+      "team_code": "PCF",
+      "games_played": 10,
+      "total_minutes": 373.0,
+      "mpg": 37.3,
+      "ppg": 14.0,
+      "rpg": 9.4,
+      "apg": 1.0,
+      "estimated_pos": 4.2,
+      "bpm": -6.12,
+      "obpm": -5.7,
+      "dbpm": -0.42,
+      "vorp": -38.39,
+      "raw_bpm": 6.7,
+      "raw_obpm": 3.27,
+      "raw_dbpm": 3.43,
+      "raw_vorp": 81.12,
+      "rapm": 2.72,
+      "orapm": -0.96,
+      "drapm": 3.68,
+      "stint_minutes": 365.7
+    },
+    {
+      "player_name": "Sulthan Fauzan",
+      "team_code": "THB",
+      "games_played": 20,
+      "total_minutes": 349.2,
+      "mpg": 17.5,
+      "ppg": 3.9,
+      "rpg": 1.6,
+      "apg": 1.1,
+      "estimated_pos": 2.5,
+      "bpm": -6.46,
+      "obpm": -4.59,
+      "dbpm": -1.86,
+      "vorp": -38.9,
+      "raw_bpm": 3.17,
+      "raw_obpm": 2.14,
+      "raw_dbpm": 1.03,
+      "raw_vorp": 45.15,
+      "rapm": -3.18,
+      "orapm": 1.53,
+      "drapm": -4.71,
+      "stint_minutes": 329.7
+    },
+    {
+      "player_name": "Imanuel Mailensun",
+      "team_code": "SWS",
+      "games_played": 20,
+      "total_minutes": 158.1,
+      "mpg": 7.9,
+      "ppg": 1.9,
+      "rpg": 1.4,
+      "apg": 0.4,
+      "estimated_pos": 3.7,
+      "bpm": -13.96,
+      "obpm": -9.88,
+      "dbpm": -4.08,
+      "vorp": -47.27,
+      "raw_bpm": 2.26,
+      "raw_obpm": 1.47,
+      "raw_dbpm": 0.78,
+      "raw_vorp": 16.82,
+      "rapm": -2.57,
+      "orapm": -1.14,
+      "drapm": -1.43,
+      "stint_minutes": 144.8
+    },
+    {
+      "player_name": "Rendy Wijaya",
+      "team_code": "SWS",
+      "games_played": 14,
+      "total_minutes": 143.3,
+      "mpg": 10.2,
+      "ppg": 2.6,
+      "rpg": 1.5,
+      "apg": 0.1,
+      "estimated_pos": 4.5,
+      "bpm": -15.67,
+      "obpm": -11.23,
+      "dbpm": -4.44,
+      "vorp": -48.98,
+      "raw_bpm": 0.64,
+      "raw_obpm": 0.19,
+      "raw_dbpm": 0.45,
+      "raw_vorp": 9.47,
+      "rapm": -3.16,
+      "orapm": 0.01,
+      "drapm": -3.17,
+      "stint_minutes": 133.9
+    },
+    {
+      "player_name": "Samuel Devin Susanto",
+      "team_code": "RJM",
+      "games_played": 19,
+      "total_minutes": 320.3,
+      "mpg": 16.9,
+      "ppg": 5.1,
+      "rpg": 1.7,
+      "apg": 1.3,
+      "estimated_pos": 3.2,
+      "bpm": -8.19,
+      "obpm": -5.98,
+      "dbpm": -2.22,
+      "vorp": -49.59,
+      "raw_bpm": 2.41,
+      "raw_obpm": 1.45,
+      "raw_dbpm": 0.97,
+      "raw_vorp": 35.34,
+      "rapm": -4.76,
+      "orapm": -1.56,
+      "drapm": -3.2,
+      "stint_minutes": 313.9
+    },
+    {
+      "player_name": "Winston Swenjaya",
+      "team_code": "THB",
+      "games_played": 22,
+      "total_minutes": 213.3,
+      "mpg": 9.7,
+      "ppg": 1.1,
+      "rpg": 1.1,
+      "apg": 1.3,
+      "estimated_pos": 2.6,
+      "bpm": -11.75,
+      "obpm": -8.31,
+      "dbpm": -3.44,
+      "vorp": -51.99,
+      "raw_bpm": 0.77,
+      "raw_obpm": 0.46,
+      "raw_dbpm": 0.32,
+      "raw_vorp": 14.78,
+      "rapm": -3.65,
+      "orapm": -0.02,
+      "drapm": -3.63,
+      "stint_minutes": 186.7
+    },
+    {
+      "player_name": "Jason Prawira Djaja Atmaja",
+      "team_code": "RJM",
+      "games_played": 20,
+      "total_minutes": 290.1,
+      "mpg": 14.5,
+      "ppg": 3.5,
+      "rpg": 0.5,
+      "apg": 1.6,
+      "estimated_pos": 1.8,
+      "bpm": -9.38,
+      "obpm": -6.48,
+      "dbpm": -2.9,
+      "vorp": -53.54,
+      "raw_bpm": 1.56,
+      "raw_obpm": 1.18,
+      "raw_dbpm": 0.38,
+      "raw_vorp": 25.8,
+      "rapm": -2.41,
+      "orapm": -0.64,
+      "drapm": -1.77,
+      "stint_minutes": 275.3
+    },
+    {
+      "player_name": "Mochammad Nabizar Atilla Taqwa",
+      "team_code": "SWS",
+      "games_played": 15,
+      "total_minutes": 142.8,
+      "mpg": 9.5,
+      "ppg": 2.1,
+      "rpg": 1.5,
+      "apg": 0.5,
+      "estimated_pos": 3.5,
+      "bpm": -17.34,
+      "obpm": -12.16,
+      "dbpm": -5.18,
+      "vorp": -54.76,
+      "raw_bpm": 0.71,
+      "raw_obpm": 0.47,
+      "raw_dbpm": 0.23,
+      "raw_vorp": 9.66,
+      "rapm": -0.85,
+      "orapm": 2.61,
+      "drapm": -3.46,
+      "stint_minutes": 132.6
+    },
+    {
+      "player_name": "Radoslav Pekovic",
+      "team_code": "RSB",
+      "games_played": 12,
+      "total_minutes": 381.6,
+      "mpg": 31.8,
+      "ppg": 8.2,
+      "rpg": 8.8,
+      "apg": 3.3,
+      "estimated_pos": 3.2,
+      "bpm": -8.18,
+      "obpm": -6.38,
+      "dbpm": -1.8,
+      "vorp": -58.93,
+      "raw_bpm": 4.38,
+      "raw_obpm": 2.41,
+      "raw_dbpm": 1.97,
+      "raw_vorp": 60.84,
+      "rapm": -0.83,
+      "orapm": 0.12,
+      "drapm": -0.95,
+      "stint_minutes": 388.7
+    },
+    {
+      "player_name": "Jordan Oei",
+      "team_code": "RJM",
+      "games_played": 19,
+      "total_minutes": 350.5,
+      "mpg": 18.4,
+      "ppg": 4.9,
+      "rpg": 1.5,
+      "apg": 1.3,
+      "estimated_pos": 2.6,
+      "bpm": -9.27,
+      "obpm": -6.56,
+      "dbpm": -2.71,
+      "vorp": -63.74,
+      "raw_bpm": 2.78,
+      "raw_obpm": 1.87,
+      "raw_dbpm": 0.9,
+      "raw_vorp": 41.85,
+      "rapm": 4.64,
+      "orapm": 4.92,
+      "drapm": -0.28,
+      "stint_minutes": 344.2
+    },
+    {
+      "player_name": "Serigne Modou Kane",
+      "team_code": "SWS",
+      "games_played": 16,
+      "total_minutes": 179.9,
+      "mpg": 11.2,
+      "ppg": 1.5,
+      "rpg": 2.8,
+      "apg": 0.4,
+      "estimated_pos": 4.2,
+      "bpm": -16.26,
+      "obpm": -11.47,
+      "dbpm": -4.79,
+      "vorp": -64.14,
+      "raw_bpm": 1.59,
+      "raw_obpm": 1.03,
+      "raw_dbpm": 0.57,
+      "raw_vorp": 16.17,
+      "rapm": -3.9,
+      "orapm": 1.58,
+      "drapm": -5.48,
+      "stint_minutes": 173.3
+    },
+    {
+      "player_name": "Abraham R. Wenas",
+      "team_code": "KBS",
+      "games_played": 23,
+      "total_minutes": 688.8,
+      "mpg": 29.9,
+      "ppg": 7.5,
+      "rpg": 2.4,
+      "apg": 4.4,
+      "estimated_pos": 1.8,
+      "bpm": -5.73,
+      "obpm": -4.15,
+      "dbpm": -1.58,
+      "vorp": -64.25,
+      "raw_bpm": 3.9,
+      "raw_obpm": 2.59,
+      "raw_dbpm": 1.31,
+      "raw_vorp": 101.68,
+      "rapm": 0.34,
+      "orapm": 1.87,
+      "drapm": -1.53,
+      "stint_minutes": 668.6
+    },
+    {
+      "player_name": "Anthony James Peacock",
+      "team_code": "PCF",
+      "games_played": 5,
+      "total_minutes": 183.9,
+      "mpg": 36.8,
+      "ppg": 15.2,
+      "rpg": 14.6,
+      "apg": 1.8,
+      "estimated_pos": 4.0,
+      "bpm": -16.07,
+      "obpm": -12.28,
+      "dbpm": -3.79,
+      "vorp": -64.68,
+      "raw_bpm": 3.51,
+      "raw_obpm": 1.42,
+      "raw_dbpm": 2.08,
+      "raw_vorp": 25.31,
+      "rapm": -1.93,
+      "orapm": -0.54,
+      "drapm": -1.39,
+      "stint_minutes": 179.4
+    },
+    {
+      "player_name": "Christian Yudha",
+      "team_code": "PCF",
+      "games_played": 15,
+      "total_minutes": 202.6,
+      "mpg": 13.5,
+      "ppg": 3.9,
+      "rpg": 1.4,
+      "apg": 0.7,
+      "estimated_pos": 3.3,
+      "bpm": -15.84,
+      "obpm": -11.25,
+      "dbpm": -4.59,
+      "vorp": -70.1,
+      "raw_bpm": 2.31,
+      "raw_obpm": 1.46,
+      "raw_dbpm": 0.86,
+      "raw_vorp": 21.85,
+      "rapm": -1.91,
+      "orapm": 2.4,
+      "drapm": -4.31,
+      "stint_minutes": 183.4
+    },
+    {
+      "player_name": "Ater James Majok",
+      "team_code": "RJM",
+      "games_played": 15,
+      "total_minutes": 568.6,
+      "mpg": 37.9,
+      "ppg": 13.8,
+      "rpg": 12.2,
+      "apg": 1.9,
+      "estimated_pos": 4.0,
+      "bpm": -7.18,
+      "obpm": -6.91,
+      "dbpm": -0.27,
+      "vorp": -73.62,
+      "raw_bpm": 7.84,
+      "raw_obpm": 3.6,
+      "raw_dbpm": 4.24,
+      "raw_vorp": 139.87,
+      "rapm": -2.44,
+      "orapm": -4.9,
+      "drapm": 2.46,
+      "stint_minutes": 564.7
+    },
+    {
+      "player_name": "Reggie William Mononimbar",
+      "team_code": "RSB",
+      "games_played": 22,
+      "total_minutes": 523.2,
+      "mpg": 23.8,
+      "ppg": 5.1,
+      "rpg": 2.2,
+      "apg": 2.0,
+      "estimated_pos": 2.7,
+      "bpm": -7.85,
+      "obpm": -5.81,
+      "dbpm": -2.04,
+      "vorp": -76.55,
+      "raw_bpm": 0.99,
+      "raw_obpm": 0.38,
+      "raw_dbpm": 0.61,
+      "raw_vorp": 39.08,
+      "rapm": -0.19,
+      "orapm": 3.24,
+      "drapm": -3.43,
+      "stint_minutes": 516.4
+    },
+    {
+      "player_name": "Gregorio Claudie Wibowo",
+      "team_code": "PCF",
+      "games_played": 19,
+      "total_minutes": 258.8,
+      "mpg": 13.6,
+      "ppg": 3.0,
+      "rpg": 1.5,
+      "apg": 1.6,
+      "estimated_pos": 2.7,
+      "bpm": -14.52,
+      "obpm": -10.23,
+      "dbpm": -4.29,
+      "vorp": -80.98,
+      "raw_bpm": 2.3,
+      "raw_obpm": 1.54,
+      "raw_dbpm": 0.75,
+      "raw_vorp": 27.81,
+      "rapm": -3.47,
+      "orapm": 0.6,
+      "drapm": -4.07,
+      "stint_minutes": 243.2
+    },
+    {
+      "player_name": "Gede Elgi Wimbardi",
+      "team_code": "RJM",
+      "games_played": 20,
+      "total_minutes": 346.0,
+      "mpg": 17.3,
+      "ppg": 4.5,
+      "rpg": 1.2,
+      "apg": 1.3,
+      "estimated_pos": 2.3,
+      "bpm": -12.14,
+      "obpm": -8.75,
+      "dbpm": -3.39,
+      "vorp": -87.72,
+      "raw_bpm": 0.78,
+      "raw_obpm": 0.29,
+      "raw_dbpm": 0.48,
+      "raw_vorp": 24.01,
+      "rapm": -5.77,
+      "orapm": -2.9,
+      "drapm": -2.87,
+      "stint_minutes": 345.1
+    },
+    {
+      "player_name": "Avan Seputra",
+      "team_code": "KBS",
+      "games_played": 23,
+      "total_minutes": 638.7,
+      "mpg": 27.8,
+      "ppg": 10.0,
+      "rpg": 2.7,
+      "apg": 1.7,
+      "estimated_pos": 3.1,
+      "bpm": -7.63,
+      "obpm": -5.75,
+      "dbpm": -1.88,
+      "vorp": -89.85,
+      "raw_bpm": 2.48,
+      "raw_obpm": 1.33,
+      "raw_dbpm": 1.15,
+      "raw_vorp": 71.54,
+      "rapm": -1.95,
+      "orapm": 4.82,
+      "drapm": -6.77,
+      "stint_minutes": 580.8
+    },
+    {
+      "player_name": "Adonnecy Joshua Bramah",
+      "team_code": "PCF",
+      "games_played": 20,
+      "total_minutes": 786.3,
+      "mpg": 39.3,
+      "ppg": 30.4,
+      "rpg": 12.8,
+      "apg": 5.3,
+      "estimated_pos": 3.0,
+      "bpm": -6.94,
+      "obpm": -6.82,
+      "dbpm": -0.11,
+      "vorp": -97.04,
+      "raw_bpm": 14.27,
+      "raw_obpm": 8.02,
+      "raw_dbpm": 6.25,
+      "raw_vorp": 319.75,
+      "rapm": -0.52,
+      "orapm": 3.2,
+      "drapm": -3.72,
+      "stint_minutes": 695.7
+    },
+    {
+      "player_name": "Henry Alexander Samuel Sualang",
+      "team_code": "SWS",
+      "games_played": 20,
+      "total_minutes": 267.5,
+      "mpg": 13.4,
+      "ppg": 3.4,
+      "rpg": 1.0,
+      "apg": 1.6,
+      "estimated_pos": 1.9,
+      "bpm": -17.75,
+      "obpm": -12.38,
+      "dbpm": -5.37,
+      "vorp": -105.31,
+      "raw_bpm": 2.2,
+      "raw_obpm": 1.59,
+      "raw_dbpm": 0.61,
+      "raw_vorp": 28.1,
+      "rapm": -0.03,
+      "orapm": 1.7,
+      "drapm": -1.73,
+      "stint_minutes": 241.6
+    },
+    {
+      "player_name": "Muhammad Aulaz Ariezky",
+      "team_code": "PCF",
+      "games_played": 16,
+      "total_minutes": 281.4,
+      "mpg": 17.6,
+      "ppg": 4.7,
+      "rpg": 2.2,
+      "apg": 1.1,
+      "estimated_pos": 3.2,
+      "bpm": -18.97,
+      "obpm": -13.39,
+      "dbpm": -5.58,
+      "vorp": -119.4,
+      "raw_bpm": 3.17,
+      "raw_obpm": 2.11,
+      "raw_dbpm": 1.06,
+      "raw_vorp": 36.39,
+      "rapm": -3.31,
+      "orapm": -1.18,
+      "drapm": -2.13,
+      "stint_minutes": 279.3
+    },
+    {
+      "player_name": "Leon Gilmore III",
+      "team_code": "SWS",
+      "games_played": 10,
+      "total_minutes": 338.5,
+      "mpg": 33.9,
+      "ppg": 10.4,
+      "rpg": 7.4,
+      "apg": 5.8,
+      "estimated_pos": 2.4,
+      "bpm": -16.43,
+      "obpm": -12.15,
+      "dbpm": -4.28,
+      "vorp": -122.14,
+      "raw_bpm": 4.64,
+      "raw_obpm": 2.6,
+      "raw_dbpm": 2.04,
+      "raw_vorp": 56.17,
+      "rapm": -5.1,
+      "orapm": 2.87,
+      "drapm": -7.97,
+      "stint_minutes": 285.5
+    },
+    {
+      "player_name": "R. Azzaryan Pradhitya",
+      "team_code": "PCF",
+      "games_played": 20,
+      "total_minutes": 432.9,
+      "mpg": 21.6,
+      "ppg": 3.5,
+      "rpg": 2.4,
+      "apg": 2.6,
+      "estimated_pos": 2.3,
+      "bpm": -15.26,
+      "obpm": -10.76,
+      "dbpm": -4.5,
+      "vorp": -143.47,
+      "raw_bpm": 3.01,
+      "raw_obpm": 2.03,
+      "raw_dbpm": 0.98,
+      "raw_vorp": 54.22,
+      "rapm": 0.37,
+      "orapm": 1.51,
+      "drapm": -1.14,
+      "stint_minutes": 419.4
+    },
+    {
+      "player_name": "Kevin Immanuel Mendita Sihombing",
+      "team_code": "SWS",
+      "games_played": 20,
+      "total_minutes": 338.5,
+      "mpg": 16.9,
+      "ppg": 3.6,
+      "rpg": 1.8,
+      "apg": 0.5,
+      "estimated_pos": 3.6,
+      "bpm": -19.06,
+      "obpm": -13.43,
+      "dbpm": -5.63,
+      "vorp": -144.34,
+      "raw_bpm": 1.36,
+      "raw_obpm": 0.86,
+      "raw_dbpm": 0.5,
+      "raw_vorp": 28.44,
+      "rapm": -5.35,
+      "orapm": 0.79,
+      "drapm": -6.14,
+      "stint_minutes": 281.8
+    },
+    {
+      "player_name": "Henry Cornelis Lakay",
+      "team_code": "SWS",
+      "games_played": 19,
+      "total_minutes": 351.3,
+      "mpg": 18.5,
+      "ppg": 3.5,
+      "rpg": 1.9,
+      "apg": 1.0,
+      "estimated_pos": 3.2,
+      "bpm": -20.46,
+      "obpm": -14.55,
+      "dbpm": -5.91,
+      "vorp": -162.15,
+      "raw_bpm": 1.67,
+      "raw_obpm": 0.94,
+      "raw_dbpm": 0.73,
+      "raw_vorp": 32.27,
+      "rapm": -3.34,
+      "orapm": 3.0,
+      "drapm": -6.34,
+      "stint_minutes": 345.7
+    },
+    {
+      "player_name": "Daffa Dhoifullah",
+      "team_code": "PCF",
+      "games_played": 20,
+      "total_minutes": 579.5,
+      "mpg": 29.0,
+      "ppg": 9.4,
+      "rpg": 2.4,
+      "apg": 3.0,
+      "estimated_pos": 2.1,
+      "bpm": -17.5,
+      "obpm": -12.41,
+      "dbpm": -5.08,
+      "vorp": -224.53,
+      "raw_bpm": 3.6,
+      "raw_obpm": 2.35,
+      "raw_dbpm": 1.25,
+      "raw_vorp": 81.09,
+      "rapm": -0.13,
+      "orapm": 3.12,
+      "drapm": -3.25,
+      "stint_minutes": 552.1
+    },
+    {
+      "player_name": "Serhii Pavlov",
+      "team_code": "SWS",
+      "games_played": 19,
+      "total_minutes": 697.3,
+      "mpg": 36.7,
+      "ppg": 19.1,
+      "rpg": 11.9,
+      "apg": 3.1,
+      "estimated_pos": 3.5,
+      "bpm": -16.81,
+      "obpm": -12.68,
+      "dbpm": -4.14,
+      "vorp": -258.25,
+      "raw_bpm": 7.73,
+      "raw_obpm": 4.51,
+      "raw_dbpm": 3.22,
+      "raw_vorp": 169.68,
+      "rapm": 2.72,
+      "orapm": -0.23,
+      "drapm": 2.95,
+      "stint_minutes": 674.6
+    },
+    {
+      "player_name": "Teemo Teemo",
+      "team_code": "SWS",
+      "games_played": 20,
+      "total_minutes": 530.6,
+      "mpg": 26.5,
+      "ppg": 6.6,
+      "rpg": 2.7,
+      "apg": 3.0,
+      "estimated_pos": 2.3,
+      "bpm": -22.39,
+      "obpm": -16.11,
+      "dbpm": -6.28,
+      "vorp": -270.42,
+      "raw_bpm": 0.94,
+      "raw_obpm": 0.22,
+      "raw_dbpm": 0.72,
+      "raw_vorp": 38.97,
+      "rapm": -6.09,
+      "orapm": 0.6,
+      "drapm": -6.69,
+      "stint_minutes": 488.6
+    },
+    {
+      "player_name": "Kevin Kangu",
+      "team_code": "SWS",
+      "games_played": 20,
+      "total_minutes": 684.2,
+      "mpg": 34.2,
+      "ppg": 18.2,
+      "rpg": 3.8,
+      "apg": 4.2,
+      "estimated_pos": 2.1,
+      "bpm": -18.14,
+      "obpm": -13.32,
+      "dbpm": -4.81,
+      "vorp": -276.05,
+      "raw_bpm": 6.41,
+      "raw_obpm": 3.86,
+      "raw_dbpm": 2.55,
+      "raw_vorp": 143.86,
+      "rapm": -0.54,
+      "orapm": -1.0,
+      "drapm": 0.46,
+      "stint_minutes": 660.7
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const KNOWN_LOCAL_NAMES = [
+      'andakara prastawa dhyaksa', 'agassi yeshe goantara', 'yudha saputera', 'abraham damar grahita',
+      'arki dikania wisnu', 'muhamad arighi', 'hendrick xavi yonga', 'vincent rivaldi kosasih',
+      'm sandy ibrahim aziz', 'juan laurent kokodiputra', 'ali bagir alhadar', 'widyanta putra teja',
+      'reza guntara', 'kaleb ramot gemilang', 'fiskardinata gani', 'yesaya saurok', 'brandon jawato',
+      'ali bagir', 'muhammad reza fahdani guntara', 'hardianus lakudu', 'luthfi kosasih', 'ferdinand damanik'
+    ];
+
+    function isLocalPlayer(normalizedName) {
+      const norm = (normalizedName || '').toLowerCase();
+      return KNOWN_LOCAL_NAMES.some(name => norm.includes(name) || name.includes(norm));
+    }
+
+    let allPlayers = [];
+    let filteredPlayers = [];
+    let currentSortField = 'vorp';
+    let currentSortAsc = false;
+    let selectedPlayerKey = null;
+
+    const searchInput = document.getElementById('search-input');
+    const teamSelect = document.getElementById('team-select');
+    const categorySelect = document.getElementById('category-select');
+    const gpSelect = document.getElementById('gp-select');
+    const mpgSelect = document.getElementById('mpg-select');
+    const modeSelect = document.getElementById('mode-select');
+    const filterCount = document.getElementById('filter-count');
+    const tableBody = document.getElementById('table-body');
+    const svg = document.getElementById('scatter-svg');
+    const tooltip = document.getElementById('chart-tooltip');
+
+    let currentRapmSortField = 'rapm';
+    let currentRapmSortAsc = false;
+
+    function switchPage(pageName) {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+
+      if (pageName === 'bpm') {
+        document.querySelectorAll('.nav-tab-btn')[0].classList.add('active');
+        document.getElementById('page-bpm').classList.add('active');
+      } else if (pageName === 'rapm') {
+        document.querySelectorAll('.nav-tab-btn')[1].classList.add('active');
+        document.getElementById('page-rapm').classList.add('active');
+        renderRapmPage();
+      } else {
+        document.querySelectorAll('.nav-tab-btn')[2].classList.add('active');
+        document.getElementById('page-article').classList.add('active');
+      }
+    }
+
+
+    let rapmInitialized = false;
+
+    function renderRapmPage() {
+      const rapmSearch = document.getElementById('rapm-search-input');
+      const rapmTeam = document.getElementById('rapm-team-select');
+      const rapmMin = document.getElementById('rapm-min-select');
+      const rapmCount = document.getElementById('rapm-filter-count');
+      const rapmTableBody = document.getElementById('rapm-table-body');
+      const rapmSvg = document.getElementById('rapm-scatter-svg');
+
+      if (!rapmInitialized && allPlayers.length > 0) {
+        rapmInitialized = true;
+        const teams = Array.from(new Set(allPlayers.map(p => p.team_code).filter(Boolean))).sort();
+        teams.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          rapmTeam.appendChild(opt);
+        });
+
+        rapmSearch.addEventListener('input', renderRapmPage);
+        rapmTeam.addEventListener('change', renderRapmPage);
+        rapmMin.addEventListener('change', renderRapmPage);
+
+        document.querySelectorAll('th[data-rapm-sort]').forEach(th => {
+          th.addEventListener('click', () => {
+            const field = th.getAttribute('data-rapm-sort');
+            if (currentRapmSortField === field) {
+              currentRapmSortAsc = !currentRapmSortAsc;
+            } else {
+              currentRapmSortField = field;
+              currentRapmSortAsc = false;
+            }
+            renderRapmPage();
+          });
+        });
+      }
+
+      const q = rapmSearch ? rapmSearch.value.toLowerCase().trim() : '';
+      const selectedTeam = rapmTeam ? rapmTeam.value : 'ALL';
+      const minStintMins = rapmMin ? parseFloat(rapmMin.value) || 0 : 15;
+
+      let list = allPlayers.filter(p => p.stint_minutes !== undefined && p.stint_minutes >= minStintMins);
+
+      if (q) {
+        list = list.filter(p => p.player_name.toLowerCase().includes(q) || (p.team_code && p.team_code.toLowerCase().includes(q)));
+      }
+      if (selectedTeam !== 'ALL') {
+        list = list.filter(p => p.team_code === selectedTeam);
+      }
+
+      list.sort((a, b) => {
+        let valA = a[currentRapmSortField] !== undefined ? a[currentRapmSortField] : 0;
+        let valB = b[currentRapmSortField] !== undefined ? b[currentRapmSortField] : 0;
+        if (typeof valA === 'string') {
+          return currentRapmSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return currentRapmSortAsc ? valA - valB : valB - valA;
+      });
+
+      if (rapmCount) rapmCount.textContent = `Menampilkan ${list.length} pemain RAPM`;
+
+      // Render Table
+      if (rapmTableBody) {
+        rapmTableBody.innerHTML = '';
+        list.forEach((p, idx) => {
+          const tr = document.createElement('tr');
+          const orapm = p.orapm || 0;
+          const drapm = p.drapm || 0;
+          const rapm = p.rapm || 0;
+
+          const oClass = orapm >= 0 ? 'val-pos' : 'val-neg';
+          const dClass = drapm >= 0 ? 'val-pos' : 'val-neg';
+          const rClass = rapm >= 0 ? 'val-pos' : 'val-neg';
+
+          tr.innerHTML = `
+            <td><span class="rank-num rank-${idx + 1}">${idx + 1}</span></td>
+            <td style="font-weight: 600;">${p.player_name}</td>
+            <td><span style="font-weight: 700; color: var(--accent-orange);">${p.team_code || '-'}</span></td>
+            <td>${p.games_played}</td>
+            <td>${(p.stint_minutes || 0).toFixed(1)}m</td>
+            <td>${p.ppg.toFixed(1)}</td>
+            <td>${p.rpg.toFixed(1)}</td>
+            <td>${p.apg.toFixed(1)}</td>
+            <td class="${oClass}">${orapm > 0 ? '+' : ''}${orapm.toFixed(2)}</td>
+            <td class="${dClass}">${drapm > 0 ? '+' : ''}${drapm.toFixed(2)}</td>
+            <td class="${rClass}" style="font-size: 0.95rem; font-weight: 800;">${rapm > 0 ? '+' : ''}${rapm.toFixed(2)}</td>
+          `;
+          rapmTableBody.appendChild(tr);
+        });
+      }
+
+      // Render Scatter SVG
+      if (rapmSvg) {
+        rapmSvg.innerHTML = '';
+        const rapmTooltip = document.getElementById('rapm-chart-tooltip');
+        const width = 1000, height = 520, pad = 60;
+        const xVals = list.map(p => p.orapm || 0);
+        const yVals = list.map(p => p.drapm || 0);
+
+        let minX = Math.min(-12, ...xVals);
+        let maxX = Math.max(16, ...xVals);
+        let minY = Math.min(-12, ...yVals);
+        let maxY = Math.max(16, ...yVals);
+
+        function getX(val) { return pad + ((val - minX) / (maxX - minX)) * (width - 2 * pad); }
+        function getY(val) { return height - pad - ((val - minY) / (maxY - minY)) * (height - 2 * pad); }
+
+        const zeroX = getX(0), zeroY = getY(0);
+
+        const labels = [
+          { text: 'RAPM ALL-STARS (ORAPM+ / DRAPM+)', x: width - pad - 10, y: pad + 20, anchor: 'end' },
+          { text: 'DEFENSIVE ANCHORS (DRAPM+)', x: pad + 10, y: pad + 20, anchor: 'start' },
+          { text: 'OFFENSIVE SPECIALISTS (ORAPM+)', x: width - pad - 10, y: height - pad - 20, anchor: 'end' },
+          { text: 'ROLE PLAYERS / BENCH', x: pad + 10, y: height - pad - 20, anchor: 'start' }
+        ];
+
+        labels.forEach(l => {
+          const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          textEl.setAttribute('x', l.x); textEl.setAttribute('y', l.y);
+          textEl.setAttribute('text-anchor', l.anchor);
+          textEl.setAttribute('class', 'quadrant-label');
+          textEl.textContent = l.text;
+          rapmSvg.appendChild(textEl);
+        });
+
+        const lineX = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        lineX.setAttribute('x1', zeroX); lineX.setAttribute('y1', pad);
+        lineX.setAttribute('x2', zeroX); lineX.setAttribute('y2', height - pad);
+        lineX.setAttribute('class', 'zero-axis');
+        rapmSvg.appendChild(lineX);
+
+        const lineY = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        lineY.setAttribute('x1', pad); lineY.setAttribute('y1', zeroY);
+        lineY.setAttribute('x2', width - pad); lineY.setAttribute('y2', zeroY);
+        lineY.setAttribute('class', 'zero-axis');
+        rapmSvg.appendChild(lineY);
+
+        list.forEach(p => {
+          const orapm = p.orapm || 0;
+          const drapm = p.drapm || 0;
+          const rapm = p.rapm || 0;
+          const stintMins = p.stint_minutes || 0;
+
+          const cx = getX(orapm);
+          const cy = getY(drapm);
+          const radius = Math.max(6, Math.min(14, Math.sqrt(Math.max(1, stintMins)) * 0.35 + 3));
+
+          let color = 'var(--accent-orange)';
+          if (drapm > orapm) color = 'var(--accent-blue)';
+          if (orapm > 2 && drapm > 2) color = 'var(--accent-green)';
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', cx); circle.setAttribute('cy', cy);
+          circle.setAttribute('r', radius);
+          circle.setAttribute('fill', color);
+          circle.setAttribute('fill-opacity', '0.85');
+          circle.setAttribute('stroke', color);
+          circle.setAttribute('stroke-width', '1');
+          circle.setAttribute('class', 'player-dot');
+          circle.setAttribute('data-name', p.player_name);
+
+          if (selectedPlayerKey === p.player_name) {
+            circle.classList.add('highlighted');
+          }
+
+          circle.addEventListener('mouseenter', (evt) => {
+            if (!rapmTooltip) return;
+            document.getElementById('rapm-tt-name').textContent = p.player_name;
+            document.getElementById('rapm-tt-team').textContent = `${p.team_code || 'N/A'} | Stint Mins: ${stintMins.toFixed(1)}m (${p.games_played} GP)`;
+            document.getElementById('rapm-tt-orapm').textContent = `${orapm > 0 ? '+' : ''}${orapm.toFixed(2)}`;
+            document.getElementById('rapm-tt-drapm').textContent = `${drapm > 0 ? '+' : ''}${drapm.toFixed(2)}`;
+            document.getElementById('rapm-tt-total').textContent = `${rapm > 0 ? '+' : ''}${rapm.toFixed(2)}`;
+            document.getElementById('rapm-tt-stint').textContent = `${stintMins.toFixed(0)}m`;
+            document.getElementById('rapm-tt-ppg').textContent = `${p.ppg.toFixed(1)}`;
+            document.getElementById('rapm-tt-rpg').textContent = `${p.rpg.toFixed(1)}`;
+            document.getElementById('rapm-tt-apg').textContent = `${p.apg.toFixed(1)}`;
+            document.getElementById('rapm-tt-gp').textContent = `${p.games_played}`;
+
+            const rect = rapmSvg.getBoundingClientRect();
+            const x = evt.clientX - rect.left + 15;
+            const y = evt.clientY - rect.top - 20;
+
+            rapmTooltip.style.left = `${x}px`;
+            rapmTooltip.style.top = `${y}px`;
+            rapmTooltip.classList.add('visible');
+          });
+
+          circle.addEventListener('mouseleave', () => {
+            if (rapmTooltip) rapmTooltip.classList.remove('visible');
+          });
+
+          circle.addEventListener('click', () => {
+            selectedPlayerKey = p.player_name;
+            renderRapmPage();
+          });
+
+          rapmSvg.appendChild(circle);
+        });
+      }
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch('bpm_season_2026_data.json');
+        if (!response.ok) throw new Error('Fetch failed');
+        const json = await response.json();
+        initDashboard(json);
+      } catch (err) {
+        console.warn('Fallback to inline data:', err);
+        const fallbackText = document.getElementById('bpm-fallback-data').textContent;
+        if (fallbackText && fallbackText.trim()) {
+          initDashboard(JSON.parse(fallbackText));
+        } else {
+          console.error('Data not loaded');
+        }
+      }
+    }
+
+    function initDashboard(data) {
+      allPlayers = data.players || [];
+      document.getElementById('kpi-games').textContent = data.total_games_processed || 132;
+      document.getElementById('kpi-players').textContent = allPlayers.length;
+
+      const teams = Array.from(new Set(allPlayers.map(p => p.team_code).filter(Boolean))).sort();
+      teams.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        teamSelect.appendChild(opt);
+      });
+
+      if (allPlayers.length > 0) {
+        const topVorp = [...allPlayers].sort((a, b) => b.vorp - a.vorp)[0];
+        const topBpm = [...allPlayers].sort((a, b) => b.bpm - a.bpm)[0];
+
+        document.getElementById('kpi-top-vorp').textContent = topVorp.player_name;
+        document.getElementById('kpi-top-vorp-val').textContent = `VORP: +${topVorp.vorp.toFixed(1)} (${topVorp.team_code})`;
+
+        document.getElementById('kpi-top-bpm').textContent = topBpm.player_name;
+        document.getElementById('kpi-top-bpm-val').textContent = `BPM: +${topBpm.bpm.toFixed(2)} (${topBpm.team_code})`;
+      }
+
+      applyFilters();
+      renderRapmPage();
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.toLowerCase().trim();
+      const team = teamSelect.value;
+      const cat = categorySelect.value;
+      const minGp = parseFloat(gpSelect.value) || 0;
+      const minMpg = parseFloat(mpgSelect.value) || 0;
+
+      filteredPlayers = allPlayers.filter(p => {
+        const matchesQuery = !q || p.player_name.toLowerCase().includes(q) || (p.team_code && p.team_code.toLowerCase().includes(q));
+        const matchesTeam = team === 'ALL' || p.team_code === team;
+        const matchesGp = p.games_played >= minGp;
+        const matchesMpg = p.mpg >= minMpg;
+
+        const local = isLocalPlayer(p.player_name);
+        const matchesCat = cat === 'ALL' || (cat === 'LOCAL' && local) || (cat === 'IMPORT' && !local);
+
+        return matchesQuery && matchesTeam && matchesGp && matchesMpg && matchesCat;
+      });
+
+      filterCount.textContent = `Menampilkan ${filteredPlayers.length} dari ${allPlayers.length} pemain`;
+      sortAndRenderTable();
+      renderScatterPlot();
+    }
+
+    function sortAndRenderTable() {
+      const mode = modeSelect.value;
+      const isRaw = mode === 'RAW';
+      const isRapm = mode === 'RAPM';
+
+      filteredPlayers.sort((a, b) => {
+        let field = currentSortField;
+        if (isRaw) {
+          if (field === 'bpm') field = 'raw_bpm';
+          if (field === 'obpm') field = 'raw_obpm';
+          if (field === 'dbpm') field = 'raw_dbpm';
+          if (field === 'vorp') field = 'raw_vorp';
+        } else if (isRapm) {
+          if (field === 'bpm') field = 'rapm';
+          if (field === 'obpm') field = 'orapm';
+          if (field === 'dbpm') field = 'drapm';
+          if (field === 'vorp') field = 'rapm';
+        }
+
+        let valA = a[field] !== undefined ? a[field] : a[currentSortField];
+        let valB = b[field] !== undefined ? b[field] : b[currentSortField];
+        if (typeof valA === 'string') {
+          return currentSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return currentSortAsc ? valA - valB : valB - valA;
+      });
+
+      tableBody.innerHTML = '';
+      filteredPlayers.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+        if (selectedPlayerKey === p.player_name) tr.classList.add('active-row');
+
+        let bpmVal = p.bpm;
+        let obpmVal = p.obpm;
+        let dbpmVal = p.dbpm;
+        let vorpVal = p.vorp;
+
+        if (isRaw) {
+          bpmVal = p.raw_bpm || p.bpm;
+          obpmVal = p.raw_obpm || p.obpm;
+          dbpmVal = p.raw_dbpm || p.dbpm;
+          vorpVal = p.raw_vorp || p.vorp;
+        } else if (isRapm) {
+          bpmVal = p.rapm || 0.0;
+          obpmVal = p.orapm || 0.0;
+          dbpmVal = p.drapm || 0.0;
+          vorpVal = p.stint_minutes || 0.0;
+        }
+
+        const bpmClass = bpmVal >= 0 ? 'val-pos' : 'val-neg';
+        const obpmClass = obpmVal >= 0 ? 'val-pos' : 'val-neg';
+        const dbpmClass = dbpmVal >= 0 ? 'val-pos' : 'val-neg';
+        const vorpClass = vorpVal >= 0 ? 'val-pos' : 'val-neg';
+
+        let posLabel = 'PF/C';
+        if (p.estimated_pos < 2.0) posLabel = 'PG';
+        else if (p.estimated_pos < 3.5) posLabel = 'SG/SF';
+
+        tr.innerHTML = `
+          <td><span class="rank-num rank-${idx + 1}">${idx + 1}</span></td>
+          <td style="font-weight: 600;">${p.player_name}</td>
+          <td><span style="font-weight: 700; color: var(--accent-orange);">${p.team_code || '-'}</span></td>
+          <td>${p.games_played}</td>
+          <td>${p.mpg.toFixed(1)}</td>
+          <td>${p.ppg.toFixed(1)}</td>
+          <td>${p.rpg.toFixed(1)}</td>
+          <td>${p.apg.toFixed(1)}</td>
+          <td><span class="badge-pos">${posLabel} (${p.estimated_pos.toFixed(1)})</span></td>
+          <td class="${obpmClass}">${obpmVal > 0 ? '+' : ''}${obpmVal.toFixed(2)}</td>
+          <td class="${dbpmClass}">${dbpmVal > 0 ? '+' : ''}${dbpmVal.toFixed(2)}</td>
+          <td class="${bpmClass}" style="font-size: 0.95rem;">${bpmVal > 0 ? '+' : ''}${bpmVal.toFixed(2)}</td>
+          <td class="${vorpClass}" style="font-size: 0.95rem;">${isRapm ? vorpVal.toFixed(0) + 'm' : (vorpVal > 0 ? '+' : '') + vorpVal.toFixed(1)}</td>
+        `;
+
+        tr.addEventListener('click', () => {
+          selectedPlayerKey = p.player_name;
+          sortAndRenderTable();
+          highlightScatterDot(p.player_name);
+        });
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function renderScatterPlot() {
+      svg.innerHTML = '';
+      const mode = modeSelect.value;
+      const isRaw = mode === 'RAW';
+      const isRapm = mode === 'RAPM';
+
+      const width = 1000;
+      const height = 520;
+      const pad = 60;
+
+      const xVals = filteredPlayers.map(p => isRaw ? (p.raw_obpm || p.obpm) : (isRapm ? (p.orapm || 0) : p.obpm));
+      const yVals = filteredPlayers.map(p => isRaw ? (p.raw_dbpm || p.dbpm) : (isRapm ? (p.drapm || 0) : p.dbpm));
+
+      let minX = Math.min(-6, ...xVals);
+      let maxX = Math.max(16, ...xVals);
+      let minY = Math.min(-6, ...yVals);
+      let maxY = Math.max(10, ...yVals);
+
+      function getX(obpm) {
+        return pad + ((obpm - minX) / (maxX - minX)) * (width - 2 * pad);
+      }
+
+      function getY(dbpm) {
+        return height - pad - ((dbpm - minY) / (maxY - minY)) * (height - 2 * pad);
+      }
+
+      const zeroX = getX(0);
+      const zeroY = getY(0);
+
+      const labels = [
+        { text: isRapm ? 'RAPM STARS (ORAPM+ / DRAPM+)' : 'ALL-STAR STARS (OBPM+ / DBPM+)', x: width - pad - 10, y: pad + 20, anchor: 'end' },
+        { text: isRapm ? 'DEFENSIVE ANCHORS (DRAPM+)' : 'DEFENSIVE ANCHORS (DBPM+)', x: pad + 10, y: pad + 20, anchor: 'start' },
+        { text: isRapm ? 'OFFENSIVE SPECIALISTS (ORAPM+)' : 'OFFENSIVE SPECIALISTS (OBPM+)', x: width - pad - 10, y: height - pad - 20, anchor: 'end' },
+        { text: 'ROLE PLAYERS / BENCH', x: pad + 10, y: height - pad - 20, anchor: 'start' }
+      ];
+
+      labels.forEach(l => {
+        const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textEl.setAttribute('x', l.x);
+        textEl.setAttribute('y', l.y);
+        textEl.setAttribute('text-anchor', l.anchor);
+        textEl.setAttribute('class', 'quadrant-label');
+        textEl.textContent = l.text;
+        svg.appendChild(textEl);
+      });
+
+      const lineX = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      lineX.setAttribute('x1', zeroX); lineX.setAttribute('y1', pad);
+      lineX.setAttribute('x2', zeroX); lineX.setAttribute('y2', height - pad);
+      lineX.setAttribute('class', 'zero-axis');
+      svg.appendChild(lineX);
+
+      const lineY = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      lineY.setAttribute('x1', pad); lineY.setAttribute('y1', zeroY);
+      lineY.setAttribute('x2', width - pad); lineY.setAttribute('y2', zeroY);
+      lineY.setAttribute('class', 'zero-axis');
+      svg.appendChild(lineY);
+
+      filteredPlayers.forEach(p => {
+        let obpmVal = isRaw ? (p.raw_obpm || p.obpm) : (isRapm ? (p.orapm || 0) : p.obpm);
+        let dbpmVal = isRaw ? (p.raw_dbpm || p.dbpm) : (isRapm ? (p.drapm || 0) : p.dbpm);
+        let vorpVal = isRaw ? (p.raw_vorp || p.vorp) : (isRapm ? (p.rapm || 0) : p.vorp);
+
+        const cx = getX(obpmVal);
+        const cy = getY(dbpmVal);
+        const radius = Math.max(6, Math.min(14, Math.sqrt(Math.max(1, vorpVal)) * 0.45 + 4));
+
+        let color = 'var(--accent-orange)';
+        if (dbpmVal > obpmVal) color = 'var(--accent-blue)';
+        if (obpmVal > 3 && dbpmVal > 2) color = 'var(--accent-green)';
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', cx);
+        circle.setAttribute('cy', cy);
+        circle.setAttribute('r', radius);
+        circle.setAttribute('fill', color);
+        circle.setAttribute('fill-opacity', '0.8');
+        circle.setAttribute('stroke', color);
+        circle.setAttribute('stroke-width', '1');
+        circle.setAttribute('class', 'player-dot');
+        circle.setAttribute('data-name', p.player_name);
+
+        if (selectedPlayerKey === p.player_name) {
+          circle.classList.add('highlighted');
+        }
+
+        circle.addEventListener('mouseenter', (e) => showTooltip(e, p));
+        circle.addEventListener('mouseleave', hideTooltip);
+        circle.addEventListener('click', () => {
+          selectedPlayerKey = p.player_name;
+          sortAndRenderTable();
+          highlightScatterDot(p.player_name);
+        });
+
+        svg.appendChild(circle);
+      });
+    }
+
+    function highlightScatterDot(playerName) {
+      const dots = svg.querySelectorAll('.player-dot');
+      dots.forEach(d => {
+        if (d.getAttribute('data-name') === playerName) {
+          d.classList.add('highlighted');
+        } else {
+          d.classList.remove('highlighted');
+        }
+      });
+    }
+
+    function showTooltip(evt, p) {
+      const mode = modeSelect.value;
+      const isRaw = mode === 'RAW';
+      const isRapm = mode === 'RAPM';
+
+      let bpmVal = p.bpm;
+      let obpmVal = p.obpm;
+      let dbpmVal = p.dbpm;
+      let vorpVal = p.vorp;
+
+      if (isRaw) {
+        bpmVal = p.raw_bpm || p.bpm;
+        obpmVal = p.raw_obpm || p.obpm;
+        dbpmVal = p.raw_dbpm || p.dbpm;
+        vorpVal = p.raw_vorp || p.vorp;
+      } else if (isRapm) {
+        bpmVal = p.rapm || 0.0;
+        obpmVal = p.orapm || 0.0;
+        dbpmVal = p.drapm || 0.0;
+        vorpVal = p.stint_minutes || 0.0;
+      }
+
+      document.getElementById('tt-name').textContent = p.player_name;
+      document.getElementById('tt-team').textContent = `${p.team_code || 'N/A'} | MPG: ${p.mpg.toFixed(1)} (${p.games_played} Games) [${mode} MODE]`;
+      document.getElementById('tt-bpm').textContent = `${bpmVal > 0 ? '+' : ''}${bpmVal.toFixed(2)}`;
+      document.getElementById('tt-vorp').textContent = isRapm ? `${vorpVal.toFixed(0)}m` : `${vorpVal > 0 ? '+' : ''}${vorpVal.toFixed(1)}`;
+      document.getElementById('tt-obpm').textContent = `${obpmVal > 0 ? '+' : ''}${obpmVal.toFixed(2)}`;
+      document.getElementById('tt-dbpm').textContent = `${dbpmVal > 0 ? '+' : ''}${dbpmVal.toFixed(2)}`;
+
+      let posLabel = 'PF/C';
+      if (p.estimated_pos < 2.0) posLabel = 'PG';
+      else if (p.estimated_pos < 3.5) posLabel = 'SG/SF';
+
+      document.getElementById('tt-ppg').textContent = `${p.ppg.toFixed(1)}`;
+      document.getElementById('tt-rpg').textContent = `${p.rpg.toFixed(1)}`;
+      document.getElementById('tt-apg').textContent = `${p.apg.toFixed(1)}`;
+      document.getElementById('tt-pos').textContent = `${posLabel} (${p.estimated_pos.toFixed(1)})`;
+
+      const rect = svg.getBoundingClientRect();
+      const x = evt.clientX - rect.left + 15;
+      const y = evt.clientY - rect.top - 20;
+
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+      tooltip.classList.add('visible');
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible');
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    teamSelect.addEventListener('change', applyFilters);
+    categorySelect.addEventListener('change', applyFilters);
+    gpSelect.addEventListener('change', applyFilters);
+    mpgSelect.addEventListener('change', applyFilters);
+    modeSelect.addEventListener('change', applyFilters);
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const field = th.getAttribute('data-sort');
+        if (currentSortField === field) {
+          currentSortAsc = !currentSortAsc;
+        } else {
+          currentSortField = field;
+          currentSortAsc = false;
+        }
+        sortAndRenderTable();
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

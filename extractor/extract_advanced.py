@@ -15,7 +15,7 @@ from ibl_extract.advanced_parsers import (
     parse_shot_area_totals,
     parse_start_list,
 )
-from ibl_extract.core import normalize_name
+from ibl_extract.core import normalize_name, select_final_box_scores
 
 
 SUPPORTED_TYPES = {
@@ -211,7 +211,7 @@ def main() -> int:
     manifest = read_jsonl(args.manifest)
     roster: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     player_stats_by_key = {}
-    final_box_by_game = {}
+    final_box_by_game = select_final_box_scores(manifest)
     for report in manifest:
         game = report.get("game") or {}
         game_key = game.get("source_game_key")
@@ -236,15 +236,6 @@ def main() -> int:
                     (game_key, team_code, str(player["jersey_no"]))
                 ].append(item)
                 player_stats_by_key[player_key] = player
-        elif (
-            report.get("report_type") == "box_score"
-            and report.get("parse_status") == "parsed"
-        ):
-            current = final_box_by_game.get(game_key)
-            if current is None or int(
-                report.get("report_period") or 0
-            ) > int(current.get("report_period") or 0):
-                final_box_by_game[game_key] = report
 
     outputs = []
     validations = []
@@ -459,7 +450,7 @@ def main() -> int:
             expected_rows = {
                 team_code: row
                 for team_code, row in zip(
-                    (home, away), final_box_rows, strict=False
+                    (home, away), final_box_rows
                 )
             }
             for row in payload["shot_area_totals"]:

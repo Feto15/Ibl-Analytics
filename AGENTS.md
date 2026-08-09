@@ -34,10 +34,13 @@ Run commands from the repository root unless noted otherwise.
 ### Python setup
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
+
+Extractor dan test menargetkan Python 3.12, sesuai `.python-version` dan
+`Dockerfile`.
 
 Inspect an extractor's supported arguments before changing a pipeline command:
 

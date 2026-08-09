@@ -16,11 +16,9 @@ import { gameRowQuery } from "./overview";
 import { gamePhaseCondition } from "../game-phase";
 import type { GamePhase } from "@/lib/game-phase";
 import {
-  canonicalPlayerDisplayName,
-  canonicalPlayerId,
   canonicalPlayerIdExpression,
-  getPlayerCategory,
   playerIdMatches,
+  resolveCanonicalPlayerId,
 } from "../player-identity";
 import { canonicalTeamIdExpression } from "../team-identity";
 
@@ -29,13 +27,24 @@ export async function getPlayerProfile(
   season?: number,
   phase: GamePhase = "regular"
 ): Promise<PlayerProfile | null> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const base = await run<{
     player_id: unknown;
     display_name: string;
     normalized_name: string;
+    category: string;
   }[]>(
-    sql`select player_id::int as player_id, display_name, normalized_name from players where player_id = ${canonicalId} limit 1`
+    sql`
+      select
+        p.player_id::int as player_id,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        p.normalized_name,
+        coalesce(pi.category, 'local') as category
+      from players p
+      left join player_identities pi on pi.canonical_player_id = p.player_id
+      where p.player_id = ${canonicalId}
+      limit 1
+    `
   );
   if (!base[0]) return null;
 
@@ -93,14 +102,13 @@ export async function getPlayerProfile(
     competitionName: row.competition_name,
   }));
 
-  const displayName = canonicalPlayerDisplayName(canonicalId, base[0].display_name);
   const ranks = await getPlayerRanks(canonicalId, season, phase);
 
   return {
     playerId: canonicalId,
-    displayName,
+    displayName: base[0].display_name,
     normalizedName: base[0].normalized_name,
-    category: getPlayerCategory(displayName),
+    category: base[0].category === "import" ? "import" : "local",
     teamId: int(latest[0]?.team_id) ?? null,
     teamCode: str(latest[0]?.team_code) ?? null,
     teamName: str(latest[0]?.team_name),
@@ -120,7 +128,7 @@ export async function getPlayerGameStats(
   limit = 50,
   phase: GamePhase = "regular"
 ): Promise<PlayerGameStatRow[]> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const rows = await run<{
     game_id: unknown;
     game_date: string | null;
@@ -186,7 +194,7 @@ export async function getPlayerSplits(
   season?: number,
   phase: GamePhase = "regular"
 ): Promise<PlayerSplit[]> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const seasonClause = season !== undefined ? sql`and g.season_year = ${season}` : sql``;
   const rows = await run<{
     label: string;
@@ -239,7 +247,7 @@ export async function getPlayerPlusMinus(
   limit = 30,
   phase: GamePhase = "regular"
 ): Promise<PlusMinusDetailRow[]> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const rows = await run<{
     game_id: unknown;
     player_id: unknown;
@@ -310,12 +318,12 @@ export async function getPlayerGames(
   limit = 30,
   phase: GamePhase = "regular"
 ): Promise<GameRow[]> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const where = season
-    ? sql`g.game_id in (select game_id from player_game_stats where ${playerIdMatches(sql`player_id`, canonicalId)})
+    ? sql`g.game_id in (select game_id from player_game_stats pgs where ${playerIdMatches(sql`pgs.player_id`, canonicalId)})
         and g.season_year = ${season}
         and ${gamePhaseCondition(sql`g.source_game_key`, phase)}`
-    : sql`g.game_id in (select game_id from player_game_stats where ${playerIdMatches(sql`player_id`, canonicalId)})
+    : sql`g.game_id in (select game_id from player_game_stats pgs where ${playerIdMatches(sql`pgs.player_id`, canonicalId)})
         and ${gamePhaseCondition(sql`g.source_game_key`, phase)}`;
   return gameRowQuery(where, sql`g.game_date desc, g.game_id desc`, sql`${limit}`);
 }
@@ -327,32 +335,35 @@ export async function searchPlayers(q: string, limit: number) {
     team_code: string | null;
   }[]>(
     sql`
-      select p.player_id::int as player_id, p.display_name, t.code as team_code
-      from players p
+      with candidates as (
+        select distinct on (coalesce(pi.canonical_player_id, p.player_id))
+          coalesce(pi.canonical_player_id, p.player_id) as player_id,
+          coalesce(pi.display_name, p.display_name) as display_name
+        from players p
+        left join player_identity_members pim on pim.player_id = p.player_id
+        left join player_identities pi on pi.identity_key = pim.identity_key
+        where p.display_name ilike ${"%" + q + "%"}
+          or p.normalized_name ilike ${"%" + q + "%"}
+          or coalesce(pi.display_name, p.display_name) ilike ${"%" + q + "%"}
+        order by coalesce(pi.canonical_player_id, p.player_id), p.player_id
+      )
+      select c.player_id::int as player_id, c.display_name, t.code as team_code
+      from candidates c
       left join lateral (
         select t.code from player_game_stats pgs
         join teams t on t.team_id = pgs.team_id
-        where pgs.player_id = p.player_id
+        where ${canonicalPlayerIdExpression(sql`pgs.player_id`)} = c.player_id
         group by t.code order by count(*) desc limit 1
       ) t on true
-      where p.display_name ilike ${"%" + q + "%"} or p.normalized_name ilike ${"%" + q + "%"}
-      order by p.display_name
-      limit ${limit * 2}
+      order by c.display_name
+      limit ${limit}
     `
   );
-  const map = new Map<number, { playerId: number; displayName: string; teamCode: string | null }>();
-  for (const row of rows) {
-    const origId = int(row.player_id) ?? 0;
-    const canId = canonicalPlayerId(origId);
-    if (!map.has(canId)) {
-      map.set(canId, {
-        playerId: canId,
-        displayName: canonicalPlayerDisplayName(canId, row.display_name),
-        teamCode: str(row.team_code),
-      });
-    }
-  }
-  return Array.from(map.values()).slice(0, limit);
+  return rows.map((row) => ({
+    playerId: int(row.player_id) ?? 0,
+    displayName: row.display_name,
+    teamCode: str(row.team_code),
+  }));
 }
 
 export async function getPlayerRanks(
@@ -360,10 +371,11 @@ export async function getPlayerRanks(
   season?: number,
   phase: GamePhase = "regular"
 ): Promise<PlayerRanks> {
-  const canonicalId = canonicalPlayerId(playerId);
+  const canonicalId = await resolveCanonicalPlayerId(playerId);
   const rows = await run<{
     player_id: unknown;
     display_name: string;
+    category: string;
     minutes_seconds: unknown;
     points: unknown;
     rebounds: unknown;
@@ -398,7 +410,8 @@ export async function getPlayerRanks(
       )
       select
         agg.player_id::int as player_id,
-        p.display_name,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        coalesce(pi.category, 'local') as category,
         agg.minutes_seconds,
         agg.points,
         agg.rebounds,
@@ -406,17 +419,17 @@ export async function getPlayerRanks(
         agg.plus_minus
       from agg
       join players p on p.player_id = agg.player_id
+      left join player_identities pi on pi.canonical_player_id = agg.player_id
       order by agg.player_id
     `
   );
 
   const parsed = rows.map((r) => {
     const pid = int(r.player_id) ?? 0;
-    const name = canonicalPlayerDisplayName(pid, r.display_name);
     return {
       playerId: pid,
-      name,
-      category: getPlayerCategory(name),
+      name: r.display_name,
+      category: r.category === "import" ? "import" : "local",
       ppg: num(r.points) ?? 0,
       rpg: num(r.rebounds) ?? 0,
       apg: num(r.assists) ?? 0,

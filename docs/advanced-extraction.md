@@ -54,6 +54,14 @@ Nilai `plus_minus_on` dibandingkan dengan plus-minus Player Evaluation.
 Total FGM/FGA, 2PM/2PA, 3PM/3PA, dan FTM/FTA dari Shot Areas disimpan menurut
 scope laporan. Laporan `full` dibandingkan dengan box score final.
 
+### Pemilihan Box Score Final
+
+Laporan dengan scope `half` selalu diperlakukan sebagai laporan parsial dan
+tidak dipakai untuk statistik final, walaupun manifest lama masih memiliki
+`report_period: 4`. Pipeline memilih laporan box score lengkap dengan prioritas
+OT, laporan yang ditandai `full`, lalu Q4/implicit final; hasilnya dipakai konsisten oleh
+extractor lanjutan, metrik turunan, dan importer Neon.
+
 ## Hasil Ekstraksi
 
 - Laporan lanjutan: **2.024**, semuanya berhasil dibaca.
@@ -66,8 +74,8 @@ scope laporan. Laporan `full` dibandingkan dengan box score final.
 
 Validasi:
 
-- **10.930 passed**.
-- **67 needs review**.
+- **10.926 passed**.
+- **71 needs review**.
 
 Rincian review:
 
@@ -196,11 +204,13 @@ total menit pemain pada box score.
 ## Audit Metrik
 
 - Baris metrik pemain: **8.690**.
-- Baris metrik tim: **792** dari **396 pertandingan**.
-- Pemeriksaan aritmetika sumber: **9.482 passed**, tanpa kegagalan.
+- Baris metrik tim: **786** dari **393 pertandingan**.
+- Pemeriksaan aritmetika sumber: **9.476 passed**, tanpa kegagalan.
 - Sampel audit lintas musim: **12 baris**.
 
-Seluruh 396 pertandingan mempunyai box score final terstruktur dan metrik tim.
+Tiga pertandingan overtime belum mempunyai box score final terstruktur yang
+terparse. Q4 tidak dipromosikan menjadi final, sehingga rating tim untuk tiga
+pertandingan tersebut tetap `null` sampai laporan OT/full yang valid tersedia.
 
 File `audit_samples.json` menyimpan input sumber, hasil, dan rumus agar angka
 dapat dihitung ulang secara independen.
@@ -210,6 +220,11 @@ dapat dihitung ulang secara independen.
 `extractor/import_neon.py` melakukan upsert berdasarkan natural key, sehingga
 aman dijalankan ulang. Dry-run memeriksa game, tim, pemain, source shot key,
 dan seluruh hubungan file sebelum koneksi database dibuat.
+
+Checkpoint `--resume` pada extractor utama divalidasi terhadap SHA PDF dan
+versi parser. Perubahan PDF atau parser memicu ekstraksi ulang otomatis. Bila
+metrik tim tidak tersedia, importer membuat issue `team_metrics_unavailable`
+dan membersihkan rating tim lama untuk game dalam scope input.
 
 Data dengan status review tetap dapat diimpor untuk audit, tetapi dashboard
 sebaiknya memfilter data lineup/rotation yang belum lolos validasi.

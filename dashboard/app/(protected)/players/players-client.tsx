@@ -47,11 +47,14 @@ export function PlayersClient({
     ? `?season=${currentSeason}&team=${currentTeam}${phaseQuery}`
     : seasonQuery;
 
+  const groupBorder = "border-r border-border/50 pr-3";
+
   const columns = useMemo<SortableColumn<PlayerLeaderRow>[]>(
     () => [
       {
         key: "player",
         header: "Pemain",
+        className: groupBorder,
         cell: (row) => (
           <div className="flex items-center gap-2">
             <Link
@@ -67,6 +70,7 @@ export function PlayersClient({
       {
         key: "team",
         header: "Tim",
+        className: groupBorder,
         cell: (row) =>
           row.teamId ? (
             <Link
@@ -83,8 +87,9 @@ export function PlayersClient({
       { key: "games", header: "GP", align: "right", cell: (row) => row.gamesPlayed },
       {
         key: "min",
-        header: "MIN",
+        header: "MPG",
         align: "right",
+        className: groupBorder,
         cell: (row) => fmtNum(row.minutesPerGame),
         sortValue: "minutes",
       },
@@ -92,14 +97,29 @@ export function PlayersClient({
         key: "pts",
         header: "PPG",
         align: "right",
-        cell: (row) => fmtNum(row.pointsPerGame),
+        cell: (row) => <span className="font-semibold">{fmtNum(row.pointsPerGame)}</span>,
         sortValue: "points",
+      },
+      {
+        key: "efg",
+        header: "eFG%",
+        align: "right",
+        cell: (row) => fmtPct(row.efgPercent, 1),
+        sortValue: "efg",
+      },
+      {
+        key: "ts",
+        header: "TS%",
+        align: "right",
+        className: groupBorder,
+        cell: (row) => fmtPct(row.tsPercent, 1),
+        sortValue: "ts",
       },
       {
         key: "reb",
         header: "RPG",
         align: "right",
-        cell: (row) => fmtNum(row.reboundsPerGame),
+        cell: (row) => <span className="font-semibold">{fmtNum(row.reboundsPerGame)}</span>,
         sortValue: "rebounds",
       },
       {
@@ -108,6 +128,58 @@ export function PlayersClient({
         align: "right",
         cell: (row) => fmtNum(row.assistsPerGame),
         sortValue: "assists",
+      },
+      {
+        key: "stl",
+        header: "SPG",
+        align: "right",
+        cell: (row) => fmtNum(row.stealsPerGame),
+        sortValue: "steals",
+      },
+      {
+        key: "blk",
+        header: "BPG",
+        align: "right",
+        className: groupBorder,
+        cell: (row) => fmtNum(row.blocksPerGame),
+        sortValue: "blocks",
+      },
+      {
+        key: "tov",
+        header: "TOPG",
+        align: "right",
+        cell: (row) => fmtNum(row.turnoversPerGame),
+        sortValue: "turnovers",
+      },
+      {
+        key: "pf",
+        header: "PFPG",
+        align: "right",
+        className: groupBorder,
+        cell: (row) => fmtNum(row.personalFoulsPerGame),
+        sortValue: "fouls",
+      },
+      {
+        key: "ftPct",
+        header: "FT%",
+        align: "right",
+        cell: (row) => fmtPct(row.ftPercent, 1),
+        sortValue: "ft_pct",
+      },
+      {
+        key: "twoPPct",
+        header: "2P%",
+        align: "right",
+        cell: (row) => fmtPct(row.twoPtPercent, 1),
+        sortValue: "two_pt_pct",
+      },
+      {
+        key: "threePPct",
+        header: "3P%",
+        align: "right",
+        className: groupBorder,
+        cell: (row) => fmtPct(row.threePtPercent, 1),
+        sortValue: "three_pt_pct",
       },
       {
         key: "eff",
@@ -122,20 +194,6 @@ export function PlayersClient({
         align: "right",
         cell: (row) => fmtSigned(row.plusMinusPerGame),
         sortValue: "plus_minus",
-      },
-      {
-        key: "efg",
-        header: "eFG%",
-        align: "right",
-        cell: (row) => fmtPct(row.efgPercent, 1),
-        sortValue: "efg",
-      },
-      {
-        key: "ts",
-        header: "TS%",
-        align: "right",
-        cell: (row) => fmtPct(row.tsPercent, 1),
-        sortValue: "ts",
       },
     ],
     [detailQuery, seasonQuery]

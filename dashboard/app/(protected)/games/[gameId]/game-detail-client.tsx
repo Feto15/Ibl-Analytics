@@ -8,7 +8,7 @@ import { DataTable } from "@/components/ibl/data-table";
 import { MetricLabel, METRIC_DEFINITIONS } from "@/components/ibl/metric-tooltip";
 import { ShotChart } from "@/components/ibl/shot-chart";
 import { MultiBarChart } from "@/components/ibl/multi-charts";
-import { GamePhaseBadge, ReviewDot } from "@/components/ibl/badges";
+import { GamePhaseBadge, PlayerCategoryBadge, ReviewDot } from "@/components/ibl/badges";
 import { TeamLogo } from "@/components/ibl/team-logo";
 import { fmtDate, fmtNum, fmtPct, fmtSigned, fmtDuration } from "@/lib/format";
 import type { GameDetailData } from "@/lib/db/queries/game-detail-loader";
@@ -238,39 +238,144 @@ function TeamMetricsTable({ rows }: { rows: TeamMetricRow[] }) {
 }
 
 function PlayerBoxScoreTable({ rows }: { rows: PlayerBoxScore[] }) {
+  const groupBorder = "border-r border-border/50 pr-3";
   return (
     <DataTable<PlayerBoxScore>
       rows={rows}
       columns={[
         {
           key: "player",
-          header: "Pemain",
+          header: "PLAYER",
+          className: "border-r border-border/50 pr-3",
           cell: (p) => (
-            <Link
-              href={`/players/${p.playerId}`}
-              className="inline-flex items-center gap-1.5 font-medium hover:underline"
-            >
-              {p.isCaptain ? <span className="text-[10px] font-semibold text-amber-500">C</span> : null}
-              {p.isStarter ? <span className="text-[10px] text-muted-foreground">S</span> : null}
-              {p.displayName}
-            </Link>
+            <div className="inline-flex items-center gap-2">
+              <Link
+                href={`/players/${p.playerId}`}
+                className="inline-flex items-center gap-1.5 font-medium hover:underline"
+              >
+                {p.isCaptain ? <span className="text-[10px] font-semibold text-amber-500">C</span> : null}
+                {p.isStarter ? <span className="text-[10px] text-muted-foreground">S</span> : null}
+                {p.displayName}
+              </Link>
+              <PlayerCategoryBadge category={p.category} />
+            </div>
           ),
         },
-        { key: "no", header: "#", align: "right", cell: (p) => p.jerseyNo ?? "-" },
-        { key: "min", header: "MIN", align: "right", cell: (p) => fmtDuration(p.minutesSeconds) },
-        { key: "pts", header: "PTS", align: "right", cell: (p) => fmtNum(p.points, 0) },
-        { key: "fg", header: "FG", align: "right", cell: (p) => `${p.fgMade ?? "-"}/${p.fgAttempted ?? "-"}` },
-        { key: "3p", header: "3P", align: "right", cell: (p) => `${p.threePtMade ?? "-"}/${p.threePtAttempted ?? "-"}` },
-        { key: "ft", header: "FT", align: "right", cell: (p) => `${p.ftMade ?? "-"}/${p.ftAttempted ?? "-"}` },
-        { key: "reb", header: "REB", align: "right", cell: (p) => fmtNum(p.totalRebounds, 0) },
-        { key: "ast", header: "AST", align: "right", cell: (p) => fmtNum(p.assists, 0) },
-        { key: "stl", header: "STL", align: "right", cell: (p) => fmtNum(p.steals, 0) },
-        { key: "blk", header: "BLK", align: "right", cell: (p) => fmtNum(p.blocks, 0) },
-        { key: "tov", header: "TOV", align: "right", cell: (p) => fmtNum(p.turnovers, 0) },
-        { key: "eff", header: "EFF", align: "right", cell: (p) => fmtNum(p.efficiency, 0) },
-        { key: "pm", header: "+/-", align: "right", cell: (p) => fmtSigned(p.plusMinus) },
-        { key: "efg", header: "eFG%", align: "right", cell: (p) => fmtPct(p.efgPercent) },
-        { key: "ts", header: "TS%", align: "right", cell: (p) => fmtPct(p.tsPercent) },
+        {
+          key: "min",
+          header: "MIN",
+          align: "right",
+          className: groupBorder,
+          cell: (p) => (p.minutesSeconds != null ? (p.minutesSeconds / 60).toFixed(1) : "-"),
+        },
+        {
+          key: "pts",
+          header: "PTS",
+          align: "right",
+          cell: (p) => <span className="font-semibold">{fmtNum(p.points, 0)}</span>,
+        },
+        {
+          key: "ts",
+          header: <MetricLabel definition={METRIC_DEFINITIONS.ts}>TS%</MetricLabel>,
+          align: "right",
+          className: groupBorder,
+          cell: (p) =>
+            p.tsPercent != null
+              ? `${Math.round(p.tsPercent > 1 ? p.tsPercent : p.tsPercent * 100)}%`
+              : "-",
+        },
+        {
+          key: "reb",
+          header: "REB",
+          align: "right",
+          cell: (p) => <span className="font-semibold">{fmtNum(p.totalRebounds, 0)}</span>,
+        },
+        {
+          key: "ast",
+          header: "AST",
+          align: "right",
+          cell: (p) => fmtNum(p.assists, 0),
+        },
+        {
+          key: "stl",
+          header: "STL",
+          align: "right",
+          cell: (p) => fmtNum(p.steals, 0),
+        },
+        {
+          key: "blk",
+          header: "BLK",
+          align: "right",
+          className: groupBorder,
+          cell: (p) => fmtNum(p.blocks, 0),
+        },
+        {
+          key: "tov",
+          header: "TOV",
+          align: "right",
+          cell: (p) => fmtNum(p.turnovers, 0),
+        },
+        {
+          key: "pf",
+          header: "PF",
+          align: "right",
+          className: groupBorder,
+          cell: (p) => fmtNum(p.personalFouls, 0),
+        },
+        {
+          key: "orb",
+          header: "ORB",
+          align: "right",
+          cell: (p) => fmtNum(p.offensiveRebounds, 0),
+        },
+        {
+          key: "drb",
+          header: "DRB",
+          align: "right",
+          className: groupBorder,
+          cell: (p) => fmtNum(p.defensiveRebounds, 0),
+        },
+        {
+          key: "ft",
+          header: "FT",
+          align: "right",
+          cell: (p) => `${p.ftMade ?? 0}-${p.ftAttempted ?? 0}`,
+        },
+        {
+          key: "ftPct",
+          header: "FT%",
+          align: "right",
+          className: groupBorder,
+          cell: (p) =>
+            p.ftAttempted ? `${Math.round((p.ftMade! / p.ftAttempted) * 100)}%` : "-",
+        },
+        {
+          key: "twoP",
+          header: "2P",
+          align: "right",
+          cell: (p) => `${p.twoPtMade ?? 0}-${p.twoPtAttempted ?? 0}`,
+        },
+        {
+          key: "twoPPct",
+          header: "2P%",
+          align: "right",
+          className: groupBorder,
+          cell: (p) =>
+            p.twoPtAttempted ? `${Math.round((p.twoPtMade! / p.twoPtAttempted) * 100)}%` : "-",
+        },
+        {
+          key: "threeP",
+          header: "3P",
+          align: "right",
+          cell: (p) => `${p.threePtMade ?? 0}-${p.threePtAttempted ?? 0}`,
+        },
+        {
+          key: "threePPct",
+          header: "3P%",
+          align: "right",
+          cell: (p) =>
+            p.threePtAttempted ? `${Math.round((p.threePtMade! / p.threePtAttempted) * 100)}%` : "-",
+        },
       ]}
     />
   );

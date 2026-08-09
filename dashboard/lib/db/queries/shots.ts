@@ -4,7 +4,6 @@ import { run } from "../client";
 import { int, num, str } from "./helpers";
 import { canonicalTeamIdExpression } from "../team-identity";
 import {
-  canonicalPlayerDisplayName,
   canonicalPlayerIdExpression,
   playerIdMatches,
 } from "../player-identity";
@@ -67,7 +66,8 @@ export async function getShots(filters: ShotChartFilters): Promise<ShotPoint[]> 
       select
         s.shot_id::int as shot_id, s.game_id::int as game_id,
         ${canonicalTeamIdExpression(sql`s.team_id`, sql`g.season_year`)}::int as team_id, t.code as team_code,
-        ${canonicalPlayerIdExpression(sql`s.player_id`)}::int as player_id, p.display_name as player_name,
+        ${canonicalPlayerIdExpression(sql`s.player_id`)}::int as player_id,
+        coalesce(pi.display_name, p.display_name) as player_name,
         s.made, s.points,
         s.court_x_meters::float8 as court_x, s.court_y_meters::float8 as court_y,
         s.area_name, s.confidence_score::float8 as confidence,
@@ -77,6 +77,7 @@ export async function getShots(filters: ShotChartFilters): Promise<ShotPoint[]> 
       join games g on g.game_id = s.game_id
       join teams t on t.team_id = ${canonicalTeamIdExpression(sql`s.team_id`, sql`g.season_year`)}
       left join players p on p.player_id = ${canonicalPlayerIdExpression(sql`s.player_id`)}
+      left join player_identities pi on pi.canonical_player_id = p.player_id
       where ${where}
       order by s.game_id, s.shot_id
       limit ${limit}
@@ -84,14 +85,13 @@ export async function getShots(filters: ShotChartFilters): Promise<ShotPoint[]> 
   );
   return rows.map((r) => {
     const pid = int(r.player_id);
-    const origName = str(r.player_name);
     return {
       shotId: int(r.shot_id) ?? 0,
       gameId: int(r.game_id) ?? 0,
       teamId: int(r.team_id) ?? 0,
       teamCode: r.team_code,
       playerId: pid,
-      playerName: pid !== null && origName !== null ? canonicalPlayerDisplayName(pid, origName) : origName,
+      playerName: str(r.player_name),
       made: r.made === true || r.made === "t",
       points: int(r.points),
       courtX: num(r.court_x) ?? 0,
@@ -132,7 +132,7 @@ export async function getShotZoneStats(
   const conditions = [sql`s.court_x_meters is not null`];
   if (filters.gameId) conditions.push(sql`s.game_id = ${filters.gameId}`);
   if (filters.teamId) conditions.push(sql`s.team_id = ${filters.teamId}`);
-  if (filters.playerId) conditions.push(sql`s.player_id = ${filters.playerId}`);
+  if (filters.playerId) conditions.push(playerIdMatches(sql`s.player_id`, filters.playerId));
   if (filters.season) conditions.push(sql`g.season_year = ${filters.season}`);
   if (filters.phase) conditions.push(gamePhaseCondition(sql`g.source_game_key`, filters.phase));
   const where = conditions.reduce((acc, c) => sql`${acc} and ${c}`);
