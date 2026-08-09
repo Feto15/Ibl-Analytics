@@ -10,6 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from ibl_extract.core import normalize_name, select_final_box_scores
+from ibl_extract.player_identity import (
+    DEFAULT_CONFIG_PATH,
+    PlayerIdentityConfig,
+    load_player_identity_config,
+)
 
 
 STAT_FIELDS = (
@@ -297,6 +302,114 @@ def fetch_map(
 ) -> dict[Any, Any]:
     cursor.execute(query)
     return {row[0]: row[1] for row in cursor.fetchall()}
+
+
+def sync_player_identities(
+    cursor: Any,
+    config: PlayerIdentityConfig,
+) -> dict[str, int]:
+    """Synchronize canonical identities without changing raw player references."""
+    cursor.execute(
+        "select player_id, normalized_name, display_name from players"
+    )
+    current_players = cursor.fetchall()
+    existing_names = {str(row[1]) for row in current_players}
+    required_canonical_names = {
+        config.canonical_name(name) for name in existing_names
+    } | {config.canonical_name(name) for name in config.aliases}
+    missing_canonical_names = sorted(
+        required_canonical_names - existing_names
+    )
+    if missing_canonical_names:
+        cursor.executemany(
+            """
+            insert into players (normalized_name, display_name)
+            values (%s, %s)
+            on conflict (normalized_name) do nothing
+            """,
+            [
+                (name, config.display_name_for(name))
+                for name in missing_canonical_names
+            ],
+        )
+    cursor.execute(
+        "select player_id, normalized_name, display_name from players"
+    )
+    current_players = cursor.fetchall()
+    players_by_name = {
+        str(normalized_name): (int(player_id), str(display_name))
+        for player_id, normalized_name, display_name in current_players
+    }
+
+    identity_names = sorted(
+        {config.canonical_name(name) for name in players_by_name}
+    )
+    identity_rows = []
+    for identity_key in identity_names:
+        canonical_player_id, source_display_name = players_by_name[identity_key]
+        identity_rows.append(
+            (
+                identity_key,
+                canonical_player_id,
+                identity_key,
+                config.display_name_for(identity_key, source_display_name),
+                config.category_for_name(identity_key),
+                config.version,
+            )
+        )
+    if identity_rows:
+        cursor.executemany(
+            """
+            insert into player_identities (
+              identity_key, canonical_player_id, canonical_normalized_name,
+              display_name, category, config_version
+            ) values (%s, %s, %s, %s, %s, %s)
+            on conflict (identity_key) do update set
+              canonical_player_id = excluded.canonical_player_id,
+              canonical_normalized_name = excluded.canonical_normalized_name,
+              display_name = excluded.display_name,
+              category = excluded.category,
+              config_version = excluded.config_version,
+              updated_at = now()
+            """,
+            identity_rows,
+        )
+
+    cursor.execute("delete from player_identity_aliases")
+    alias_rows = sorted(
+        (alias, config.canonical_name(canonical))
+        for alias, canonical in config.aliases.items()
+    )
+    if alias_rows:
+        cursor.executemany(
+            """
+            insert into player_identity_aliases (normalized_name, identity_key)
+            values (%s, %s)
+            """,
+            alias_rows,
+        )
+    member_rows = sorted(
+        (
+            player_id,
+            config.canonical_name(normalized_name),
+        )
+        for normalized_name, (player_id, _) in players_by_name.items()
+    )
+    if member_rows:
+        cursor.executemany(
+            """
+            insert into player_identity_members (player_id, identity_key)
+            values (%s, %s)
+            on conflict (player_id) do update set
+              identity_key = excluded.identity_key
+            """,
+            member_rows,
+        )
+    return {
+        "player_identities": len(identity_rows),
+        "player_identity_aliases": len(alias_rows),
+        "player_identity_members": len(member_rows),
+    }
 
 
 def prepare_advanced_rows(
@@ -743,6 +856,7 @@ def import_data(
     player_metrics: list[dict[str, Any]],
     team_metrics: list[dict[str, Any]],
     schema_path: Path | None,
+    player_identity_config: PlayerIdentityConfig,
 ) -> dict[str, int]:
     cursor = connection.cursor()
     if schema_path:
@@ -797,6 +911,12 @@ def import_data(
         set display_name = excluded.display_name
         """,
         sorted(players.items()),
+    )
+    player_ids = fetch_map(
+        cursor, "select normalized_name, player_id from players"
+    )
+    identity_counts = sync_player_identities(
+        cursor, player_identity_config
     )
     player_ids = fetch_map(
         cursor, "select normalized_name, player_id from players"
@@ -1378,6 +1498,7 @@ def import_data(
         "games": len(games),
         "reports": len(report_rows),
         "players": len(players),
+        **identity_counts,
         "player_game_stats": len(player_stat_rows),
         "team_game_stats": len(team_stat_rows),
         "team_game_metrics": len(team_metric_rows),
@@ -1401,6 +1522,12 @@ def main() -> int:
     parser.add_argument("--player-metrics", type=Path)
     parser.add_argument("--team-metrics", type=Path)
     parser.add_argument("--schema", type=Path)
+    parser.add_argument(
+        "--player-identities",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="Shared canonical player identity configuration.",
+    )
     parser.add_argument("--database-url-env", default="DATABASE_URL")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -1412,6 +1539,9 @@ def main() -> int:
     shot_validations = read_jsonl(args.shot_validations)
     player_metrics = read_jsonl(args.player_metrics)
     team_metrics = read_jsonl(args.team_metrics)
+    player_identity_config = load_player_identity_config(
+        args.player_identities
+    )
     validation = validate_inputs(
         manifest,
         shots,
@@ -1452,6 +1582,7 @@ def main() -> int:
             player_metrics,
             team_metrics,
             args.schema,
+            player_identity_config,
         )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

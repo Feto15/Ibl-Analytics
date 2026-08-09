@@ -4,6 +4,7 @@ import { run } from "../client";
 import { countRows, int, num, str } from "./helpers";
 import type { LineupPlayer, LineupStintRow, LineupSummaryRow, PageResult } from "../types";
 import { canonicalTeamIdExpression, teamIdMatches } from "../team-identity";
+import { canonicalPlayerIdExpression } from "../player-identity";
 import { gamePhaseCondition } from "../game-phase";
 import type { GamePhase } from "@/lib/game-phase";
 
@@ -277,17 +278,18 @@ async function getLineupSummaryPlayers(
   }[]>(
     sql`
       select lsp.lineup_summary_id::int as lineup_summary_id,
-             lsp.player_id::int as player_id,
-             p.display_name,
+             ${canonicalPlayerIdExpression(sql`lsp.player_id`)}::int as player_id,
+             coalesce(pi.display_name, p.display_name) as display_name,
              gr.jersey_no
       from lineup_summary_players lsp
-      join players p on p.player_id = lsp.player_id
+      join players p on p.player_id = ${canonicalPlayerIdExpression(sql`lsp.player_id`)}
+      left join player_identities pi on pi.canonical_player_id = p.player_id
       join lineup_summaries ls on ls.lineup_summary_id = lsp.lineup_summary_id
       left join game_rosters gr on gr.player_id = lsp.player_id
         and gr.game_id = ls.game_id
         and gr.team_id = ls.team_id
       where lsp.lineup_summary_id in (${idList})
-      order by lsp.lineup_summary_id, p.display_name
+      order by lsp.lineup_summary_id, coalesce(pi.display_name, p.display_name)
     `
   );
   const map = new Map<number, LineupPlayer[]>();
@@ -315,17 +317,18 @@ async function getStintPlayers(
   }[]>(
     sql`
       select lsp.stint_id::int as stint_id,
-             lsp.player_id::int as player_id,
-             p.display_name,
+             ${canonicalPlayerIdExpression(sql`lsp.player_id`)}::int as player_id,
+             coalesce(pi.display_name, p.display_name) as display_name,
              gr.jersey_no
       from lineup_stint_players lsp
-      join players p on p.player_id = lsp.player_id
+      join players p on p.player_id = ${canonicalPlayerIdExpression(sql`lsp.player_id`)}
+      left join player_identities pi on pi.canonical_player_id = p.player_id
       join lineup_stints lst on lst.stint_id = lsp.stint_id
       left join game_rosters gr on gr.player_id = lsp.player_id
         and gr.game_id = lst.game_id
         and gr.team_id = lst.team_id
       where lsp.stint_id in (${idList})
-      order by lsp.stint_id, p.display_name
+      order by lsp.stint_id, coalesce(pi.display_name, p.display_name)
     `
   );
   const map = new Map<number, LineupPlayer[]>();

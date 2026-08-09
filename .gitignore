@@ -33,3 +33,7 @@ dashboard/next-env.d.ts
 # Logs
 npm-debug.log*
 pnpm-debug.log*
+
+# Git worktrees
+.worktrees/
+

@@ -11,7 +11,10 @@ import {
   jsonb,
   timestamp,
   primaryKey,
+  check,
+  index,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 // Schema mirrors /schema.sql. Drizzle is used here as the data-access schema
 // definition; queries select explicit columns (never `select *`).
@@ -32,6 +35,50 @@ export const players = pgTable("players", {
   normalizedName: text("normalized_name").notNull().unique(),
   displayName: text("display_name").notNull(),
 });
+
+export const playerIdentities = pgTable(
+  "player_identities",
+  {
+    identityKey: text("identity_key").primaryKey(),
+    canonicalPlayerId: bigint("canonical_player_id", { mode: "number" })
+      .notNull()
+      .unique()
+      .references(() => players.playerId),
+    canonicalNormalizedName: text("canonical_normalized_name").notNull().unique(),
+    displayName: text("display_name").notNull(),
+    category: text("category").notNull(),
+    configVersion: integer("config_version").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    check(
+      "player_identities_category_check",
+      sql`${table.category} in ('local', 'import')`
+    ),
+  ]
+);
+
+export const playerIdentityAliases = pgTable("player_identity_aliases", {
+  normalizedName: text("normalized_name").primaryKey(),
+  identityKey: text("identity_key")
+    .notNull()
+    .references(() => playerIdentities.identityKey, { onDelete: "cascade" }),
+});
+
+export const playerIdentityMembers = pgTable(
+  "player_identity_members",
+  {
+    playerId: bigint("player_id", { mode: "number" })
+      .primaryKey()
+      .references(() => players.playerId, { onDelete: "cascade" }),
+    identityKey: text("identity_key")
+      .notNull()
+      .references(() => playerIdentities.identityKey, { onDelete: "cascade" }),
+  },
+  (table) => [index("player_identity_members_identity_idx").on(table.identityKey)]
+);
 
 export const games = pgTable("games", {
   gameId: bigint("game_id", { mode: "number" }).primaryKey(),

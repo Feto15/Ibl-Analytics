@@ -68,10 +68,12 @@ def _select_centers(
     if expected <= 0:
         return []
     candidate_y, candidate_x = np.where(scores >= minimum_score)
+    if len(candidate_y) != len(candidate_x):
+        raise ValueError("shot marker coordinate arrays have different lengths")
     candidates = sorted(
         (
             (int(y), int(x), float(scores[y, x]))
-            for y, x in zip(candidate_y, candidate_x, strict=True)
+            for y, x in zip(candidate_y, candidate_x)
         ),
         key=lambda item: item[2],
         reverse=True,

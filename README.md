@@ -16,6 +16,8 @@ menyiapkan data untuk PostgreSQL/Neon.
   batasan ekstraksi shot chart.
 - `docs/advanced-extraction.md`: ekstraksi roster, lineup, rotation,
   plus-minus, Shot Areas, metrik turunan, dan import Neon.
+- `docs/player-identities.md`: aturan identitas kanonis pemain yang dipakai
+  bersama oleh importer, Neon, dashboard, dan kalkulator BPM.
 
 ## Konfigurasi Neon
 
@@ -36,6 +38,12 @@ Menjalankan schema:
 ```bash
 psql "$DIRECT_DATABASE_URL" -f schema.sql
 ```
+
+## Runtime extractor
+
+Gunakan Python **3.12** untuk extractor. Versi ini disamakan dengan
+`Dockerfile` dan dicatat di `.python-version` agar parser serta test berjalan
+dengan runtime yang sama.
 
 ## Menjalankan scanner
 
@@ -66,7 +74,9 @@ python3 extractor/extract.py \
 ```
 
 Jika ekstraksi penuh terhenti, jalankan lagi dengan `--resume` agar raw report
-yang sudah selesai tidak diproses ulang:
+yang masih cocok tidak diproses ulang. Checkpoint hanya dipakai jika SHA PDF dan
+versi extractor sama; setelah parser berubah, laporan terkait akan diproses
+ulang otomatis:
 
 ```bash
 python3 extractor/extract.py \
@@ -195,6 +205,20 @@ Gunakan `DIRECT_DATABASE_URL` melalui opsi
 Input dapat dibatasi ke satu musim, misalnya seluruh JSON hasil ekstraksi 2026.
 Importer hanya menyinkronkan data dan validation issue milik laporan yang ada
 dalam input tersebut; data musim sebelumnya tetap tersimpan.
+
+Jika file `team_metrics.jsonl` kosong atau tidak lengkap, importer tetap
+menyimpan data sumber tetapi membuat validation issue
+`team_metrics_unavailable` untuk game terkait dan menghapus rating tim lama
+dalam scope input agar dashboard tidak menampilkan nilai kedaluwarsa.
+
+## Identitas pemain kanonis
+
+Aturan nama pemain berada di `reference/player-identities.json`. Saat import,
+aturan tersebut disinkronkan ke tabel Neon dan semua query dashboard memakai
+identitas yang sama. Tambahkan variasi nama atau koreksi kategori di file ini,
+lalu jalankan importer ulang; jangan membuat pengecualian nama di komponen
+dashboard atau kalkulator BPM. Rincian struktur dan alurnya tersedia di
+[`docs/player-identities.md`](docs/player-identities.md).
 
 Rincian hasil dan batasannya tersedia di
 [`docs/advanced-extraction.md`](docs/advanced-extraction.md).

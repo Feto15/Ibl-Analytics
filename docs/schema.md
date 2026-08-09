@@ -11,6 +11,16 @@ Data utama dashboard:
 - `player_game_stats`: statistik pemain.
 - `play_by_play_events`: kronologi pertandingan.
 
+Identitas pemain:
+
+- `players`: catatan nama mentah yang tetap dipakai semua data sumber.
+- `player_identities`: satu identitas kanonis, nama tampilan, dan kategori
+  lokal/import untuk setiap pemain.
+- `player_identity_members`: pemetaan setiap `players.player_id` mentah ke
+  identitas kanonis tanpa mengubah foreign key statistik yang sudah ada.
+- `player_identity_aliases`: variasi nama eksplisit dari konfigurasi untuk
+  audit dan sinkronisasi importer.
+
 Data lanjutan:
 
 - `shots`: lokasi, 2P/3P, area, dan hasil tembakan.

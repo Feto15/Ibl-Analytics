@@ -13,9 +13,7 @@ import {
   teamIdMatches,
 } from "../team-identity";
 import {
-  canonicalPlayerDisplayName,
   canonicalPlayerIdExpression,
-  getPlayerCategory,
 } from "../player-identity";
 import type {
   GameRow,
@@ -262,6 +260,7 @@ export async function getTeamTopPlayers(
   const rows = await run<{
     player_id: unknown;
     display_name: string;
+    category: string;
     team_code: string;
     team_name: string | null;
     games_played: unknown;
@@ -313,7 +312,8 @@ export async function getTeamTopPlayers(
       )
       select
         agg.player_id::int as player_id,
-        p.display_name,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        coalesce(pi.category, 'local') as category,
         t.code as team_code,
         t.name as team_name,
         agg.games_played,
@@ -327,6 +327,7 @@ export async function getTeamTopPlayers(
         agg.ts
       from agg
       join players p on p.player_id = agg.player_id
+      left join player_identities pi on pi.canonical_player_id = agg.player_id
       left join teams t on t.team_id = ${canonicalId}
       order by agg.points desc nulls last
       limit ${limit}
@@ -334,11 +335,10 @@ export async function getTeamTopPlayers(
   );
   return rows.map((row) => {
     const pid = int(row.player_id) ?? 0;
-    const name = canonicalPlayerDisplayName(pid, row.display_name);
     return {
       playerId: pid,
-      displayName: name,
-      category: getPlayerCategory(name),
+      displayName: row.display_name,
+      category: row.category === "import" ? "import" : "local",
       teamId: canonicalId,
       teamCode: row.team_code,
       teamName: str(row.team_name),
@@ -364,6 +364,7 @@ export async function getTeamRoster(
   const rows = await run<{
     player_id: unknown;
     display_name: string;
+    category: string;
     jersey_no: string | null;
     is_starter: unknown;
     is_captain: unknown;
@@ -408,7 +409,8 @@ export async function getTeamRoster(
       )
       select
         r.player_id::int as player_id,
-        p.display_name,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        coalesce(pi.category, 'local') as category,
         r.jersey_no,
         r.is_starter,
         r.is_captain,
@@ -419,15 +421,15 @@ export async function getTeamRoster(
         r.minutes_per_game::float8 as minutes_per_game
       from raw_roster r
       join players p on p.player_id = r.player_id
+      left join player_identities pi on pi.canonical_player_id = r.player_id
     `
   );
   return rows.map((row) => {
     const pid = int(row.player_id) ?? 0;
-    const name = canonicalPlayerDisplayName(pid, row.display_name);
     return {
       playerId: pid,
-      displayName: name,
-      category: getPlayerCategory(name),
+      displayName: row.display_name,
+      category: row.category === "import" ? "import" : "local",
       jerseyNo: str(row.jersey_no),
       isStarter:
         row.is_starter === true || row.is_starter === "t"

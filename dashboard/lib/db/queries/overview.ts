@@ -7,10 +7,7 @@ import { excludeBoxScoreReview } from "./review-scope";
 import type { ReviewMode } from "@/lib/review";
 import type { GamePhase } from "@/lib/game-phase";
 import { canonicalTeamId, canonicalTeamIdExpression } from "../team-identity";
-import {
-  canonicalPlayerDisplayName,
-  canonicalPlayerIdExpression,
-} from "../player-identity";
+import { canonicalPlayerIdExpression } from "../player-identity";
 import { gamePhaseCondition, gamePhaseExpression } from "../game-phase";
 import type {
   GameRow,
@@ -258,7 +255,7 @@ async function loadPlayerLeaderboard(
         )
         select
           agg.player_id::int as player_id,
-          p.display_name,
+          coalesce(pi.display_name, p.display_name) as display_name,
           agg.team_id::int as team_id,
           agg.team_code,
           agg.team_name,
@@ -273,6 +270,7 @@ async function loadPlayerLeaderboard(
           agg.ts
         from agg
         join players p on p.player_id = agg.player_id
+        left join player_identities pi on pi.canonical_player_id = agg.player_id
         order by agg.points desc nulls last
         limit ${limit}
       `
@@ -281,7 +279,7 @@ async function loadPlayerLeaderboard(
       const pid = int(r.player_id) ?? 0;
       return {
         playerId: pid,
-        displayName: canonicalPlayerDisplayName(pid, r.display_name),
+        displayName: r.display_name,
         teamId: int(r.team_id) ?? 0,
         teamCode: r.team_code,
         teamName: str(r.team_name),

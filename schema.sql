@@ -15,6 +15,35 @@ create table if not exists players (
   display_name text not null
 );
 
+-- Raw player rows remain source references. These tables group source
+-- name/ID variants under one canonical athlete for analytics and dashboard use.
+create table if not exists player_identities (
+  identity_key text primary key,
+  canonical_player_id bigint not null unique
+    references players(player_id),
+  canonical_normalized_name text not null unique,
+  display_name text not null,
+  category text not null check (category in ('local', 'import')),
+  config_version integer not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists player_identity_aliases (
+  normalized_name text primary key,
+  identity_key text not null references player_identities(identity_key)
+    on delete cascade
+);
+
+create table if not exists player_identity_members (
+  player_id bigint primary key references players(player_id)
+    on delete cascade,
+  identity_key text not null references player_identities(identity_key)
+    on delete cascade
+);
+
+create index if not exists player_identity_members_identity_idx
+  on player_identity_members(identity_key);
+
 create table if not exists games (
   game_id bigint generated always as identity primary key,
   season_year smallint not null references seasons(season_year),

@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from ibl_extract.core import normalize_name
+from ibl_extract.core import normalize_name, select_final_box_scores
 from ibl_extract.metrics import (
     FREE_THROW_WEIGHT,
     player_metrics,
@@ -63,24 +63,11 @@ def main() -> int:
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = read_jsonl(args.manifest)
 
-    final_box_by_game = {}
+    final_box_by_game = select_final_box_scores(manifest)
     player_reports = []
     for report in manifest:
-        game = report.get("game") or {}
-        game_key = game.get("source_game_key")
         if report.get("report_type") == "player_evaluation":
             player_reports.append(report)
-        elif (
-            report.get("report_type") == "box_score"
-            and report.get("parse_status") == "parsed"
-            and len(report.get("team_stats") or []) == 2
-        ):
-            current = final_box_by_game.get(game_key)
-            rank = int(report.get("report_period") or 0)
-            if current is None or rank > int(
-                current.get("report_period") or 0
-            ):
-                final_box_by_game[game_key] = report
 
     player_rows = []
     validations = []
@@ -127,7 +114,6 @@ def main() -> int:
                 game["away_team_code"],
             ),
             report["team_stats"],
-            strict=True,
         ):
             stats_rows.append(
                 {
@@ -196,7 +182,6 @@ def main() -> int:
                     ],
                 ),
                 final_box_by_game[row["source_game_key"]]["team_stats"],
-                strict=True,
             )
             if team_code == row["team_code"]
         )

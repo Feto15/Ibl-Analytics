@@ -94,10 +94,12 @@ export interface PlayerBoxScore {
   turnovers: number | null;
   steals: number | null;
   blocks: number | null;
+  personalFouls: number | null;
   plusMinus: number | null;
   efficiency: number | null;
   efgPercent: number | null;
   tsPercent: number | null;
+  category?: "import" | "local";
 }
 
 export interface TeamMetricRow {
@@ -250,6 +252,15 @@ export interface PlayerLeaderRow {
   reboundsPerGame: number | null;
   assistsPerGame: number | null;
   efficiencyPerGame: number | null;
+  stealsPerGame?: number | null;
+  blocksPerGame?: number | null;
+  turnoversPerGame?: number | null;
+  personalFoulsPerGame?: number | null;
+  offensiveReboundsPerGame?: number | null;
+  defensiveReboundsPerGame?: number | null;
+  ftPercent?: number | null;
+  twoPtPercent?: number | null;
+  threePtPercent?: number | null;
   efgPercent: number | null;
   tsPercent: number | null;
   plusMinusPerGame: number | null;

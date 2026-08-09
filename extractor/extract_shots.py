@@ -12,6 +12,7 @@ import pdfplumber
 from PIL import Image
 from pypdf import PdfReader
 
+from ibl_extract import __version__
 from ibl_extract.core import normalize_name
 from ibl_extract.parsers import player_evaluation
 from ibl_extract.shot_detection import (
@@ -128,7 +129,7 @@ def extract_report_shots(report: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("pdfplumber and pypdf page counts differ")
 
         for page_number, (plumber_page, pypdf_page) in enumerate(
-            zip(plumber_pdf.pages, pdf_reader.pages, strict=True),
+            zip(plumber_pdf.pages, pdf_reader.pages),
             start=1,
         ):
             text = plumber_page.extract_text(x_tolerance=2, y_tolerance=3) or ""
@@ -152,7 +153,7 @@ def extract_report_shots(report: dict[str, Any]) -> dict[str, Any]:
                 )
                 continue
 
-            for player, (layer_name, image) in zip(players, layers, strict=True):
+            for player, (layer_name, image) in zip(players, layers):
                 expected_made = int(player["fg_made"])
                 expected_missed = int(player["fg_attempted"]) - expected_made
                 markers = detect_markers(
@@ -223,6 +224,7 @@ def extract_report_shots(report: dict[str, Any]) -> dict[str, Any]:
                     )
 
     return {
+        "extractor_version": __version__,
         "source_path": str(source),
         "source_sha256": report.get("source_sha256"),
         "source_game_key": game.get("source_game_key"),
@@ -277,7 +279,10 @@ def main() -> int:
                 result = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
-            if result.get("source_sha256") in reprocess_hashes:
+            if (
+                result.get("source_sha256") in reprocess_hashes
+                or result.get("extractor_version") != __version__
+            ):
                 continue
             existing_hashes.add(result.get("source_sha256"))
             results.append(result)
