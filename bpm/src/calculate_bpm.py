@@ -17,7 +17,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+BPM_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = BPM_ROOT.parent
 EXTRACTOR_ROOT = PROJECT_ROOT / "extractor"
 if str(EXTRACTOR_ROOT) not in sys.path:
     sys.path.insert(0, str(EXTRACTOR_ROOT))
@@ -637,15 +638,19 @@ def main() -> int:
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=Path("data/processed/2026/base/manifest.jsonl"),
+        default=PROJECT_ROOT / "data/processed/2026/base/manifest.jsonl",
     )
     parser.add_argument(
         "--advanced",
         type=Path,
-        default=Path("data/processed/2026/advanced/advanced_reports.jsonl"),
+        default=PROJECT_ROOT / "data/processed/2026/advanced/advanced_reports.jsonl",
         help="Optional advanced report JSONL used for listed-position priors",
     )
-    parser.add_argument("--output", type=Path, default=Path("bpm"))
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=BPM_ROOT / "outputs/2026",
+    )
     args = parser.parse_args()
     if not args.manifest.exists():
         print(f"Manifest path {args.manifest} not found.")

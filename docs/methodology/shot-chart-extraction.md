@@ -1,5 +1,7 @@
 # Ekstraksi Shot Chart IBL 2024-2025
 
+> Status: **Aktif untuk 2024-2025** | Ditinjau: **10 Agustus 2026**
+
 Dokumen ini mencatat metode dan hasil ekstraksi shot chart dari laporan IBL
 2024 dan 2025. Hasil disimpan sebagai JSON terlebih dahulu agar dapat diperiksa
 sebelum dimuat ke Neon.

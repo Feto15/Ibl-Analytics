@@ -1,5 +1,7 @@
 # Desain Data
 
+> Status: **Aktif** | Ditinjau: **10 Agustus 2026**
+
 Satu pertandingan disimpan sekali di `games`, sedangkan semua PDF sumber
 dicatat di `reports`. Statistik pemain, statistik tim, dan play-by-play selalu
 menunjuk kembali ke laporan sumber agar angka dashboard bisa diaudit.

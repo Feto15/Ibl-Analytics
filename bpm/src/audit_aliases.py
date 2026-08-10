@@ -2,7 +2,7 @@
 """
 IBL Analytics - BPM/RAPM Player Alias Audit Tool
 Scans player names from manifest dataset, detects potential duplicate name variations,
-and verifies canonical mapping coverage in bpm/calculate_bpm.py.
+and verifies canonical mapping coverage in bpm/src/calculate_bpm.py.
 """
 
 import argparse
@@ -14,10 +14,10 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from collections import defaultdict
 
-# Add parent directory to sys.path to ensure module imports
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
-from bpm.calculate_bpm import PLAYER_ALIAS_MAP, normalize_name
+from bpm.src.calculate_bpm import PLAYER_ALIAS_MAP, normalize_name
 
 
 def similarity(a: str, b: str) -> float:
@@ -47,11 +47,11 @@ def run_alias_audit(manifest_path: Path) -> int:
             raw_n = (p.get("player_name") or p.get("display_name") or "").strip()
             if not raw_n:
                 continue
-            
+
             norm = normalize_name(raw_n)
             raw_names_by_norm[norm].add(raw_n)
             player_games[norm] += 1
-            
+
             tcode = p.get("team_code") or (p.get("team_name", "")[:3].upper() if p.get("team_name") else "")
             if tcode:
                 player_teams[norm].add(tcode)
@@ -90,7 +90,7 @@ def run_alias_audit(manifest_path: Path) -> int:
     print("\n" + "-" * 80)
     print("3. POTENTIAL UNMERGED DUPLICATES AUDIT (FUZZY MATCH SIMILARITY > 82%):")
     print("-" * 80)
-    
+
     canonical_list = sorted(list(raw_names_by_norm.keys()))
     potential_duplicates = []
 
@@ -125,7 +125,12 @@ def run_alias_audit(manifest_path: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit player aliases and detect potential duplicates in manifest.")
-    parser.add_argument("--manifest", type=Path, default=Path("data/processed/2026/base/manifest.jsonl"), help="Path to manifest.jsonl")
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=PROJECT_ROOT / "data/processed/2026/base/manifest.jsonl",
+        help="Path to manifest.jsonl",
+    )
     args = parser.parse_args()
 
     return run_alias_audit(args.manifest)

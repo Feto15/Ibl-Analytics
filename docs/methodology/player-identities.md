@@ -1,5 +1,7 @@
 # Identitas Pemain Kanonis
 
+> Status: **Aktif** | Ditinjau: **10 Agustus 2026**
+
 ## Tujuan
 
 Laporan PDF dapat memakai variasi nama untuk pemain yang sama. Data mentah

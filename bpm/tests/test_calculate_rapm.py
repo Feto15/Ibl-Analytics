@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from bpm.calculate_rapm import (
+from bpm.src.calculate_rapm import (
     assign_scores_to_intervals,
     build_rotation_overlay,
     elapsed_game_seconds,

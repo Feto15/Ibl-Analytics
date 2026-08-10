@@ -1,5 +1,7 @@
 # Rencana Fitur Lanjutan IBL Analytics
 
+> Status: **Rencana** | Ditinjau: **10 Agustus 2026**
+
 ## Status Dokumen
 
 Dokumen ini merupakan roadmap awal. Seluruh fitur di bawah masih berstatus

@@ -1,5 +1,7 @@
 # Implementation Plan Dashboard IBL
 
+> Status: **Rencana implementasi** | Ditinjau: **10 Agustus 2026**
+
 ## 1. Tujuan
 
 Menyelesaikan dashboard analitik IBL di `dashboard/` sebagai aplikasi kerja

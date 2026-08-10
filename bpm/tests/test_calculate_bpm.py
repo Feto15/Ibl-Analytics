@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from bpm.calculate_bpm import (
+from bpm.src.calculate_bpm import (
     calculate_bpm_components,
     calculate_vorp,
     estimate_team_possessions,

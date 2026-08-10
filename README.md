@@ -11,13 +11,17 @@ menyiapkan data untuk PostgreSQL/Neon.
   pemain, total tim, dan play-by-play dasar.
 - `extractor/extract_shots.py`: ekstraksi koordinat shot location per pemain
   dari laporan Player Evaluation.
-- `docs/schema.md`: penjelasan hubungan data.
-- `docs/shot-chart-extraction.md`: metode, hasil, status pencocokan, dan
+- `docs/README.md`: indeks dokumentasi aktif, hasil, operasi, dan rencana.
+- `docs/methodology/schema.md`: penjelasan hubungan data.
+- `docs/methodology/shot-chart-extraction.md`: metode, hasil, status pencocokan, dan
   batasan ekstraksi shot chart.
-- `docs/advanced-extraction.md`: ekstraksi roster, lineup, rotation,
+- `docs/methodology/advanced-extraction.md`: ekstraksi roster, lineup, rotation,
   plus-minus, Shot Areas, metrik turunan, dan import Neon.
-- `docs/player-identities.md`: aturan identitas kanonis pemain yang dipakai
+- `docs/methodology/player-identities.md`: aturan identitas kanonis pemain yang dipakai
   bersama oleh importer, Neon, dashboard, dan kalkulator BPM.
+- `docs/operations/data-review.md`: field, rule, kebijakan penggunaan, dan snapshot issue
+  Data Review lintas musim.
+- `bpm/README.md`: source, test, dokumentasi, output, dan arsip BPM/RAPM.
 
 ## Konfigurasi Neon
 
@@ -150,7 +154,7 @@ Pencocokan play-by-play bersifat konservatif. `period_no`, `clock`, dan
 `pbp_event_key` hanya diisi saat satu marker dapat dipasangkan tanpa ambigu.
 Untuk grup ambigu, kandidat event disimpan di `pbp_candidate_event_keys`.
 Rincian metode dan hasil ekstraksi saat ini tersedia di
-[`docs/shot-chart-extraction.md`](docs/shot-chart-extraction.md).
+[`docs/methodology/shot-chart-extraction.md`](docs/methodology/shot-chart-extraction.md).
 
 ## Ekstraksi lanjutan
 
@@ -234,7 +238,7 @@ aturan tersebut disinkronkan ke tabel Neon dan semua query dashboard memakai
 identitas yang sama. Tambahkan variasi nama atau koreksi kategori di file ini,
 lalu jalankan importer ulang; jangan membuat pengecualian nama di komponen
 dashboard atau kalkulator BPM. Rincian struktur dan alurnya tersedia di
-[`docs/player-identities.md`](docs/player-identities.md).
+[`docs/methodology/player-identities.md`](docs/methodology/player-identities.md).
 
 Rincian hasil dan batasannya tersedia di
-[`docs/advanced-extraction.md`](docs/advanced-extraction.md).
+[`docs/methodology/advanced-extraction.md`](docs/methodology/advanced-extraction.md).
