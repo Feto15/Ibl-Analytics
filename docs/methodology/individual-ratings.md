@@ -1,13 +1,14 @@
 # Individual Offensive dan Defensive Rating
 
-> Status: **Metodologi dan snapshot dashboard aktif** | Terakhir diperbarui: **10 Agustus 2026**
+> Status: **Metodologi dan integrasi Neon aktif** | Terakhir diperbarui: **11 Agustus 2026**
 
 ## Tujuan
 
 `extractor/derive_player_ratings.py` menghitung Individual Offensive Rating
 dan Individual Defensive Rating dengan metode Dean Oliver yang dipublikasikan
 Basketball Reference. Kalkulator bekerja dari JSON hasil ekstraksi dan belum
-mengubah schema atau data Neon.
+mengubah data sumber. Hasil kalkulasi kemudian diimpor ke Neon sebagai run
+berversi yang dapat diaudit.
 
 Referensi: <https://www.basketball-reference.com/about/ratings.html>
 
@@ -75,7 +76,7 @@ python3 extractor/derive_player_ratings.py \
 
 Output:
 
-- `player_ratings.json`: snapshot deterministik yang dibaca halaman Advanced.
+- `player_ratings.json`: sumber import deterministik dan artefak audit.
 - `player_ratings.jsonl`: satu rating gabungan per pemain dan musim.
 - `player_rating_splits.jsonl`: rating per pemain, tim, dan musim.
 - `player_rating_validations.jsonl`: status dan alasan review setiap split.
@@ -116,5 +117,7 @@ dipakai untuk melihat data review, dan nilai `null` ditampilkan sebagai `-`.
 - Rating ini bukan on/off rating, RAPM, atau possession-exact tracking metric.
 - Nilai pemain lintas tim adalah gabungan berbobot dari split tim, bukan hasil
   menggabungkan konteks tim yang berbeda ke satu formula nonlinear.
-- Kalkulator belum terhubung ke importer atau tabel Neon. Halaman Advanced
-  membaca snapshot JSON deterministik dari hasil kalkulator.
+- `extractor/import_advanced_metrics.py` memasukkan hasil gabungan ke
+  `player_individual_ratings` dan mencatat provenance di `analytics_runs`.
+- Halaman Advanced membaca run Neon aktif, bukan file JSON yang dibundel ke
+  dashboard. JSON tetap disimpan lokal untuk reproduksi dan audit.

@@ -7,6 +7,9 @@ import {
   Search,
   X,
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
   BarChart3,
   TrendingUp,
 } from "lucide-react";
@@ -81,6 +84,8 @@ export function PlayerCompareClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [modePer40, setModePer40] = useState(false);
+  const [matrixSortKey, setMatrixSortKey] = useState<string | null>(null);
+  const [matrixSortDir, setMatrixSortDir] = useState<"asc" | "desc">("desc");
   const [trendMetric, setTrendMetric] = useState<"points" | "rebounds" | "assists" | "efficiency" | "plusMinus">("points");
 
   // Update URL helper
@@ -224,6 +229,47 @@ export function PlayerCompareClient({
     { group: "DEFENSE", key: "stl", label: "STL", getVal: (s: PlayerCompareStat) => (modePer40 ? s.stealsPer40 : s.stealsPerGame), format: (v: number) => v.toFixed(1) },
     { group: "DEFENSE", key: "blk", label: "BLK", getVal: (s: PlayerCompareStat) => (modePer40 ? s.blocksPer40 : s.blocksPerGame), format: (v: number) => v.toFixed(1) },
   ];
+
+  const handleMatrixSort = (key: string) => {
+    if (matrixSortKey === key) {
+      setMatrixSortDir((current) => (current === "desc" ? "asc" : "desc"));
+      return;
+    }
+    setMatrixSortKey(key);
+    setMatrixSortDir(key === "player" ? "asc" : "desc");
+  };
+
+  const matrixSortIcon = (key: string) => {
+    if (matrixSortKey !== key) {
+      return <ArrowUpDown className="size-3 text-muted-foreground/60" />;
+    }
+    return matrixSortDir === "asc" ? (
+      <ArrowUp className="size-3" />
+    ) : (
+      <ArrowDown className="size-3" />
+    );
+  };
+
+  const sortedCompareStats = [...compareStats];
+  if (matrixSortKey) {
+    const sortColumn = matrixColumns.find((column) => column.key === matrixSortKey);
+    sortedCompareStats.sort((left, right) => {
+      const comparison = sortColumn
+        ? sortColumn.getVal(left) - sortColumn.getVal(right)
+        : left.displayName.localeCompare(right.displayName, "id");
+      if (comparison !== 0) {
+        return matrixSortDir === "asc" ? comparison : -comparison;
+      }
+      return left.displayName.localeCompare(right.displayName, "id");
+    });
+  }
+
+  const playerColors = new Map(
+    compareStats.map((player, index) => [
+      player.playerId,
+      PLAYER_COLORS[index % PLAYER_COLORS.length],
+    ])
+  );
 
   return (
     <div className="space-y-6">
@@ -429,18 +475,55 @@ export function PlayerCompareClient({
 
                   {/* Sub-Metrics Headers */}
                   <tr className="border-b text-[11px] font-semibold text-muted-foreground divide-x divide-border/60 bg-muted/20">
-                    <th className="p-2.5 text-left">NAMA PEMAIN</th>
+                    <th
+                      className="p-1 text-left"
+                      aria-sort={
+                        matrixSortKey === "player"
+                          ? matrixSortDir === "asc"
+                            ? "ascending"
+                            : "descending"
+                          : "none"
+                      }
+                    >
+                      <button
+                        type="button"
+                        className="flex h-8 w-full items-center gap-1.5 px-1.5 text-left hover:text-foreground"
+                        onClick={() => handleMatrixSort("player")}
+                        title="Urutkan berdasarkan nama pemain"
+                      >
+                        <span>NAMA PEMAIN</span>
+                        {matrixSortIcon("player")}
+                      </button>
+                    </th>
                     {matrixColumns.map((col) => (
-                      <th key={col.key} className="p-2.5 text-center font-mono font-bold w-16">
-                        {col.label}
+                      <th
+                        key={col.key}
+                        className="p-1 text-center font-mono font-bold w-16"
+                        aria-sort={
+                          matrixSortKey === col.key
+                            ? matrixSortDir === "asc"
+                              ? "ascending"
+                              : "descending"
+                            : "none"
+                        }
+                      >
+                        <button
+                          type="button"
+                          className="flex h-8 w-full items-center justify-center gap-1 hover:text-foreground"
+                          onClick={() => handleMatrixSort(col.key)}
+                          title={`Urutkan berdasarkan ${col.label}`}
+                        >
+                          <span>{col.label}</span>
+                          {matrixSortIcon(col.key)}
+                        </button>
                       </th>
                     ))}
                   </tr>
                 </thead>
 
                 <tbody className="divide-y divide-border">
-                  {compareStats.map((s, pIdx) => {
-                    const color = PLAYER_COLORS[pIdx % PLAYER_COLORS.length];
+                  {sortedCompareStats.map((s) => {
+                    const color = playerColors.get(s.playerId) ?? PLAYER_COLORS[0];
                     const isSmallSample = s.gamesPlayed < 5 || s.totalMinutesSeconds < 3000;
 
                     return (
@@ -499,10 +582,28 @@ export function PlayerCompareClient({
                 {/* Mirrored Repeating Bottom Header */}
                 <tfoot>
                   <tr className="border-t border-b text-[11px] font-semibold text-muted-foreground divide-x divide-border/60 bg-muted/20">
-                    <th className="p-2.5 text-left">NAMA PEMAIN</th>
+                    <th className="p-1 text-left">
+                      <button
+                        type="button"
+                        className="flex h-8 w-full items-center gap-1.5 px-1.5 text-left hover:text-foreground"
+                        onClick={() => handleMatrixSort("player")}
+                        title="Urutkan berdasarkan nama pemain"
+                      >
+                        <span>NAMA PEMAIN</span>
+                        {matrixSortIcon("player")}
+                      </button>
+                    </th>
                     {matrixColumns.map((col) => (
-                      <th key={col.key} className="p-2.5 text-center font-mono font-bold">
-                        {col.label}
+                      <th key={col.key} className="p-1 text-center font-mono font-bold">
+                        <button
+                          type="button"
+                          className="flex h-8 w-full items-center justify-center gap-1 hover:text-foreground"
+                          onClick={() => handleMatrixSort(col.key)}
+                          title={`Urutkan berdasarkan ${col.label}`}
+                        >
+                          <span>{col.label}</span>
+                          {matrixSortIcon(col.key)}
+                        </button>
                       </th>
                     ))}
                   </tr>

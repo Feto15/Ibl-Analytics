@@ -15,6 +15,13 @@
       "when": 1786276869048,
       "tag": "0001_chunky_captain_universe",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1786419124207,
+      "tag": "0002_advanced_metrics",
+      "breakpoints": true
     }
   ]
 }

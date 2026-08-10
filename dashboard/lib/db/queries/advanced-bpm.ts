@@ -1,13 +1,9 @@
 import "server-only";
 
 import { sql } from "drizzle-orm";
-import bpmDataRaw from "@/lib/impact-snapshots/bpm-season-2026.json";
-import rapmDataRaw from "@/lib/impact-snapshots/rapm-season-2026.json";
-import ratingsDataRaw from "@/lib/impact-snapshots/player-ratings-2026.json";
-import identityDataRaw from "@/lib/impact-snapshots/player-identities-v1.json";
-import { run } from "../client";
+import { DataError, run } from "../client";
 import { canonicalTeamIdExpression } from "../team-identity";
-import { int, num, str } from "./helpers";
+import { bool, int, num, str } from "./helpers";
 
 export type ImpactReliability = "low" | "medium" | "high";
 
@@ -103,21 +99,69 @@ export interface AdvancedBpmDataset {
   individualRatings: IndividualRatingData[];
 }
 
+interface AnalyticsRunRow extends Record<string, unknown> {
+  season_year: unknown;
+  metric_type: string;
+  method_version: string;
+  record_count: unknown;
+  quality: unknown;
+}
+
+interface BpmRow extends Record<string, unknown> {
+  player_id: unknown;
+  player_name: string;
+  category: string;
+  team_code: string | null;
+  games_played: unknown;
+  total_minutes: unknown;
+  mpg: unknown;
+  ppg: unknown;
+  rpg: unknown;
+  apg: unknown;
+  estimated_position: unknown;
+  estimated_role: unknown;
+  bpm: unknown;
+  obpm: unknown;
+  dbpm: unknown;
+  vorp: unknown;
+  raw_bpm: unknown;
+  raw_obpm: unknown;
+  raw_dbpm: unknown;
+}
+
+interface RapmRow extends Record<string, unknown> {
+  player_id: unknown;
+  games_played: unknown;
+  stint_minutes: unknown;
+  stint_possessions: unknown;
+  orapm: unknown;
+  drapm: unknown;
+  rapm: unknown;
+}
+
+interface RatingRow extends Record<string, unknown> {
+  player_id: unknown;
+  player_name: string;
+  normalized_name: string;
+  category: string;
+  team_code: string | null;
+  team_codes: unknown;
+  games_played: unknown;
+  minutes: unknown;
+  offensive_rating: unknown;
+  defensive_rating: unknown;
+  floor_percent: unknown;
+  stop_percent: unknown;
+  individual_possessions: unknown;
+  defensive_possessions: unknown;
+  validation_status: string;
+  validation_issues: unknown;
+}
+
 function reliability(minutes: number): ImpactReliability {
   if (minutes < 200) return "low";
   if (minutes < 500) return "medium";
   return "high";
-}
-
-function normalizePlayerName(value: string): string {
-  return value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\(c\)/gi, " ")
-    .replace(/[^a-zA-Z0-9]+/g, " ")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
 }
 
 function percentile(values: number[], value: number): number {
@@ -127,50 +171,192 @@ function percentile(values: number[], value: number): number {
   return Math.round(((below + 0.5 * equal) / values.length) * 100);
 }
 
-export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
-  const aliases = identityDataRaw.aliases as Record<string, string>;
-  const foreignPlayerNames = new Set(identityDataRaw.foreign_player_names);
-  const rapmByPlayer = new Map(
-    rapmDataRaw.players.map((player) => [
-      aliases[normalizePlayerName(player.player_name)]
-        ?? normalizePlayerName(player.player_name),
-      player,
-    ]),
-  );
-  const bpmValues = bpmDataRaw.players.map((player) => player.bpm);
-  const rapmValues = rapmDataRaw.players.map((player) => player.rapm);
+function jsonRecord(value: unknown): Record<string, unknown> {
+  if (typeof value === "string") {
+    try {
+      return jsonRecord(JSON.parse(value));
+    } catch {
+      return {};
+    }
+  }
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
 
-  const players: BpmPlayerData[] = bpmDataRaw.players.map((player) => {
-    const normalizedName = normalizePlayerName(player.player_name);
-    const canonicalName = aliases[normalizedName] ?? normalizedName;
-    const rapm = rapmByPlayer.get(canonicalName);
+function stringArray(value: unknown): string[] {
+  if (typeof value === "string") {
+    try {
+      return stringArray(JSON.parse(value));
+    } catch {
+      return [];
+    }
+  }
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
+function numericRecord(value: unknown): Record<string, number> {
+  return Object.fromEntries(
+    Object.entries(jsonRecord(value))
+      .map(([key, candidate]) => [key, num(candidate)])
+      .filter((entry): entry is [string, number] => entry[1] !== null)
+  );
+}
+
+export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
+  const runRows = await run<AnalyticsRunRow[]>(sql`
+    with complete_seasons as (
+      select season_year
+      from analytics_runs
+      where is_active
+        and metric_type in ('bpm', 'rapm', 'individual_ratings')
+      group by season_year
+      having count(distinct metric_type) = 3
+    )
+    select season_year, metric_type, method_version, record_count, quality
+    from analytics_runs
+    where is_active
+      and season_year = (select max(season_year) from complete_seasons)
+      and metric_type in ('bpm', 'rapm', 'individual_ratings')
+  `);
+  if (runRows.length !== 3) {
+    throw new DataError(
+      "Advanced metrics belum memiliki satu musim dengan run BPM, RAPM, dan Individual Ratings yang aktif."
+    );
+  }
+
+  const seasonYear = int(runRows[0]?.season_year);
+  if (seasonYear === null) {
+    throw new DataError("Musim Advanced metrics tidak valid.");
+  }
+  const runsByType = new Map(runRows.map((row) => [row.metric_type, row]));
+  const bpmRun = runsByType.get("bpm");
+  const rapmRun = runsByType.get("rapm");
+  const ratingRun = runsByType.get("individual_ratings");
+  if (!bpmRun || !rapmRun || !ratingRun) {
+    throw new DataError("Run Advanced metrics aktif tidak lengkap.");
+  }
+
+  const [bpmRows, rapmRows, ratingRows] = await Promise.all([
+    run<BpmRow[]>(sql`
+      select
+        bm.player_id::int as player_id,
+        coalesce(pi.display_name, p.display_name) as player_name,
+        coalesce(pi.category, 'local') as category,
+        t.code as team_code,
+        bm.games_played,
+        bm.total_minutes,
+        bm.mpg,
+        bm.ppg,
+        bm.rpg,
+        bm.apg,
+        bm.estimated_position,
+        bm.estimated_role,
+        bm.bpm,
+        bm.obpm,
+        bm.dbpm,
+        bm.vorp,
+        bm.raw_bpm,
+        bm.raw_obpm,
+        bm.raw_dbpm
+      from player_bpm_metrics bm
+      join analytics_runs ar on ar.run_id = bm.run_id
+      join players p on p.player_id = bm.player_id
+      left join player_identities pi on pi.canonical_player_id = bm.player_id
+      left join teams t on t.team_id = bm.team_id
+      where ar.season_year = ${seasonYear}
+        and ar.metric_type = 'bpm'
+        and ar.is_active
+      order by bm.bpm desc
+    `),
+    run<RapmRow[]>(sql`
+      select
+        rm.player_id::int as player_id,
+        rm.games_played,
+        rm.stint_minutes,
+        rm.stint_possessions,
+        rm.orapm,
+        rm.drapm,
+        rm.rapm
+      from player_rapm_metrics rm
+      join analytics_runs ar on ar.run_id = rm.run_id
+      where ar.season_year = ${seasonYear}
+        and ar.metric_type = 'rapm'
+        and ar.is_active
+      order by rm.rapm desc
+    `),
+    run<RatingRow[]>(sql`
+      select
+        ir.player_id::int as player_id,
+        coalesce(pi.display_name, p.display_name) as player_name,
+        coalesce(pi.canonical_normalized_name, p.normalized_name) as normalized_name,
+        coalesce(pi.category, 'local') as category,
+        t.code as team_code,
+        ir.team_codes,
+        ir.games_played,
+        ir.minutes,
+        ir.offensive_rating,
+        ir.defensive_rating,
+        ir.floor_percent,
+        ir.stop_percent,
+        ir.individual_possessions,
+        ir.defensive_possessions,
+        ir.validation_status,
+        ir.validation_issues
+      from player_individual_ratings ir
+      join analytics_runs ar on ar.run_id = ir.run_id
+      join players p on p.player_id = ir.player_id
+      left join player_identities pi on pi.canonical_player_id = ir.player_id
+      left join teams t on t.team_id = ir.team_id
+      where ar.season_year = ${seasonYear}
+        and ar.metric_type = 'individual_ratings'
+        and ar.is_active
+      order by ir.offensive_rating desc nulls last
+    `),
+  ]);
+
+  const rapmByPlayer = new Map(
+    rapmRows.map((row) => [int(row.player_id) ?? 0, row])
+  );
+  const bpmValues = bpmRows.map((row) => num(row.bpm) ?? 0);
+  const rapmValues = rapmRows.map((row) => num(row.rapm) ?? 0);
+
+  const players: BpmPlayerData[] = bpmRows.map((player) => {
+    const playerId = int(player.player_id) ?? 0;
+    const rapm = rapmByPlayer.get(playerId);
+    const bpm = num(player.bpm) ?? 0;
+    const rapmValue = rapm ? num(rapm.rapm) ?? 0 : 0;
+    const totalMinutes = num(player.total_minutes) ?? 0;
+    const stintMinutes = rapm ? num(rapm.stint_minutes) ?? 0 : 0;
     return {
       playerName: player.player_name,
-      teamCode: player.team_code,
-      category: foreignPlayerNames.has(canonicalName) ? "import" : "local",
-      gamesPlayed: player.games_played,
-      totalMinutes: player.total_minutes,
-      mpg: player.mpg,
-      ppg: player.ppg,
-      rpg: player.rpg,
-      apg: player.apg,
-      estimatedPos: player.estimated_pos,
-      estimatedRole: player.estimated_role,
-      bpm: player.bpm,
-      obpm: player.obpm,
-      dbpm: player.dbpm,
-      vorp: player.vorp,
-      rawBpm: player.raw_bpm,
-      rawObpm: player.raw_obpm,
-      rawDbpm: player.raw_dbpm,
-      rapm: rapm?.rapm ?? 0,
-      orapm: rapm?.orapm ?? 0,
-      drapm: rapm?.drapm ?? 0,
-      stintMinutes: rapm?.stint_minutes ?? 0,
-      bpmPercentile: percentile(bpmValues, player.bpm),
-      rapmPercentile: rapm ? percentile(rapmValues, rapm.rapm) : null,
-      bpmReliability: reliability(player.total_minutes),
-      rapmReliability: rapm ? reliability(rapm.stint_minutes) : null,
+      teamCode: str(player.team_code) ?? "IBL",
+      category: player.category === "import" ? "import" : "local",
+      gamesPlayed: int(player.games_played) ?? 0,
+      totalMinutes,
+      mpg: num(player.mpg) ?? 0,
+      ppg: num(player.ppg) ?? 0,
+      rpg: num(player.rpg) ?? 0,
+      apg: num(player.apg) ?? 0,
+      estimatedPos: num(player.estimated_position) ?? 3,
+      estimatedRole: num(player.estimated_role) ?? 3,
+      bpm,
+      obpm: num(player.obpm) ?? 0,
+      dbpm: num(player.dbpm) ?? 0,
+      vorp: num(player.vorp) ?? 0,
+      rawBpm: num(player.raw_bpm) ?? 0,
+      rawObpm: num(player.raw_obpm) ?? 0,
+      rawDbpm: num(player.raw_dbpm) ?? 0,
+      rapm: rapmValue,
+      orapm: rapm ? num(rapm.orapm) ?? 0 : 0,
+      drapm: rapm ? num(rapm.drapm) ?? 0 : 0,
+      stintMinutes,
+      bpmPercentile: percentile(bpmValues, bpm),
+      rapmPercentile: rapm ? percentile(rapmValues, rapmValue) : null,
+      bpmReliability: reliability(totalMinutes),
+      rapmReliability: rapm ? reliability(stintMinutes) : null,
     };
   });
 
@@ -178,24 +364,24 @@ export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
     new Set(players.map((player) => player.teamCode).filter(Boolean)),
   ).sort();
 
-  const individualRatings: IndividualRatingData[] = ratingsDataRaw.players.map(
+  const individualRatings: IndividualRatingData[] = ratingRows.map(
     (player) => ({
-      playerName: player.display_name,
+      playerName: player.player_name,
       normalizedName: player.normalized_name,
-      teamCode: player.team_code,
-      teamCodes: player.team_codes,
-      category: foreignPlayerNames.has(player.normalized_name) ? "import" : "local",
-      gamesPlayed: player.games_played,
-      minutes: player.minutes,
-      offensiveRating: player.offensive_rating,
-      defensiveRating: player.defensive_rating,
-      floorPercent: player.floor_percent,
-      stopPercent: player.stop_percent,
-      individualPossessions: player.individual_possessions,
-      defensivePossessions: player.defensive_possessions,
-      reliability: reliability(player.minutes),
-      status: player.status === "needs_review" ? "needs_review" : "passed",
-      issues: player.issues,
+      teamCode: str(player.team_code) ?? "IBL",
+      teamCodes: stringArray(player.team_codes),
+      category: player.category === "import" ? "import" : "local",
+      gamesPlayed: int(player.games_played) ?? 0,
+      minutes: num(player.minutes) ?? 0,
+      offensiveRating: num(player.offensive_rating),
+      defensiveRating: num(player.defensive_rating),
+      floorPercent: num(player.floor_percent),
+      stopPercent: num(player.stop_percent),
+      individualPossessions: num(player.individual_possessions) ?? 0,
+      defensivePossessions: num(player.defensive_possessions) ?? 0,
+      reliability: reliability(num(player.minutes) ?? 0),
+      status: player.validation_status === "needs_review" ? "needs_review" : "passed",
+      issues: stringArray(player.validation_issues),
     }),
   );
 
@@ -239,7 +425,7 @@ export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
       join team_game_stats opp
         on opp.game_id = tgs.game_id
        and opp.team_id <> tgs.team_id
-      where g.season_year = ${bpmDataRaw.season_year}
+      where g.season_year = ${seasonYear}
     ),
     game_counts as (
       select team_id, count(*)::int as games
@@ -345,28 +531,34 @@ export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
     },
   }));
 
+  const bpmMeta = jsonRecord(bpmRun.quality);
+  const bpmQuality = jsonRecord(bpmMeta.quality);
+  const rapmMeta = jsonRecord(rapmRun.quality);
+  const rapmQuality = jsonRecord(rapmMeta.quality);
+
   return {
-    seasonYear: bpmDataRaw.season_year,
-    totalGamesProcessed: bpmDataRaw.total_games_processed,
-    totalQualifiedPlayers: bpmDataRaw.total_qualified_players,
-    bpmMethodVersion: bpmDataRaw.method_version,
-    leagueOffensiveRating: bpmDataRaw.quality.league_offensive_rating,
-    rapmMethodVersion: rapmDataRaw.method_version,
-    rapmGamesAccepted: rapmDataRaw.quality.games_accepted,
-    rapmGamesExcluded: rapmDataRaw.quality.games_excluded,
-    rapmStints: rapmDataRaw.total_stints_constructed,
-    rapmPlayersInRegression: rapmDataRaw.quality.players_in_regression,
-    rapmLeaderboardPlayers: rapmDataRaw.total_qualified_players,
-    rapmLambda: rapmDataRaw.quality.selected_ridge_lambda,
-    rapmPossessionExact: rapmDataRaw.quality.possession_exact,
-    rapmExclusionReasons: rapmDataRaw.quality.exclusion_reason_counts,
+    seasonYear,
+    totalGamesProcessed: int(bpmMeta.total_games_processed) ?? 0,
+    totalQualifiedPlayers: int(bpmRun.record_count) ?? players.length,
+    bpmMethodVersion: bpmRun.method_version,
+    leagueOffensiveRating: num(bpmQuality.league_offensive_rating) ?? 0,
+    rapmMethodVersion: rapmRun.method_version,
+    rapmGamesAccepted: int(rapmQuality.games_accepted) ?? 0,
+    rapmGamesExcluded: int(rapmQuality.games_excluded) ?? 0,
+    rapmStints: int(rapmMeta.total_stints_constructed) ?? 0,
+    rapmPlayersInRegression: int(rapmQuality.players_in_regression) ?? 0,
+    rapmLeaderboardPlayers: int(rapmRun.record_count) ?? rapmRows.length,
+    rapmLambda: num(rapmQuality.selected_ridge_lambda) ?? 0,
+    rapmPossessionExact: bool(rapmQuality.possession_exact) ?? false,
+    rapmExclusionReasons: numericRecord(rapmQuality.exclusion_reason_counts),
     players,
     teams,
     fourFactors,
-    ratingMethodVersion: ratingsDataRaw.formula_version,
-    ratingPlayers: ratingsDataRaw.summary.players,
-    ratingReviewPlayers:
-      ratingsDataRaw.summary.player_validation_statuses.needs_review,
+    ratingMethodVersion: ratingRun.method_version,
+    ratingPlayers: int(ratingRun.record_count) ?? individualRatings.length,
+    ratingReviewPlayers: individualRatings.filter(
+      (player) => player.status === "needs_review"
+    ).length,
     individualRatings,
   };
 }

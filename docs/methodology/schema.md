@@ -1,6 +1,6 @@
 # Desain Data
 
-> Status: **Aktif** | Ditinjau: **10 Agustus 2026**
+> Status: **Aktif** | Ditinjau: **11 Agustus 2026**
 
 Satu pertandingan disimpan sekali di `games`, sedangkan semua PDF sumber
 dicatat di `reports`. Statistik pemain, statistik tim, dan play-by-play selalu
@@ -36,7 +36,18 @@ Data lanjutan:
 - `player_plus_minus_details`: perbandingan statistik saat pemain on/off.
 - `shot_area_report_totals`: total laporan Shot Areas untuk validasi silang.
 - `team_game_metrics`: possessions, pace, dan rating turunan.
+- `analytics_runs`: versi metode, hash sumber, metadata kualitas, dan penanda
+  run aktif untuk metrik Advanced per musim.
+- `player_bpm_metrics`: BPM, OBPM, DBPM, VORP, dan komponen raw per run.
+- `player_rapm_metrics`: RAPM, ORAPM, DRAPM, menit stint, dan possession per run.
+- `player_individual_ratings`: Individual ORtg/DRtg, Floor%, Stop%, possession,
+  dan status validasi per run.
 - `validation_issues`: data yang harus diperiksa.
+
+Tabel metrik Advanced menunjuk ke identitas pemain kanonis. Dashboard hanya
+memilih satu run aktif untuk masing-masing `bpm`, `rapm`, dan
+`individual_ratings` pada musim terbaru yang ketiganya lengkap. JSON hasil
+kalkulator tetap menjadi artefak audit, bukan sumber data browser.
 
 `shots.event_id`, quarter, dan waktu hanya diisi untuk status `unique` atau
 `area_constrained`. Status `ambiguous` tetap dapat dipakai untuk shot chart,

@@ -51,7 +51,9 @@ python3 extractor/extract_shots.py --help
 python3 extractor/enrich_shots.py --help
 python3 extractor/extract_advanced.py --help
 python3 extractor/derive_metrics.py --help
+python3 extractor/derive_player_ratings.py --help
 python3 extractor/import_neon.py --help
+python3 extractor/import_advanced_metrics.py --help
 ```
 
 Impact metric commands:
@@ -61,6 +63,10 @@ python3 -m bpm.src.calculate_bpm
 python3 -m bpm.src.calculate_rapm
 python3 -m unittest discover -s bpm/tests -v
 ```
+
+The Advanced dashboard reads the active BPM, RAPM, and Individual Ratings runs
+from Neon. Generated metric JSON remains an auditable import source and must not
+be imported directly into browser or client-side code.
 
 See `bpm/README.md` for the active methodology, output paths, and archive
 policy.

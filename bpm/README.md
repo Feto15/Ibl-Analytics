@@ -1,6 +1,6 @@
 # BPM dan RAPM
 
-**Terakhir ditinjau:** 10 Agustus 2026
+**Terakhir ditinjau:** 11 Agustus 2026
 
 Folder ini memisahkan source kalkulator, unit test, dokumentasi aktif, output
 per musim, dan arsip model lama.
@@ -28,6 +28,19 @@ python3 -m unittest discover -s bpm/tests -v
 
 Output default kedua kalkulator berada di `bpm/outputs/2026`.
 
+Setelah BPM, RAPM, dan Individual Ratings selesai dihitung, validasi dan impor
+ketiganya ke Neon dengan:
+
+```bash
+python3 extractor/import_advanced_metrics.py \
+  --ratings data/processed/2026/player-ratings/player_ratings.json \
+  --dry-run
+```
+
+Hapus `--dry-run` setelah validasi lolos. Dashboard membaca run aktif di Neon;
+file pada `outputs/` tetap dipertahankan sebagai hasil kalkulator yang dapat
+direproduksi dan diaudit.
+
 ## Dokumentasi Aktif
 
 | Dokumen | Status |
@@ -48,4 +61,3 @@ Output default kedua kalkulator berada di `bpm/outputs/2026`.
 
 File pada `archive` tidak boleh digunakan sebagai sumber angka terbaru.
 Gunakan output dan metodologi aktif yang tercantum di atas.
-

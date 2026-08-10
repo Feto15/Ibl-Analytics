@@ -1,6 +1,6 @@
 # IBL Analytics
 
-Pipeline untuk membaca laporan PDF IBL 2024/2025, memvalidasi hasilnya, dan
+Pipeline untuk membaca laporan PDF IBL 2024-2026, memvalidasi hasilnya, dan
 menyiapkan data untuk PostgreSQL/Neon.
 
 ## Isi
@@ -19,6 +19,8 @@ menyiapkan data untuk PostgreSQL/Neon.
   plus-minus, Shot Areas, metrik turunan, dan import Neon.
 - `docs/methodology/player-identities.md`: aturan identitas kanonis pemain yang dipakai
   bersama oleh importer, Neon, dashboard, dan kalkulator BPM.
+- `docs/methodology/advanced-metrics-neon.md`: alur hasil BPM, RAPM, dan
+  Individual Ratings dari JSON audit ke Neon dan dashboard.
 - `docs/operations/data-review.md`: field, rule, kebijakan penggunaan, dan snapshot issue
   Data Review lintas musim.
 - `bpm/README.md`: source, test, dokumentasi, output, dan arsip BPM/RAPM.
@@ -187,8 +189,8 @@ sampel audit disimpan di `audit_samples.json`.
 ## Individual Offensive dan Defensive Rating
 
 Kalkulator terpisah memakai metode Dean Oliver/Basketball Reference untuk
-rating pemain. Hasilnya berupa JSON/JSONL/CSV audit; snapshot JSON ditampilkan
-pada tab Player Ratings di halaman Advanced dan belum diimpor ke Neon:
+rating pemain. Hasil JSON/JSONL/CSV tetap disimpan sebagai artefak audit,
+sedangkan halaman Advanced membaca run aktif yang telah diimpor ke Neon:
 
 ```bash
 python3 extractor/derive_player_ratings.py \
@@ -198,7 +200,27 @@ python3 extractor/derive_player_ratings.py \
 ```
 
 Rumus, output, validasi, dan batas penggunaan dijelaskan di
-[`docs/individual-ratings.md`](docs/individual-ratings.md).
+[`docs/methodology/individual-ratings.md`](docs/methodology/individual-ratings.md).
+
+## Import metrik Advanced ke Neon
+
+BPM, RAPM, dan Individual Ratings diimpor sebagai satu paket untuk musim yang
+sama. Jalankan validasi lokal terlebih dahulu:
+
+```bash
+python3 extractor/import_advanced_metrics.py \
+  --ratings data/processed/2026/player-ratings/player_ratings.json \
+  --dry-run
+```
+
+Jika validasi lolos, hapus `--dry-run`. Importer memakai output BPM/RAPM 2026
+sebagai default, membaca `DATABASE_URL`, dan bersifat idempotent. Setiap file
+dicatat sebagai run berdasarkan musim, versi metode, dan SHA-256 sumber. Hanya
+satu run aktif per jenis metrik dan musim yang dibaca dashboard.
+
+Untuk musim lain, berikan `--bpm`, `--rapm`, dan `--ratings` secara eksplisit.
+Rincian tabel, aktivasi run, dan prosedur verifikasi tersedia di
+[`docs/methodology/advanced-metrics-neon.md`](docs/methodology/advanced-metrics-neon.md).
 
 ## Import ke Neon
 

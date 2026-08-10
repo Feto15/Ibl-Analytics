@@ -200,7 +200,7 @@ Angka lama tidak boleh digunakan sebagai referensi hasil terbaru.
 
 Dashboard diperbarui agar:
 
-- membaca metadata BPM dan RAPM dari snapshot hasil aktif;
+- membaca metadata BPM dan RAPM dari run aktif di Neon;
 - membedakan Raw BPM dan Final BPM secara benar;
 - hanya menampilkan VORP pada Final BPM;
 - menampilkan percentile dan reliabilitas berdasarkan menit;

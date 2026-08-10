@@ -13,6 +13,7 @@ import {
   primaryKey,
   check,
   index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -224,6 +225,151 @@ export const teamGameMetrics = pgTable(
     formulaVersion: text("formula_version").notNull(),
   },
   (t) => [primaryKey({ columns: [t.gameId, t.teamId] })]
+);
+
+export const analyticsRuns = pgTable(
+  "analytics_runs",
+  {
+    runId: text("run_id").primaryKey(),
+    seasonYear: smallint("season_year")
+      .notNull()
+      .references(() => seasons.seasonYear),
+    metricType: text("metric_type").notNull(),
+    methodVersion: text("method_version").notNull(),
+    sourceSha256: text("source_sha256").notNull(),
+    recordCount: integer("record_count").notNull(),
+    parameters: jsonb("parameters").notNull().default({}),
+    quality: jsonb("quality").notNull().default({}),
+    generatedAt: timestamp("generated_at", { withTimezone: true, mode: "date" }),
+    importedAt: timestamp("imported_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    isActive: boolean("is_active").notNull().default(false),
+  },
+  (table) => [
+    check(
+      "analytics_runs_metric_type_check",
+      sql`${table.metricType} in ('bpm', 'rapm', 'individual_ratings')`
+    ),
+    check("analytics_runs_record_count_check", sql`${table.recordCount} >= 0`),
+    uniqueIndex("analytics_runs_source_uidx").on(
+      table.seasonYear,
+      table.metricType,
+      table.methodVersion,
+      table.sourceSha256
+    ),
+    uniqueIndex("analytics_runs_active_metric_uidx")
+      .on(table.seasonYear, table.metricType)
+      .where(sql`${table.isActive}`),
+    index("analytics_runs_season_metric_idx").on(
+      table.seasonYear,
+      table.metricType,
+      table.importedAt
+    ),
+  ]
+);
+
+export const playerBpmMetrics = pgTable(
+  "player_bpm_metrics",
+  {
+    runId: text("run_id")
+      .notNull()
+      .references(() => analyticsRuns.runId, { onDelete: "cascade" }),
+    playerId: bigint("player_id", { mode: "number" })
+      .notNull()
+      .references(() => players.playerId),
+    teamId: bigint("team_id", { mode: "number" }).references(() => teams.teamId),
+    gamesPlayed: smallint("games_played").notNull(),
+    totalMinutes: numeric("total_minutes", { precision: 10, scale: 3 }).notNull(),
+    mpg: numeric("mpg", { precision: 8, scale: 3 }),
+    ppg: numeric("ppg", { precision: 8, scale: 3 }),
+    rpg: numeric("rpg", { precision: 8, scale: 3 }),
+    apg: numeric("apg", { precision: 8, scale: 3 }),
+    estimatedPosition: numeric("estimated_position", { precision: 8, scale: 4 }),
+    estimatedRole: numeric("estimated_role", { precision: 8, scale: 4 }),
+    bpm: numeric("bpm", { precision: 10, scale: 4 }).notNull(),
+    obpm: numeric("obpm", { precision: 10, scale: 4 }).notNull(),
+    dbpm: numeric("dbpm", { precision: 10, scale: 4 }).notNull(),
+    vorp: numeric("vorp", { precision: 10, scale: 4 }).notNull(),
+    rawBpm: numeric("raw_bpm", { precision: 10, scale: 4 }).notNull(),
+    rawObpm: numeric("raw_obpm", { precision: 10, scale: 4 }).notNull(),
+    rawDbpm: numeric("raw_dbpm", { precision: 10, scale: 4 }).notNull(),
+    validationStatus: text("validation_status").notNull().default("passed"),
+    validationIssues: jsonb("validation_issues").notNull().default([]),
+  },
+  (table) => [
+    primaryKey({ columns: [table.runId, table.playerId] }),
+    check(
+      "player_bpm_metrics_status_check",
+      sql`${table.validationStatus} in ('passed', 'needs_review')`
+    ),
+    index("player_bpm_metrics_player_idx").on(table.playerId),
+  ]
+);
+
+export const playerRapmMetrics = pgTable(
+  "player_rapm_metrics",
+  {
+    runId: text("run_id")
+      .notNull()
+      .references(() => analyticsRuns.runId, { onDelete: "cascade" }),
+    playerId: bigint("player_id", { mode: "number" })
+      .notNull()
+      .references(() => players.playerId),
+    teamId: bigint("team_id", { mode: "number" }).references(() => teams.teamId),
+    gamesPlayed: smallint("games_played").notNull(),
+    stintMinutes: numeric("stint_minutes", { precision: 10, scale: 3 }).notNull(),
+    stintPossessions: numeric("stint_possessions", { precision: 10, scale: 3 }).notNull(),
+    orapm: numeric("orapm", { precision: 10, scale: 4 }).notNull(),
+    drapm: numeric("drapm", { precision: 10, scale: 4 }).notNull(),
+    rapm: numeric("rapm", { precision: 10, scale: 4 }).notNull(),
+    validationStatus: text("validation_status").notNull().default("passed"),
+    validationIssues: jsonb("validation_issues").notNull().default([]),
+  },
+  (table) => [
+    primaryKey({ columns: [table.runId, table.playerId] }),
+    check(
+      "player_rapm_metrics_status_check",
+      sql`${table.validationStatus} in ('passed', 'needs_review')`
+    ),
+    index("player_rapm_metrics_player_idx").on(table.playerId),
+  ]
+);
+
+export const playerIndividualRatings = pgTable(
+  "player_individual_ratings",
+  {
+    runId: text("run_id")
+      .notNull()
+      .references(() => analyticsRuns.runId, { onDelete: "cascade" }),
+    playerId: bigint("player_id", { mode: "number" })
+      .notNull()
+      .references(() => players.playerId),
+    teamId: bigint("team_id", { mode: "number" }).references(() => teams.teamId),
+    teamCodes: text("team_codes").array().notNull().default([]),
+    gamesPlayed: smallint("games_played").notNull(),
+    minutes: numeric("minutes", { precision: 10, scale: 3 }).notNull(),
+    offensiveRating: numeric("offensive_rating", { precision: 10, scale: 4 }),
+    defensiveRating: numeric("defensive_rating", { precision: 10, scale: 4 }),
+    floorPercent: numeric("floor_percent", { precision: 10, scale: 4 }),
+    stopPercent: numeric("stop_percent", { precision: 10, scale: 4 }),
+    individualPossessions: numeric("individual_possessions", { precision: 12, scale: 4 }).notNull(),
+    defensivePossessions: numeric("defensive_possessions", { precision: 12, scale: 4 }).notNull(),
+    pointsProduced: numeric("points_produced", { precision: 12, scale: 4 }).notNull(),
+    stops: numeric("stops", { precision: 12, scale: 4 }).notNull(),
+    splitCount: smallint("split_count").notNull(),
+    combinationMethod: text("combination_method").notNull(),
+    validationStatus: text("validation_status").notNull(),
+    validationIssues: jsonb("validation_issues").notNull().default([]),
+  },
+  (table) => [
+    primaryKey({ columns: [table.runId, table.playerId] }),
+    check(
+      "player_individual_ratings_status_check",
+      sql`${table.validationStatus} in ('passed', 'needs_review')`
+    ),
+    index("player_individual_ratings_player_idx").on(table.playerId),
+  ]
 );
 
 export const gameRosters = pgTable(

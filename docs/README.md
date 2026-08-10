@@ -1,6 +1,6 @@
 # Indeks Dokumentasi IBL Analytics
 
-**Terakhir ditinjau:** 10 Agustus 2026
+**Terakhir ditinjau:** 11 Agustus 2026
 
 Dokumen dikelompokkan berdasarkan fungsi agar metodologi aktif, prosedur
 operasional, hasil per musim, dan rencana pengembangan tidak tercampur.
@@ -10,6 +10,9 @@ operasional, hasil per musim, dan rencana pengembangan tidak tercampur.
 | Dokumen | Status | Cakupan |
 | --- | --- | --- |
 | `methodology/advanced-extraction.md` | Aktif | Ekstraksi lineup, rotation, plus-minus, Shot Areas, dan metrik turunan |
+| `methodology/advanced-metrics-neon.md` | Aktif | Import, versioning run, dan query BPM, RAPM, serta Individual Ratings di Neon |
+| `methodology/four-factors.md` | Aktif | Formula Four Factors offense dan defense pada level tim |
+| `methodology/individual-ratings.md` | Aktif | Individual ORtg, DRtg, Floor%, Stop%, validasi, dan penyimpanan Neon |
 | `methodology/player-identities.md` | Aktif | Identitas pemain kanonis untuk extractor, Neon, dashboard, BPM, dan RAPM |
 | `methodology/schema.md` | Aktif | Struktur dan hubungan data |
 | `methodology/shot-chart-extraction.md` | Aktif | Deteksi, klasifikasi, dan enrichment shot chart |
@@ -55,4 +58,3 @@ satu paket dengan source, test, output, dan arsip kalkulator.
 - Simpan hasil khusus musim di `results/<musim>`.
 - Perbarui indeks ini saat membuat, memindahkan, atau mengarsipkan dokumen.
 - Hindari menjadikan dokumen snapshot sebagai sumber metode aktif.
-

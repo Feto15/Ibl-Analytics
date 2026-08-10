@@ -173,6 +173,106 @@ create table if not exists team_game_metrics (
   primary key (game_id, team_id)
 );
 
+create table if not exists analytics_runs (
+  run_id text primary key,
+  season_year smallint not null references seasons(season_year),
+  metric_type text not null check (
+    metric_type in ('bpm', 'rapm', 'individual_ratings')
+  ),
+  method_version text not null,
+  source_sha256 text not null,
+  record_count integer not null check (record_count >= 0),
+  parameters jsonb not null default '{}'::jsonb,
+  quality jsonb not null default '{}'::jsonb,
+  generated_at timestamptz,
+  imported_at timestamptz not null default now(),
+  is_active boolean not null default false,
+  unique (season_year, metric_type, method_version, source_sha256)
+);
+
+create unique index if not exists analytics_runs_active_metric_uidx
+  on analytics_runs (season_year, metric_type)
+  where is_active;
+
+create index if not exists analytics_runs_season_metric_idx
+  on analytics_runs (season_year, metric_type, imported_at desc);
+
+create table if not exists player_bpm_metrics (
+  run_id text not null references analytics_runs(run_id) on delete cascade,
+  player_id bigint not null references players(player_id),
+  team_id bigint references teams(team_id),
+  games_played smallint not null,
+  total_minutes numeric(10,3) not null,
+  mpg numeric(8,3),
+  ppg numeric(8,3),
+  rpg numeric(8,3),
+  apg numeric(8,3),
+  estimated_position numeric(8,4),
+  estimated_role numeric(8,4),
+  bpm numeric(10,4) not null,
+  obpm numeric(10,4) not null,
+  dbpm numeric(10,4) not null,
+  vorp numeric(10,4) not null,
+  raw_bpm numeric(10,4) not null,
+  raw_obpm numeric(10,4) not null,
+  raw_dbpm numeric(10,4) not null,
+  validation_status text not null default 'passed' check (
+    validation_status in ('passed', 'needs_review')
+  ),
+  validation_issues jsonb not null default '[]'::jsonb,
+  primary key (run_id, player_id)
+);
+
+create index if not exists player_bpm_metrics_player_idx
+  on player_bpm_metrics (player_id);
+
+create table if not exists player_rapm_metrics (
+  run_id text not null references analytics_runs(run_id) on delete cascade,
+  player_id bigint not null references players(player_id),
+  team_id bigint references teams(team_id),
+  games_played smallint not null,
+  stint_minutes numeric(10,3) not null,
+  stint_possessions numeric(10,3) not null,
+  orapm numeric(10,4) not null,
+  drapm numeric(10,4) not null,
+  rapm numeric(10,4) not null,
+  validation_status text not null default 'passed' check (
+    validation_status in ('passed', 'needs_review')
+  ),
+  validation_issues jsonb not null default '[]'::jsonb,
+  primary key (run_id, player_id)
+);
+
+create index if not exists player_rapm_metrics_player_idx
+  on player_rapm_metrics (player_id);
+
+create table if not exists player_individual_ratings (
+  run_id text not null references analytics_runs(run_id) on delete cascade,
+  player_id bigint not null references players(player_id),
+  team_id bigint references teams(team_id),
+  team_codes text[] not null default '{}'::text[],
+  games_played smallint not null,
+  minutes numeric(10,3) not null,
+  offensive_rating numeric(10,4),
+  defensive_rating numeric(10,4),
+  floor_percent numeric(10,4),
+  stop_percent numeric(10,4),
+  individual_possessions numeric(12,4) not null,
+  defensive_possessions numeric(12,4) not null,
+  points_produced numeric(12,4) not null,
+  stops numeric(12,4) not null,
+  split_count smallint not null,
+  combination_method text not null,
+  validation_status text not null check (
+    validation_status in ('passed', 'needs_review')
+  ),
+  validation_issues jsonb not null default '[]'::jsonb,
+  primary key (run_id, player_id)
+);
+
+create index if not exists player_individual_ratings_player_idx
+  on player_individual_ratings (player_id);
+
 create table if not exists game_rosters (
   game_id bigint not null references games(game_id) on delete cascade,
   report_id bigint not null references reports(report_id),

@@ -6,6 +6,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
 
 # Generated extraction artifacts (keep local only)
 data/
@@ -21,6 +27,9 @@ dashboard/build/
 dashboard/out/
 dashboard/*.tsbuildinfo
 dashboard/next-env.d.ts
+dashboard/playwright-report/
+dashboard/test-results/
+dashboard/lib/impact-snapshots/
 
 # OS / IDE
 .DS_Store
@@ -33,7 +42,7 @@ dashboard/next-env.d.ts
 # Logs
 npm-debug.log*
 pnpm-debug.log*
+*.log
 
 # Git worktrees
 .worktrees/
-
