@@ -11,6 +11,8 @@ import {
   UsersRound,
   ClipboardCheck,
   Trophy,
+  Sparkles,
+  BookOpenText,
 } from "lucide-react";
 import {
   Sidebar,
@@ -30,6 +32,8 @@ const nav = [
   { title: "Teams", href: "/teams", icon: Shield },
   { title: "Players", href: "/players", icon: Users },
   { title: "Compare Players", href: "/players/compare", icon: GitCompare },
+  { title: "Advanced Impact", href: "/advanced", icon: Sparkles },
+  { title: "Insights", href: "/insights", icon: BookOpenText },
   { title: "Lineups", href: "/lineups", icon: UsersRound },
   { title: "Data Review", href: "/review", icon: ClipboardCheck },
 ];

@@ -180,6 +180,22 @@ Metrik yang dihitung adalah efficiency, eFG%, TS%, estimasi possessions,
 pace, offensive rating, defensive rating, dan net rating. Input dan rumus
 sampel audit disimpan di `audit_samples.json`.
 
+## Individual Offensive dan Defensive Rating
+
+Kalkulator terpisah memakai metode Dean Oliver/Basketball Reference untuk
+rating pemain. Hasilnya berupa JSON/JSONL/CSV audit; snapshot JSON ditampilkan
+pada tab Player Ratings di halaman Advanced dan belum diimpor ke Neon:
+
+```bash
+python3 extractor/derive_player_ratings.py \
+  --manifest data/processed/2026/base/manifest.jsonl \
+  --output data/processed/2026/player-ratings \
+  --season 2026
+```
+
+Rumus, output, validasi, dan batas penggunaan dijelaskan di
+[`docs/individual-ratings.md`](docs/individual-ratings.md).
+
 ## Import ke Neon
 
 Periksa semua input tanpa koneksi database:
