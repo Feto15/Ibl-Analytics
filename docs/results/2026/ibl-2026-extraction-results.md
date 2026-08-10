@@ -1,5 +1,7 @@
 # Hasil Ekstraksi Data IBL 2026
 
+> Status: **Snapshot hasil** | Ditinjau: **10 Agustus 2026**
+
 ## Ringkasan
 
 Ekstraksi penuh dilakukan dari sumber:

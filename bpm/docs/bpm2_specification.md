@@ -1,5 +1,9 @@
 # Dokumentasi Spesifikasi dan Metodologi Box Plus/Minus 2.0 (BPM 2.0)
 
+**Terakhir diperbarui:** 9 Agustus 2026
+
+**Catatan perubahan:** `bpm/docs/impact-metrics-update-2026-08-09.md`
+
 Dokumen ini berisi ringkasan teknis komprehensif dari spesifikasi **Box Plus/Minus Version 2.0 (BPM 2.0)** yang dikembangkan oleh Daniel Myers (*Basketball Reference*, Februari 2020), serta panduan implementasinya pada project **IBL Analytics**.
 
 ---
@@ -165,7 +169,7 @@ $$\text{VORP} = \left[ \text{BPM} - (-2.0) \right] \times \left( \frac{\text{Min
 
 ## 10. Implementasi IBL Analytics
 
-Implementasi aktif berada di `bpm/calculate_bpm.py` dengan versi formula
+Implementasi aktif berada di `bpm/src/calculate_bpm.py` dengan versi formula
 `bpm-2.0-ibl-season-v2`.
 
 1. Final box score dipilih melalui selector extractor yang menolak laporan HALF sebagai hasil final.
@@ -189,7 +193,7 @@ Metadata keterbatasan dan versi formula disimpan bersama hasil JSON agar dashboa
 
 ## 11. Rotation RAPM
 
-Implementasi `bpm/calculate_rapm.py` memakai lineup lima pemain dari Rotation Summary, bukan menebak lineup berdasarkan urutan pemain di PBP.
+Implementasi `bpm/src/calculate_rapm.py` memakai lineup lima pemain dari Rotation Summary, bukan menebak lineup berdasarkan urutan pemain di PBP.
 
 1. Timeline home dan away digabung menjadi interval 5-lawan-5.
 2. Skor berasal dari scoreboard kumulatif PBP. Jika skor dan substitution memiliki clock yang sama, urutan event menentukan lineup lama atau baru.

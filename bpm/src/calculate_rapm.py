@@ -9,8 +9,8 @@ possessions come from the selected final box score. A game is excluded rather
 than guessed when its structured rotation timeline is incomplete.
 
 Outputs:
-  - bpm/rapm_season_2026_data.json
-  - bpm/rapm_season_2026_leaderboard.csv
+  - bpm/outputs/2026/rapm_season_2026_data.json
+  - bpm/outputs/2026/rapm_season_2026_leaderboard.csv
 """
 
 from __future__ import annotations
@@ -24,14 +24,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable, List
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+BPM_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = BPM_ROOT.parent
 EXTRACTOR_ROOT = PROJECT_ROOT / "extractor"
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 if str(EXTRACTOR_ROOT) not in sys.path:
     sys.path.insert(0, str(EXTRACTOR_ROOT))
 
-from bpm.calculate_bpm import PLAYER_IDENTITIES, normalize_name
+from bpm.src.calculate_bpm import PLAYER_IDENTITIES, normalize_name
 from ibl_extract.core import select_final_box_scores
 
 
@@ -660,17 +661,25 @@ def main() -> None:
     parser.add_argument(
         "--advanced",
         type=Path,
-        default=Path("data/processed/2026/advanced/advanced_reports.jsonl"),
+        default=PROJECT_ROOT / "data/processed/2026/advanced/advanced_reports.jsonl",
         help="Path to parsed advanced reports containing rotation stints",
     )
-    parser.add_argument("--output", type=Path, default=Path("bpm"), help="Output directory")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=BPM_ROOT / "outputs/2026",
+        help="Output directory",
+    )
     args = parser.parse_args()
 
     print("=" * 80)
     print("  IBL 2026 STRUCTURED ROTATION RAPM (RIDGE REGRESSION L2)")
     print("=" * 80)
 
-    manifest_path = args.manifest or Path("data/processed/2026/base/manifest.jsonl")
+    manifest_path = (
+        args.manifest
+        or PROJECT_ROOT / "data/processed/2026/base/manifest.jsonl"
+    )
     if not manifest_path.exists():
         print(f"Error: {manifest_path} not found.")
         return

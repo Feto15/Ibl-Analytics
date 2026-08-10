@@ -1,5 +1,7 @@
 # Ekstraksi Lanjutan dan Metrik Turunan
 
+> Status: **Aktif** | Ditinjau: **10 Agustus 2026**
+
 Pipeline ini melanjutkan hasil ekstraksi utama tanpa membaca ulang PDF.
 Parser memakai halaman teks di `data/processed/all/raw_reports`.
 

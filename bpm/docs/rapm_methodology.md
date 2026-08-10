@@ -1,7 +1,11 @@
 # IBL 2026 Rotation RAPM
 
+**Terakhir diperbarui:** 9 Agustus 2026
+
+**Catatan perubahan:** `bpm/docs/impact-metrics-update-2026-08-09.md`
+
 Dokumen ini adalah referensi aktif untuk hasil Rotation RAPM musim 2026.
-Laporan `rapm_player_analysis_report.md` adalah arsip model lama dan tidak boleh
+Laporan `bpm/archive/rapm_player_analysis_report.md` adalah arsip model lama dan tidak boleh
 digunakan sebagai sumber angka terbaru.
 
 ## Status Hasil
@@ -89,6 +93,6 @@ Status JSON: `rapm_input_incomplete` dengan alasan
 
 ## File Hasil
 
-- `bpm/rapm_season_2026_data.json`
-- `bpm/rapm_season_2026_leaderboard.csv`
-- `bpm/bpm_season_2026_data.json`, sudah berisi kolom RAPM hasil merge
+- `bpm/outputs/2026/rapm_season_2026_data.json`
+- `bpm/outputs/2026/rapm_season_2026_leaderboard.csv`
+- `bpm/outputs/2026/bpm_season_2026_data.json`, sudah berisi kolom RAPM hasil merge

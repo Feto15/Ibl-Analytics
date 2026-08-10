@@ -1,5 +1,7 @@
 # Dashboard Design Guide
 
+> Status: **Aktif** | Ditinjau: **10 Agustus 2026**
+
 Dokumen ini menjadi panduan desain untuk dashboard analitik IBL. Fokusnya adalah
 arah visual, arsitektur aplikasi, struktur halaman, pola komponen, dan cara
 menampilkan data basket secara jelas.

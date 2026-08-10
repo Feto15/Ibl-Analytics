@@ -1,5 +1,7 @@
 # Perbedaan dan Audit Data IBL 2026
 
+> Status: **Snapshot audit** | Ditinjau: **10 Agustus 2026**
+
 ## Tujuan
 
 Dokumen ini mencatat perbedaan dataset 2026 terhadap dataset IBL 2024-2025,

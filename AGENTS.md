@@ -54,6 +54,17 @@ python3 extractor/derive_metrics.py --help
 python3 extractor/import_neon.py --help
 ```
 
+Impact metric commands:
+
+```bash
+python3 -m bpm.src.calculate_bpm
+python3 -m bpm.src.calculate_rapm
+python3 -m unittest discover -s bpm/tests -v
+```
+
+See `bpm/README.md` for the active methodology, output paths, and archive
+policy.
+
 Use the complete extraction examples in `README.md`. Prefer `--limit` for a
 small development sample, `--resume` for interrupted extraction, and
 `--dry-run` before a real database import.
@@ -134,13 +145,14 @@ pnpm build
   queries rather than raw SQL string interpolation.
 - Reuse the existing UI components and Lucide icons. Preserve loading, empty,
   error, and review states on data-driven pages.
-- Follow `docs/dashboard-design-guide.md` for routes, data mapping,
+- Follow `docs/design/dashboard-design-guide.md` for routes, data mapping,
   responsiveness, review filtering, and visual behavior.
 
 ## Testing Instructions
 
-There is currently no dedicated Python or frontend unit-test runner configured.
-Do not claim automated test coverage that does not exist.
+There is no dedicated extractor or frontend unit-test runner configured. BPM
+and RAPM have focused `unittest` coverage under `bpm/tests`; do not extend that
+claim to the rest of the Python pipeline.
 
 For Python pipeline changes:
 
@@ -152,6 +164,10 @@ For Python pipeline changes:
    importing the same sample twice without increasing logical row counts.
 6. Spot-check at least one normal report, one multi-page report, and one
    `needs_review` or ambiguous report when the change affects parsing.
+
+For BPM or RAPM changes, run the unit tests and regenerate both metrics into a
+temporary output directory. Compare the generated JSON and CSV files with the
+tracked output when the intended change is structural only.
 
 For schema or query changes:
 
