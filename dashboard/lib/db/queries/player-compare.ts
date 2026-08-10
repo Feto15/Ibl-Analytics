@@ -4,7 +4,10 @@ import { run } from "../client";
 import { int, num, str } from "./helpers";
 import { gamePhaseCondition } from "../game-phase";
 import type { GamePhase } from "@/lib/game-phase";
-import { canonicalPlayerDisplayName, canonicalPlayerId, canonicalPlayerIdExpression, getPlayerCategory } from "../player-identity";
+import {
+  canonicalPlayerIdExpression,
+  resolveCanonicalPlayerId,
+} from "../player-identity";
 import { canonicalTeamIdExpression } from "../team-identity";
 
 export interface PlayerCompareStat {
@@ -91,7 +94,9 @@ export async function getPlayersComparison(
 ): Promise<PlayerCompareStat[]> {
   if (!playerIds || playerIds.length === 0) return [];
 
-  const canonicalIds = Array.from(new Set(playerIds.map((id) => canonicalPlayerId(id))));
+  const canonicalIds = Array.from(
+    new Set(await Promise.all(playerIds.map(resolveCanonicalPlayerId)))
+  );
 
   const conditions = [
     sql`pgs.did_play = true`,
@@ -110,6 +115,7 @@ export async function getPlayersComparison(
   const rows = await run<{
     player_id: unknown;
     display_name: string;
+    category: string;
     team_id: unknown;
     team_code: string;
     team_name: string | null;
@@ -219,7 +225,8 @@ export async function getPlayersComparison(
       )
       select
         agg.player_id::int as player_id,
-        p.display_name,
+        coalesce(pi.display_name, p.display_name) as display_name,
+        coalesce(pi.category, 'local') as category,
         agg.team_id::int as team_id,
         agg.team_code,
         agg.team_name,
@@ -250,13 +257,14 @@ export async function getPlayersComparison(
         agg.floor_pct
       from agg
       join players p on p.player_id = agg.player_id
+      left join player_identities pi on pi.canonical_player_id = agg.player_id
     `
   );
 
   return rows.map((row) => {
     const pid = int(row.player_id) ?? 0;
-    const displayName = canonicalPlayerDisplayName(pid, row.display_name);
-    const category = getPlayerCategory(displayName);
+    const displayName = row.display_name;
+    const category = row.category === "import" ? "import" : "local";
 
     const totalMinSec = num(row.total_minutes_seconds) ?? 0;
     const totalMin = totalMinSec / 60;
@@ -350,7 +358,9 @@ export async function getPlayerShotDistributions(
 ): Promise<PlayerShotAreaStat[]> {
   if (!playerIds || playerIds.length === 0) return [];
 
-  const canonicalIds = Array.from(new Set(playerIds.map((id) => canonicalPlayerId(id))));
+  const canonicalIds = Array.from(
+    new Set(await Promise.all(playerIds.map(resolveCanonicalPlayerId)))
+  );
 
   const conditions = [
     sql`s.player_id is not null`,
@@ -431,7 +441,9 @@ export async function getPlayerRecentTrends(
   if (!playerIds || playerIds.length === 0) return [];
 
   const limit = opts.limit ?? 10;
-  const canonicalIds = Array.from(new Set(playerIds.map((id) => canonicalPlayerId(id))));
+  const canonicalIds = Array.from(
+    new Set(await Promise.all(playerIds.map(resolveCanonicalPlayerId)))
+  );
 
   const conditions = [
     sql`pgs.did_play = true`,

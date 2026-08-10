@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Users,
@@ -8,6 +8,7 @@ import {
   X,
   AlertTriangle,
   BarChart3,
+  TrendingUp,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -61,7 +62,7 @@ interface PlayerCompareClientProps {
   currentMinGames: number;
 }
 
-const PLAYER_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#d97706"]; // Blue, Red, Green, Amber
+const PLAYER_COLORS = ["#10b981", "#3b82f6", "#f97316", "#8b5cf6"]; // Emerald, Blue, Orange, Purple
 
 export function PlayerCompareClient({
   allPlayersList,
@@ -80,6 +81,7 @@ export function PlayerCompareClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [modePer40, setModePer40] = useState(false);
+  const [trendMetric, setTrendMetric] = useState<"points" | "rebounds" | "assists" | "efficiency" | "plusMinus">("points");
 
   // Update URL helper
   const updateUrl = (newIds: number[], newSeason?: number, newMinGames?: number) => {
@@ -122,9 +124,10 @@ export function PlayerCompareClient({
   );
 
   // Highlighting max stat values across selected players
-  const getMax = (getter: (s: PlayerCompareStat) => number) => {
+  const getBestVal = (getter: (s: PlayerCompareStat) => number, lowerIsBetter = false) => {
     if (compareStats.length === 0) return 0;
-    return Math.max(...compareStats.map(getter));
+    const vals = compareStats.map(getter);
+    return lowerIsBetter ? Math.min(...vals) : Math.max(...vals);
   };
 
   // Advanced (%) Radar Chart Data (Scaled 0-100 against IBL league benchmarks)
@@ -151,50 +154,111 @@ export function PlayerCompareClient({
     return item;
   });
 
-  // Game trends line chart format
-  const trendGamesMap: Record<number, Record<string, string | number>> = {};
-  gameTrends.forEach((g) => {
-    if (!trendGamesMap[g.gameId]) {
-      trendGamesMap[g.gameId] = {
-        date: g.gameDate ? new Date(g.gameDate).toLocaleDateString("id-ID", { month: "short", day: "numeric" }) : `G#${g.gameId}`,
-        opp: g.opponentTeamCode ?? "",
-      };
-    }
-    const player = compareStats.find((s) => s.playerId === g.playerId);
-    if (player) {
-      trendGamesMap[g.gameId][player.displayName] = g.points;
-    }
-  });
-  const trendChartData = Object.values(trendGamesMap);
+  // Organize Game Trends per Player Chronologically (Game 1 .. Game N)
+  const playerGameMap = useMemo(() => {
+    const map = new Map<number, PlayerGameTrendRow[]>();
+    compareStats.forEach((s) => {
+      const pGames = gameTrends
+        .filter((t) => t.playerId === s.playerId)
+        .sort((a, b) => (a.gameDate && b.gameDate ? a.gameDate.localeCompare(b.gameDate) : a.gameId - b.gameId));
+      map.set(s.playerId, pGames);
+    });
+    return map;
+  }, [compareStats, gameTrends]);
 
+  const maxGames = useMemo(() => {
+    return Math.max(0, ...Array.from(playerGameMap.values()).map((list) => list.length));
+  }, [playerGameMap]);
+
+  // Build Chronological Side-by-Side Trend Chart Data
+  const trendChartData = useMemo(() => {
+    return Array.from({ length: maxGames }, (_, idx) => {
+      const item: Record<string, string | number> = {
+        gameLabel: `Game ${idx + 1}`,
+      };
+
+      compareStats.forEach((s) => {
+        const list = playerGameMap.get(s.playerId) || [];
+        const g = list[idx];
+        if (g) {
+          item[s.displayName] = g[trendMetric];
+        }
+      });
+
+      return item;
+    });
+  }, [maxGames, compareStats, playerGameMap, trendMetric]);
+
+  // Matrix Column Definitions for Horizontal Comparison Table
+  const matrixColumns = [
+    // ROLE
+    { group: "ROLE", key: "gp", label: "GP", getVal: (s: PlayerCompareStat) => s.gamesPlayed, format: (v: number) => String(v) },
+    { group: "ROLE", key: "mpg", label: "MPG", getVal: (s: PlayerCompareStat) => s.minutesPerGame, format: (v: number) => v.toFixed(1) },
+    { group: "ROLE", key: "floor", label: "FLOOR%", getVal: (s: PlayerCompareStat) => s.floorPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+
+    // ESTIMATED IMPACT
+    { group: "IMPACT", key: "pts", label: "PTS", getVal: (s: PlayerCompareStat) => (modePer40 ? s.pointsPer40 : s.pointsPerGame), format: (v: number) => v.toFixed(1) },
+    { group: "IMPACT", key: "eff", label: "EFF", getVal: (s: PlayerCompareStat) => (modePer40 ? s.efficiencyPer40 : s.efficiencyPerGame), format: (v: number) => v.toFixed(1) },
+    { group: "IMPACT", key: "pm", label: "+/-", getVal: (s: PlayerCompareStat) => (modePer40 ? s.plusMinusPer40 : s.plusMinusPerGame), format: (v: number) => (v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1)) },
+
+    // EFFICIENCY
+    { group: "EFFICIENCY", key: "ts", label: "TS%", getVal: (s: PlayerCompareStat) => s.tsPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+    { group: "EFFICIENCY", key: "efg", label: "EFG%", getVal: (s: PlayerCompareStat) => s.efgPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+
+    // SHOOTING
+    { group: "SHOOTING", key: "fg", label: "FG%", getVal: (s: PlayerCompareStat) => s.fgPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+    { group: "SHOOTING", key: "2pt", label: "2PT%", getVal: (s: PlayerCompareStat) => s.twoPtPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+    { group: "SHOOTING", key: "3pt", label: "3PT%", getVal: (s: PlayerCompareStat) => s.threePtPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+    { group: "SHOOTING", key: "ft", label: "FT%", getVal: (s: PlayerCompareStat) => s.ftPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
+
+    // REBS
+    { group: "REBS", key: "orb", label: "ORB", getVal: (s: PlayerCompareStat) => s.offReboundsPerGame, format: (v: number) => v.toFixed(1) },
+    { group: "REBS", key: "drb", label: "DRB", getVal: (s: PlayerCompareStat) => s.defReboundsPerGame, format: (v: number) => v.toFixed(1) },
+    { group: "REBS", key: "reb", label: "REB", getVal: (s: PlayerCompareStat) => (modePer40 ? s.reboundsPer40 : s.reboundsPerGame), format: (v: number) => v.toFixed(1) },
+
+    // HANDLE
+    { group: "HANDLE", key: "ast", label: "AST", getVal: (s: PlayerCompareStat) => (modePer40 ? s.assistsPer40 : s.assistsPerGame), format: (v: number) => v.toFixed(1) },
+    { group: "HANDLE", key: "tov", label: "TOV", getVal: (s: PlayerCompareStat) => (modePer40 ? s.turnoversPer40 : s.turnoversPerGame), format: (v: number) => v.toFixed(1), lowerIsBetter: true },
+
+    // DEFENSE
+    { group: "DEFENSE", key: "stl", label: "STL", getVal: (s: PlayerCompareStat) => (modePer40 ? s.stealsPer40 : s.stealsPerGame), format: (v: number) => v.toFixed(1) },
+    { group: "DEFENSE", key: "blk", label: "BLK", getVal: (s: PlayerCompareStat) => (modePer40 ? s.blocksPer40 : s.blocksPerGame), format: (v: number) => v.toFixed(1) },
+  ];
 
   return (
-    <div className="p-6 space-y-6">
-      <PlayerNavTabs />
-
-      {/* Header & Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card p-5 rounded-lg border border-border">
+    <div className="space-y-6">
+      {/* Top Header & Navigation Tabs */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b pb-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Perbandingan Pemain</h1>
-          <p className="text-sm text-muted-foreground">
-            Bandingkan metrik efisiensi, profil tembakan, dan tren antar pemain IBL
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl flex items-center gap-2">
+            <Users className="size-6 text-primary shrink-0" />
+            <span>Perbandingan Pemain</span>
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Bandingkan statistik head-to-head, efisiensi, dan grafik radar gaya bermain antar pemain IBL.
           </p>
         </div>
+      </div>
 
+      <PlayerNavTabs />
+
+      {/* Control Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-card border rounded-lg p-3 shadow-xs">
         <div className="flex flex-wrap items-center gap-3">
           {/* Season Filter */}
-          <div className="w-[120px]">
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="font-semibold text-muted-foreground">Musim:</span>
             <Select
               value={String(currentSeason)}
               onValueChange={(val) => updateUrl(selectedPlayerIds, Number(val), currentMinGames)}
             >
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger className="h-8 text-xs w-[110px]">
                 <SelectValue placeholder="Musim" />
               </SelectTrigger>
               <SelectContent>
                 {seasons.map((s) => (
                   <SelectItem key={s.seasonYear} value={String(s.seasonYear)}>
-                    Musim {s.seasonYear}
+                    {s.seasonYear}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -202,225 +266,227 @@ export function PlayerCompareClient({
           </div>
 
           {/* Min Games Filter */}
-          <div className="flex items-center gap-1.5 bg-background px-2.5 py-1 rounded-md border text-xs">
-            <span className="text-muted-foreground">Min. Game:</span>
-            <input
-              type="number"
-              min={0}
-              max={30}
-              value={currentMinGames}
-              onChange={(e) => updateUrl(selectedPlayerIds, currentSeason, Number(e.target.value))}
-              className="w-10 bg-transparent border-none outline-none font-semibold text-foreground text-center"
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="font-semibold text-muted-foreground">Min Game:</span>
+            <Select
+              value={String(currentMinGames)}
+              onValueChange={(val) => updateUrl(selectedPlayerIds, currentSeason, Number(val))}
+            >
+              <SelectTrigger className="h-8 text-xs w-[120px]">
+                <SelectValue placeholder="Min GP" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">Semua Game (&gt; 0)</SelectItem>
+                <SelectItem value="5">Min 5 GP</SelectItem>
+                <SelectItem value="10">Min 10 GP</SelectItem>
+                <SelectItem value="15">Min 15 GP</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {/* Add Player Search Input */}
+        <div className="relative w-full sm:w-auto min-w-[240px]">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder={
+                selectedPlayerIds.length >= 4
+                  ? "Maksimal 4 pemain"
+                  : "Cari & Tambah Pemain..."
+              }
+              disabled={selectedPlayerIds.length >= 4}
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setIsSearchOpen(true);
+              }}
+              onFocus={() => setIsSearchOpen(true)}
+              className="h-8 pl-8 text-xs"
             />
           </div>
 
-          {/* Per Game vs Per 40 Toggle */}
-          <Button
-            variant={modePer40 ? "default" : "outline"}
-            size="sm"
-            onClick={() => setModePer40(!modePer40)}
-            className="h-9 text-xs"
-          >
-            {modePer40 ? "Mode: Per 40 Mins" : "Mode: Per Game"}
-          </Button>
-        </div>
-      </div>
-
-      {/* Player Selector Bar */}
-      <div className="relative">
-        <div className="flex flex-wrap items-center gap-2 bg-card p-3 rounded-lg border border-border">
-          <span className="text-xs font-semibold text-muted-foreground mr-1">Pemain terpilih ({selectedPlayerIds.length}/4):</span>
-          
-          {compareStats.map((player, idx) => (
-            <Badge
-              key={player.playerId}
-              variant="secondary"
-              className="px-3 py-1.5 text-xs font-medium flex items-center gap-2"
-              style={{ borderLeft: `4px solid ${PLAYER_COLORS[idx % PLAYER_COLORS.length]}` }}
-            >
-              <span>{player.displayName} ({player.teamCode})</span>
-              <button
-                onClick={() => handleRemovePlayer(player.playerId)}
-                className="hover:text-destructive transition-colors ml-1"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </Badge>
-          ))}
-
-          {selectedPlayerIds.length < 4 && (
-            <div className="relative flex-1 min-w-[200px]">
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Cari & tambah pemain..."
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setIsSearchOpen(true);
-                  }}
-                  onFocus={() => setIsSearchOpen(true)}
-                  className="pl-8 h-9 text-xs"
-                />
-              </div>
-
-              {isSearchOpen && searchQuery.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-popover text-popover-foreground border rounded-md shadow-md max-h-60 overflow-y-auto z-50 p-1">
-                  {filteredOptions.length === 0 ? (
-                    <div className="p-2 text-xs text-muted-foreground text-center">Pemain tidak ditemukan</div>
-                  ) : (
-                    filteredOptions.slice(0, 10).map((opt) => (
-                      <div
-                        key={opt.playerId}
-                        onClick={() => handleAddPlayer(opt.playerId)}
-                        className="px-3 py-2 text-xs hover:bg-accent rounded cursor-pointer flex justify-between items-center"
-                      >
-                        <span className="font-medium">{opt.displayName}</span>
-                        <span className="text-muted-foreground font-mono">{opt.teamCode}</span>
-                      </div>
-                    ))
-                  )}
+          {/* Search Dropdown Results */}
+          {isSearchOpen && searchQuery.trim() !== "" && (
+            <div className="absolute left-0 right-0 top-9 z-50 max-h-60 overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md">
+              {filteredOptions.length === 0 ? (
+                <div className="p-3 text-center text-xs text-muted-foreground">
+                  Pemain tidak ditemukan.
                 </div>
+              ) : (
+                filteredOptions.slice(0, 10).map((opt) => (
+                  <button
+                    key={opt.playerId}
+                    type="button"
+                    onClick={() => handleAddPlayer(opt.playerId)}
+                    className="w-full px-3 py-2 text-left text-xs hover:bg-accent hover:text-accent-foreground flex items-center justify-between transition-colors border-b last:border-0"
+                  >
+                    <span className="font-semibold">{opt.displayName}</span>
+                    <span className="font-mono text-[11px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+                      {opt.teamCode}
+                    </span>
+                  </button>
+                ))
               )}
             </div>
           )}
         </div>
       </div>
 
+      {/* Selected Players Chips */}
+      {compareStats.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">Pemain Terpilih:</span>
+          {compareStats.map((s, idx) => {
+            const color = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+            return (
+              <Badge
+                key={s.playerId}
+                variant="outline"
+                className="gap-1.5 py-1 px-2.5 text-xs font-medium border-2"
+                style={{ borderColor: color }}
+              >
+                <span className="size-2 rounded-full inline-block" style={{ backgroundColor: color }} />
+                <span>{s.displayName} ({s.teamCode})</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemovePlayer(s.playerId)}
+                  className="hover:text-destructive transition-colors ml-1"
+                >
+                  <X className="size-3" />
+                </button>
+              </Badge>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Main Content View */}
       {compareStats.length === 0 ? (
-        <Card className="p-12 text-center">
-          <Users className="mx-auto h-12 w-12 text-muted-foreground/50 mb-3" />
-          <h3 className="text-lg font-semibold mb-1">Belum Ada Pemain Terpilih</h3>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            Gunakan kotak pencarian di atas untuk memilih 2 hingga 4 pemain yang ingin Anda bandingkan.
-          </p>
+        <Card className="border shadow-xs">
+          <CardContent className="py-12 text-center space-y-3">
+            <Users className="mx-auto size-10 text-muted-foreground/60" />
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold">Belum Ada Pemain Terpilih</h3>
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                Gunakan kolom pencarian di atas untuk memilih hingga 4 pemain IBL dan membandingkan performanya.
+              </p>
+            </div>
+          </CardContent>
         </Card>
       ) : (
-        <>
-          {/* SECTION 1: Player Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {compareStats.map((s, idx) => {
-              const color = PLAYER_COLORS[idx % PLAYER_COLORS.length];
-              const isSmallSample = s.gamesPlayed < 5 || s.totalMinutesSeconds < 3000; // < 50 mins
+        <div className="space-y-6">
+          {/* MAIN COMPARATIVE MATRIX TABLE (Horizontal Layout like DunksAndThrees) */}
+          <Card className="border shadow-xs overflow-hidden">
+            <CardHeader className="p-4 border-b bg-muted/20 flex flex-row items-center justify-between">
+              <div>
+                <CardTitle className="text-base font-bold flex items-center gap-2">
+                  <BarChart3 className="size-4 text-emerald-500" />
+                  <span>Matriks Perbandingan Pemain (Horizontal Matrix)</span>
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Perbandingan statistik side-by-side per baris pemain. Nilai tertinggi grup disorot warna hijau.
+                </CardDescription>
+              </div>
 
-              return (
-                <Card key={s.playerId} className="relative overflow-hidden border-t-4" style={{ borderTopColor: color }}>
-                  <CardHeader className="p-4 pb-2">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle className="text-base font-bold">{s.displayName}</CardTitle>
-                        <CardDescription className="text-xs font-mono">
-                          {s.teamCode} — {s.teamName ?? s.teamCode}
-                        </CardDescription>
-                      </div>
-                      <Badge variant={s.category === "import" ? "default" : "outline"} className="text-[10px] uppercase">
-                        {s.category}
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-1 space-y-2 text-xs">
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Pertandingan (`GP`):</span>
-                      <span className="font-semibold text-foreground">{s.gamesPlayed}</span>
-                    </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Menit/Game (`MPG`):</span>
-                      <span className="font-semibold text-foreground">{s.minutesPerGame.toFixed(1)}m</span>
-                    </div>
-
-                    {isSmallSample && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-amber-500 font-medium bg-amber-500/10 p-1.5 rounded mt-2">
-                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                        <span>Sampel kecil ({s.gamesPlayed} game)</span>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-
-          {/* SECTION 2: Main Comparative Table */}
-          <Card>
-            <CardHeader className="p-4 border-b">
-              <CardTitle className="text-base font-bold flex items-center gap-2">
-                <BarChart3 className="h-4 w-4 text-primary" />
-                <span>Statistik Head-to-Head ({modePer40 ? "Per 40 Menit" : "Per Game"})</span>
-              </CardTitle>
+              {/* Toggle Mode Per Game / Per 40 Mins */}
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-medium text-muted-foreground mr-1">Mode:</span>
+                <Button
+                  size="sm"
+                  variant={!modePer40 ? "default" : "outline"}
+                  className="h-7 text-xs px-2.5"
+                  onClick={() => setModePer40(false)}
+                >
+                  Per Game
+                </Button>
+                <Button
+                  size="sm"
+                  variant={modePer40 ? "default" : "outline"}
+                  className="h-7 text-xs px-2.5"
+                  onClick={() => setModePer40(true)}
+                >
+                  Per 40 Mins
+                </Button>
+              </div>
             </CardHeader>
+
             <CardContent className="p-0 overflow-x-auto">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-muted/50 text-muted-foreground uppercase text-[11px] font-semibold border-b">
-                  <tr>
-                    <th className="p-3 w-48">Metrik</th>
-                    {compareStats.map((s, idx) => (
-                      <th key={s.playerId} className="p-3 text-center" style={{ color: PLAYER_COLORS[idx % PLAYER_COLORS.length] }}>
-                        {s.displayName}
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  {/* Category Super-Headers */}
+                  <tr className="border-b bg-muted/40 text-[10px] uppercase font-bold tracking-wider text-muted-foreground divide-x divide-border/60">
+                    <th className="p-2 text-left min-w-[200px]">PLAYER</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/60">ROLE</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/40">ESTIMATED IMPACT</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/60">EFFICIENCY</th>
+                    <th colSpan={4} className="p-2 text-center bg-muted/40">SHOOTING</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/60">REBS</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/40">HANDLE</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/60">DEFENSE</th>
+                  </tr>
+
+                  {/* Sub-Metrics Headers */}
+                  <tr className="border-b text-[11px] font-semibold text-muted-foreground divide-x divide-border/60 bg-muted/20">
+                    <th className="p-2.5 text-left">NAMA PEMAIN</th>
+                    {matrixColumns.map((col) => (
+                      <th key={col.key} className="p-2.5 text-center font-mono font-bold w-16">
+                        {col.label}
                       </th>
                     ))}
                   </tr>
                 </thead>
+
                 <tbody className="divide-y divide-border">
-                  {/* Category: Scoring & Efficiency */}
-                  <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                    <td colSpan={compareStats.length + 1} className="px-3 py-1.5 uppercase tracking-wider">
-                      Scoring & Efisiensi
-                    </td>
-                  </tr>
-                  {[
-                    { label: "Points (PTS)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.pointsPer40 : s.pointsPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Efficiency (EFF)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.efficiencyPer40 : s.efficiencyPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Effective FG% (eFG%)", getVal: (s: PlayerCompareStat) => s.efgPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
-                    { label: "True Shooting% (TS%)", getVal: (s: PlayerCompareStat) => s.tsPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
-                    { label: "Floor Poss. % (FLOOR%)", getVal: (s: PlayerCompareStat) => s.floorPercent ?? 0, format: (v: number) => (v ? `${v.toFixed(1)}%` : "-") },
-                    { label: "Plus/Minus (+/-)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.plusMinusPer40 : s.plusMinusPerGame), format: (v: number) => (v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1)) },
-                  ].map((row, rIdx) => {
-                    const maxVal = getMax(row.getVal);
-                    return (
-                      <tr key={rIdx} className="hover:bg-muted/30">
-                        <td className="p-3 font-medium">{row.label}</td>
-                        {compareStats.map((s) => {
-                          const val = row.getVal(s);
-                          const isBest = compareStats.length > 1 && val > 0 && val === maxVal;
-                          return (
-                            <td key={s.playerId} className="p-3 text-center font-mono">
-                              <span className={isBest ? "font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded" : ""}>
-                                {row.format(val)}
-                              </span>
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
+                  {compareStats.map((s, pIdx) => {
+                    const color = PLAYER_COLORS[pIdx % PLAYER_COLORS.length];
+                    const isSmallSample = s.gamesPlayed < 5 || s.totalMinutesSeconds < 3000;
 
-                  {/* Category: Playmaking & Rebounding */}
-                  <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                    <td colSpan={compareStats.length + 1} className="px-3 py-1.5 uppercase tracking-wider">
-                      Rebound, Assist & Pertahanan
-                    </td>
-                  </tr>
-                  {[
-                    { label: "Rebounds (REB)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.reboundsPer40 : s.reboundsPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Offensive REB", getVal: (s: PlayerCompareStat) => s.offReboundsPerGame, format: (v: number) => v.toFixed(1) },
-                    { label: "Defensive REB", getVal: (s: PlayerCompareStat) => s.defReboundsPerGame, format: (v: number) => v.toFixed(1) },
-                    { label: "Assists (AST)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.assistsPer40 : s.assistsPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Steals (STL)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.stealsPer40 : s.stealsPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Blocks (BLK)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.blocksPer40 : s.blocksPerGame), format: (v: number) => v.toFixed(1) },
-                    { label: "Turnovers (TOV)", getVal: (s: PlayerCompareStat) => (modePer40 ? s.turnoversPer40 : s.turnoversPerGame), format: (v: number) => v.toFixed(1), lowerIsBetter: true },
-                  ].map((row, rIdx) => {
-                    const vals = compareStats.map(row.getVal);
-                    const bestVal = row.lowerIsBetter ? Math.min(...vals) : Math.max(...vals);
                     return (
-                      <tr key={rIdx} className="hover:bg-muted/30">
-                        <td className="p-3 font-medium">{row.label}</td>
-                        {compareStats.map((s) => {
-                          const val = row.getVal(s);
+                      <tr key={s.playerId} className="hover:bg-muted/30 transition-colors divide-x divide-border/60">
+                        {/* Player Cell */}
+                        <td className="p-3 font-medium flex items-center justify-between gap-2 min-w-[200px]">
+                          <div className="flex items-center gap-2">
+                            <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+                            <div>
+                              <div className="font-bold text-sm flex items-center gap-1.5">
+                                <span>{s.displayName}</span>
+                                {isSmallSample && (
+                                  <AlertTriangle className="size-3 text-amber-500 inline shrink-0" />
+                                )}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground font-mono">
+                                {s.teamCode} • {s.category === "import" ? "Impor" : "Lokal"}
+                              </div>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePlayer(s.playerId)}
+                            className="text-muted-foreground hover:text-destructive p-1 transition-colors"
+                            title="Hapus Pemain"
+                          >
+                            <X className="size-3.5" />
+                          </button>
+                        </td>
+
+                        {/* Metric Value Cells */}
+                        {matrixColumns.map((col) => {
+                          const val = col.getVal(s);
+                          const bestVal = getBestVal(col.getVal, col.lowerIsBetter);
                           const isBest = compareStats.length > 1 && val === bestVal;
+
                           return (
-                            <td key={s.playerId} className="p-3 text-center font-mono">
-                              <span className={isBest ? "font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded" : ""}>
-                                {row.format(val)}
+                            <td key={col.key} className="p-2.5 text-center font-mono text-xs">
+                              <span
+                                className={
+                                  isBest
+                                    ? "font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/20 px-2 py-0.5 rounded"
+                                    : ""
+                                }
+                              >
+                                {col.format(val)}
                               </span>
                             </td>
                           );
@@ -428,39 +494,29 @@ export function PlayerCompareClient({
                       </tr>
                     );
                   })}
-
-                  {/* Category: Akurasi Tembakan Totals */}
-                  <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                    <td colSpan={compareStats.length + 1} className="px-3 py-1.5 uppercase tracking-wider">
-                      Akurasi & Persentase Tembakan
-                    </td>
-                  </tr>
-                  {[
-                    { label: "Field Goal (FG%)", getVal: (s: PlayerCompareStat) => s.fgPercent ?? 0, format: (v: number, s: PlayerCompareStat) => `${s.fgMadeTotal}/${s.fgAttemptedTotal} (${v ? v.toFixed(1) : 0}%)` },
-                    { label: "2-Point (2P%)", getVal: (s: PlayerCompareStat) => s.twoPtPercent ?? 0, format: (v: number, s: PlayerCompareStat) => `${s.twoPtMadeTotal}/${s.twoPtAttemptedTotal} (${v ? v.toFixed(1) : 0}%)` },
-                    { label: "3-Point (3P%)", getVal: (s: PlayerCompareStat) => s.threePtPercent ?? 0, format: (v: number, s: PlayerCompareStat) => `${s.threePtMadeTotal}/${s.threePtAttemptedTotal} (${v ? v.toFixed(1) : 0}%)` },
-                    { label: "Free Throw (FT%)", getVal: (s: PlayerCompareStat) => s.ftPercent ?? 0, format: (v: number, s: PlayerCompareStat) => `${s.ftMadeTotal}/${s.ftAttemptedTotal} (${v ? v.toFixed(1) : 0}%)` },
-                  ].map((row, rIdx) => {
-                    const maxVal = getMax(row.getVal);
-                    return (
-                      <tr key={rIdx} className="hover:bg-muted/30">
-                        <td className="p-3 font-medium">{row.label}</td>
-                        {compareStats.map((s) => {
-                          const val = row.getVal(s);
-                          const isBest = compareStats.length > 1 && val > 0 && val === maxVal;
-                          return (
-                            <td key={s.playerId} className="p-3 text-center font-mono">
-                              <span className={isBest ? "font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded" : ""}>
-                                {row.format(val, s)}
-                              </span>
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-
                 </tbody>
+
+                {/* Mirrored Repeating Bottom Header */}
+                <tfoot>
+                  <tr className="border-t border-b text-[11px] font-semibold text-muted-foreground divide-x divide-border/60 bg-muted/20">
+                    <th className="p-2.5 text-left">NAMA PEMAIN</th>
+                    {matrixColumns.map((col) => (
+                      <th key={col.key} className="p-2.5 text-center font-mono font-bold">
+                        {col.label}
+                      </th>
+                    ))}
+                  </tr>
+                  <tr className="border-b bg-muted/40 text-[10px] uppercase font-bold tracking-wider text-muted-foreground divide-x divide-border/60">
+                    <th className="p-2 text-left">PLAYER</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/60">ROLE</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/40">ESTIMATED IMPACT</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/60">EFFICIENCY</th>
+                    <th colSpan={4} className="p-2 text-center bg-muted/40">SHOOTING</th>
+                    <th colSpan={3} className="p-2 text-center bg-muted/60">REBS</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/40">HANDLE</th>
+                    <th colSpan={2} className="p-2 text-center bg-muted/60">DEFENSE</th>
+                  </tr>
+                </tfoot>
               </table>
             </CardContent>
           </Card>
@@ -481,19 +537,19 @@ export function PlayerCompareClient({
 
             {/* TAB 1: Radar Chart */}
             <TabsContent value="radar" className="mt-4">
-              <Card>
+              <Card className="border shadow-xs">
                 <CardHeader className="p-4">
-                  <CardTitle className="text-sm font-bold">Profil Gaya Bermain (Radar Overlay)</CardTitle>
+                  <CardTitle className="text-sm font-bold">Profil Gaya Bermain Advanced (%) Overlay</CardTitle>
                   <CardDescription className="text-xs">
-                    Perbandingan relatif 6 dimensi performa pemain (skala 0–100 berdasarkan nilai tertinggi grup)
+                    Perbandingan 10 dimensi performa pemain yang diskalakan (0–100%) terhadap benchmark liga IBL.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="h-[350px] p-2">
+                <CardContent className="h-[380px] p-2">
                   <ResponsiveContainer width="100%" height="100%">
                     <RadarChart data={radarData}>
-                      <PolarGrid stroke="#374151" />
-                      <PolarAngleAxis dataKey="metric" tick={{ fill: "#9ca3af", fontSize: 11 }} />
-                      <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "#6b7280", fontSize: 10 }} />
+                      <PolarGrid stroke="currentColor" className="text-border" />
+                      <PolarAngleAxis dataKey="metric" tick={{ fill: "currentColor", fontSize: 11 }} className="text-muted-foreground" />
+                      <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10 }} />
                       {compareStats.map((s, idx) => (
                         <Radar
                           key={s.playerId}
@@ -514,9 +570,9 @@ export function PlayerCompareClient({
 
             {/* TAB 2: Shot Profile Distribution */}
             <TabsContent value="shots" className="mt-4">
-              <Card>
+              <Card className="border shadow-xs">
                 <CardHeader className="p-4">
-                  <CardTitle className="text-sm font-bold">Distribusikan Tembakan Berdasarkan Area Lapangan</CardTitle>
+                  <CardTitle className="text-sm font-bold">Distribusi Tembakan Berdasarkan Area Lapangan</CardTitle>
                   <CardDescription className="text-xs">
                     Perbandingan volume attempt & persentase akurasi di setiap area tembakan
                   </CardDescription>
@@ -538,7 +594,7 @@ export function PlayerCompareClient({
                               <span className="font-bold text-xs" style={{ color }}>
                                 {player.displayName} ({player.teamCode})
                               </span>
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="text-[11px] text-muted-foreground font-mono">
                                 Total Shot Attempts: {playerShots.reduce((acc, curr) => acc + curr.attempts, 0)}
                               </span>
                             </div>
@@ -548,17 +604,15 @@ export function PlayerCompareClient({
                                 <div key={area.areaName} className="space-y-1 text-xs">
                                   <div className="flex justify-between text-[11px]">
                                     <span className="font-medium">{area.areaName}</span>
-                                    <span className="font-mono">
-                                      {area.made}/{area.attempts} ({area.accuracyPercent ? area.accuracyPercent.toFixed(1) : 0}%) — Share: {area.volumeSharePercent ? area.volumeSharePercent.toFixed(1) : 0}%
+                                    <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                                      {area.made}/{area.attempts} FGM (
+                                      {area.accuracyPercent !== null ? `${area.accuracyPercent.toFixed(1)}%` : "-"})
                                     </span>
                                   </div>
-                                  <div className="w-full bg-muted h-2 rounded-full overflow-hidden">
+                                  <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                                     <div
-                                      className="h-full rounded-full transition-all"
-                                      style={{
-                                        width: `${area.volumeSharePercent ?? 0}%`,
-                                        backgroundColor: color,
-                                      }}
+                                      className="h-full bg-emerald-500 rounded-full"
+                                      style={{ width: `${Math.min(100, area.accuracyPercent ?? 0)}%` }}
                                     />
                                   </div>
                                 </div>
@@ -573,46 +627,163 @@ export function PlayerCompareClient({
               </Card>
             </TabsContent>
 
-            {/* TAB 3: Game Log Trends */}
-            <TabsContent value="trends" className="mt-4">
-              <Card>
-                <CardHeader className="p-4">
-                  <CardTitle className="text-sm font-bold">Tren Poin 10 Pertandingan Terakhir</CardTitle>
+            {/* TAB 3: Side-by-Side Recent Game Trends & Game Log Comparison Matrix */}
+            <TabsContent value="trends" className="mt-4 space-y-4">
+              <Card className="border shadow-xs">
+                <CardHeader className="p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <CardTitle className="text-sm font-bold flex items-center gap-2">
+                      <TrendingUp className="size-4 text-primary" />
+                      <span>Grafik Perbandingan Tren Game Log (Side-by-Side)</span>
+                    </CardTitle>
+                    <CardDescription className="text-xs">
+                      Perbandingan kronologis pertandingan ke-1 hingga ke-{maxGames} antar pemain terpilih.
+                    </CardDescription>
+                  </div>
+
+                  {/* Metric Switcher Toggle */}
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span className="text-xs font-semibold text-muted-foreground mr-1">Metrik:</span>
+                    <Button
+                      size="sm"
+                      variant={trendMetric === "points" ? "default" : "outline"}
+                      className="h-7 text-xs px-2"
+                      onClick={() => setTrendMetric("points")}
+                    >
+                      PTS
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={trendMetric === "rebounds" ? "default" : "outline"}
+                      className="h-7 text-xs px-2"
+                      onClick={() => setTrendMetric("rebounds")}
+                    >
+                      REB
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={trendMetric === "assists" ? "default" : "outline"}
+                      className="h-7 text-xs px-2"
+                      onClick={() => setTrendMetric("assists")}
+                    >
+                      AST
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={trendMetric === "efficiency" ? "default" : "outline"}
+                      className="h-7 text-xs px-2"
+                      onClick={() => setTrendMetric("efficiency")}
+                    >
+                      EFF
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant={trendMetric === "plusMinus" ? "default" : "outline"}
+                      className="h-7 text-xs px-2"
+                      onClick={() => setTrendMetric("plusMinus")}
+                    >
+                      +/-
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="h-[360px] p-2">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={trendChartData}>
+                      <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
+                      <XAxis dataKey="gameLabel" tick={{ fontSize: 11 }} />
+                      <YAxis tick={{ fontSize: 11 }} />
+                      <RechartsTooltip />
+                      <Legend />
+                      {compareStats.map((s, idx) => (
+                        <Line
+                          key={s.playerId}
+                          type="monotone"
+                          dataKey={s.displayName}
+                          stroke={PLAYER_COLORS[idx % PLAYER_COLORS.length]}
+                          strokeWidth={2.5}
+                          dot={{ r: 4 }}
+                        />
+                      ))}
+                    </LineChart>
+                  </ResponsiveContainer>
+                </CardContent>
+              </Card>
+
+              {/* Side-by-Side Match-by-Match Game Log Table */}
+              <Card className="border shadow-xs overflow-hidden">
+                <CardHeader className="p-4 border-b bg-muted/20">
+                  <CardTitle className="text-sm font-bold">Tabel Perbandingan Game Log Match-by-Match</CardTitle>
                   <CardDescription className="text-xs">
-                    Perjalanan perolehan poin game-by-game antar pemain terpilih
+                    Rincian statistik pertandingan kronologis terakhir per pemain terpilih.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="h-[350px] p-2">
-                  {trendChartData.length === 0 ? (
-                    <div className="text-center py-12 text-xs text-muted-foreground">
-                      Tidak ada data log pertandingan terakhir.
-                    </div>
-                  ) : (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={trendChartData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                        <XAxis dataKey="date" tick={{ fill: "#9ca3af", fontSize: 11 }} />
-                        <YAxis tick={{ fill: "#9ca3af", fontSize: 11 }} />
-                        <RechartsTooltip />
-                        <Legend wrapperStyle={{ fontSize: 12, paddingTop: 10 }} />
+                <CardContent className="p-0 overflow-x-auto">
+                  <table className="w-full text-xs text-left border-collapse">
+                    <thead>
+                      <tr className="border-b bg-muted/40 text-[11px] font-semibold text-muted-foreground divide-x divide-border/60">
+                        <th className="p-2.5 text-center w-20">MATCH #</th>
                         {compareStats.map((s, idx) => (
-                          <Line
+                          <th
                             key={s.playerId}
-                            type="monotone"
-                            dataKey={s.displayName}
-                            stroke={PLAYER_COLORS[idx % PLAYER_COLORS.length]}
-                            strokeWidth={2}
-                            dot={{ r: 4 }}
-                          />
+                            className="p-2.5 text-left font-bold"
+                            style={{ color: PLAYER_COLORS[idx % PLAYER_COLORS.length] }}
+                          >
+                            {s.displayName} ({s.teamCode})
+                          </th>
                         ))}
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {Array.from({ length: maxGames }, (_, idx) => (
+                        <tr key={idx} className="hover:bg-muted/30 transition-colors divide-x divide-border/60">
+                          <td className="p-2.5 text-center font-mono font-bold text-muted-foreground bg-muted/20">
+                            Game {idx + 1}
+                          </td>
+                          {compareStats.map((s) => {
+                            const list = playerGameMap.get(s.playerId) || [];
+                            const g = list[idx];
+
+                            if (!g) {
+                              return (
+                                <td key={s.playerId} className="p-2.5 text-muted-foreground text-center italic">
+                                  -
+                                </td>
+                              );
+                            }
+
+                            return (
+                              <td key={s.playerId} className="p-2.5 space-y-0.5">
+                                <div className="flex items-center justify-between font-mono font-semibold">
+                                  <span className="text-emerald-600 dark:text-emerald-400">
+                                    {g.points} PTS • {g.rebounds} REB • {g.assists} AST
+                                  </span>
+                                  <span className="text-muted-foreground text-[11px]">
+                                    EFF: {g.efficiency}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] text-muted-foreground flex justify-between">
+                                  <span>{g.opponentTeamCode ? `vs ${g.opponentTeamCode}` : "IBL Match"}</span>
+                                  <span>
+                                    {g.gameDate
+                                      ? new Date(g.gameDate).toLocaleDateString("id-ID", {
+                                          month: "short",
+                                          day: "numeric",
+                                        })
+                                      : ""}
+                                  </span>
+                                </div>
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </CardContent>
               </Card>
             </TabsContent>
           </Tabs>
-        </>
+        </div>
       )}
     </div>
   );
