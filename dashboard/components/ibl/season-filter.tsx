@@ -6,13 +6,19 @@ import type { SeasonOption } from "@/lib/db/types";
 
 interface SeasonFilterProps {
   seasons: SeasonOption[];
+  disabled?: boolean;
 }
 
-export function SeasonFilter({ seasons }: SeasonFilterProps) {
+export function SeasonFilter({ seasons, disabled = false }: SeasonFilterProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const current = searchParams.get("season") ?? String(seasons[0]?.seasonYear ?? "");
+  const requested = searchParams.get("season");
+  const current = seasons.some(
+    (season) => String(season.seasonYear) === requested
+  )
+    ? requested ?? ""
+    : String(seasons[0]?.seasonYear ?? "");
 
   const handleChange = (next: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -26,7 +32,7 @@ export function SeasonFilter({ seasons }: SeasonFilterProps) {
   };
 
   return (
-    <Select value={current} onValueChange={handleChange}>
+    <Select value={current} onValueChange={handleChange} disabled={disabled}>
       <SelectTrigger size="sm" className="h-8 w-[105px] shrink-0 sm:w-[150px]" aria-label="Filter musim">
         <SelectValue placeholder="Musim" />
       </SelectTrigger>

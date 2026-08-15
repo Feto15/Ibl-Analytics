@@ -5,21 +5,17 @@ import Link from "next/link";
 import {
   Activity,
   Search,
-  SlidersHorizontal,
   Trophy,
   Flame,
   Info,
   ArrowUpDown,
   Target,
-  ShieldCheck,
-  RefreshCw,
-  CircleDot,
   ExternalLink,
   BookOpenText,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { KpiCard } from "@/components/ibl/kpi-card";
+import { SeasonFilter } from "@/components/ibl/season-filter";
 import { SectionCard } from "@/components/ibl/section-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,6 +31,7 @@ import type {
   IndividualRatingData,
   TeamFourFactors,
 } from "@/lib/db/queries/advanced-bpm";
+import type { SeasonOption } from "@/lib/db/types";
 import {
   ScatterChart,
   Scatter,
@@ -50,6 +47,7 @@ import {
 
 interface AdvancedClientProps {
   dataset: AdvancedBpmDataset;
+  seasons: SeasonOption[];
 }
 
 type SortField =
@@ -93,13 +91,6 @@ interface FourFactorDefinition {
   value: (team: TeamFourFactors) => number;
 }
 
-const factorIcons = {
-  efg: Target,
-  turnover: ShieldCheck,
-  rebound: RefreshCw,
-  freeThrowRate: CircleDot,
-} satisfies Record<FourFactorKey, typeof Target>;
-
 function ReliabilityLabel({ level }: { level: "low" | "medium" | "high" | null }) {
   if (!level) return <span className="text-muted-foreground">-</span>;
   const label = { low: "Rendah", medium: "Sedang", high: "Tinggi" }[level];
@@ -141,7 +132,7 @@ function ratingPercent(value: number | null): string {
   return value === null ? "-" : `${value.toFixed(1)}%`;
 }
 
-export function AdvancedClient({ dataset }: AdvancedClientProps) {
+export function AdvancedClient({ dataset, seasons }: AdvancedClientProps) {
   // Individual Ratings filters
   const [ratingSearch, setRatingSearch] = useState("");
   const [ratingTeam, setRatingTeam] = useState("ALL");
@@ -223,26 +214,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
     return rows;
   }, [filteredRatings, ratingSortAsc, ratingSortField]);
 
-  const topOffensiveRating = useMemo(() => {
-    return [...filteredRatings]
-      .filter((player) => player.offensiveRating !== null)
-      .sort(
-        (a, b) =>
-          (b.offensiveRating ?? Number.NEGATIVE_INFINITY)
-          - (a.offensiveRating ?? Number.NEGATIVE_INFINITY),
-      )[0] ?? null;
-  }, [filteredRatings]);
-
-  const topDefensiveRating = useMemo(() => {
-    return [...filteredRatings]
-      .filter((player) => player.defensiveRating !== null)
-      .sort(
-        (a, b) =>
-          (a.defensiveRating ?? Number.POSITIVE_INFINITY)
-          - (b.defensiveRating ?? Number.POSITIVE_INFINITY),
-      )[0] ?? null;
-  }, [filteredRatings]);
-
   const toggleRatingSort = (field: RatingSortField) => {
     if (ratingSortField === field) {
       setRatingSortAsc((current) => !current);
@@ -316,19 +287,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
     return list;
   }, [filteredBpmPlayers, bpmSortField, bpmSortAsc, bpmMode]);
 
-  // Top Leaders for BPM KPIs
-  const topVorpPlayer = useMemo(() => {
-    if (filteredBpmPlayers.length === 0 || bpmMode === "RAW") return null;
-    return [...filteredBpmPlayers].sort((a, b) => b.vorp - a.vorp)[0];
-  }, [filteredBpmPlayers, bpmMode]);
-
-  const topBpmPlayer = useMemo(() => {
-    if (filteredBpmPlayers.length === 0) return null;
-    return [...filteredBpmPlayers].sort((a, b) =>
-      bpmMode === "FINAL" ? b.bpm - a.bpm : b.rawBpm - a.rawBpm,
-    )[0];
-  }, [filteredBpmPlayers, bpmMode]);
-
   // Filtered RAPM Data
   const filteredRapmPlayers = useMemo(() => {
     return dataset.players.filter((p) => {
@@ -383,11 +341,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
     });
     return list;
   }, [filteredRapmPlayers, rapmSortField, rapmSortAsc]);
-
-  const topRapmPlayer = useMemo(() => {
-    if (filteredRapmPlayers.length === 0) return null;
-    return [...filteredRapmPlayers].sort((a, b) => b.rapm - a.rapm)[0];
-  }, [filteredRapmPlayers]);
 
   const fourFactorDefinitions = useMemo<FourFactorDefinition[]>(() => {
     if (fourFactorMode === "offense") {
@@ -454,16 +407,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
       },
     ];
   }, [fourFactorMode]);
-
-  const fourFactorLeaders = useMemo(() => {
-    return fourFactorDefinitions.map((definition) => {
-      const teams = [...dataset.fourFactors].sort((a, b) => {
-        const difference = definition.value(b) - definition.value(a);
-        return definition.higherIsBetter ? difference : -difference;
-      });
-      return { definition, team: teams[0] ?? null };
-    });
-  }, [dataset.fourFactors, fourFactorDefinitions]);
 
   const fourFactorRanks = useMemo(() => {
     const ranks = new Map<number, Record<FourFactorKey, number>>();
@@ -595,12 +538,15 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
             Musim {dataset.seasonYear}: Individual Ratings, Four Factors, BPM, VORP, dan Rotation RAPM
           </p>
         </div>
-        <Button asChild variant="outline" size="sm" className="shrink-0">
-          <Link href="/insights">
-            <BookOpenText className="size-4" />
-            Artikel metodologi
-          </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <SeasonFilter seasons={seasons} disabled={seasons.length <= 1} />
+          <Button asChild variant="outline" size="sm" className="shrink-0">
+            <Link href="/insights">
+              <BookOpenText className="size-4" />
+              Artikel metodologi
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {/* Main Tabs */}
@@ -625,39 +571,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
 
         {/* TAB 1: INDIVIDUAL PLAYER RATINGS */}
         <TabsContent value="ratings" className="mt-4 space-y-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label="Qualified Players"
-              value={`${filteredRatings.length} / ${dataset.ratingPlayers}`}
-              hint={`Minimum ${ratingMinMinutes.toLocaleString("id-ID")} menit · filter aktif`}
-              icon={<SlidersHorizontal className="size-4" />}
-            />
-            <KpiCard
-              label="Top Individual ORtg"
-              value={topOffensiveRating?.playerName ?? "-"}
-              hint={topOffensiveRating
-                ? `${ratingNumber(topOffensiveRating.offensiveRating)} · ${topOffensiveRating.teamCode}`
-                : "Tidak ada pemain sesuai filter"}
-              accent="positive"
-              icon={<Activity className="size-4" />}
-            />
-            <KpiCard
-              label="Best Individual DRtg"
-              value={topDefensiveRating?.playerName ?? "-"}
-              hint={topDefensiveRating
-                ? `${ratingNumber(topDefensiveRating.defensiveRating)} · lebih rendah lebih baik`
-                : "Tidak ada pemain sesuai filter"}
-              accent="info"
-              icon={<ShieldCheck className="size-4" />}
-            />
-            <KpiCard
-              label="Needs Review"
-              value={String(dataset.ratingReviewPlayers)}
-              hint="Sampel sangat kecil atau possession ofensif nol"
-              icon={<Info className="size-4" />}
-            />
-          </div>
-
           <div className="border-y bg-muted/20 px-4 py-3 text-xs">
             <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-4xl space-y-1">
@@ -833,34 +746,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
 
         {/* TAB 3: DASHBOARD BPM 2.0 */}
         <TabsContent value="bpm" className="mt-4 space-y-6">
-          {/* KPI Summary Cards Grid */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label="Processed Games"
-              value={String(dataset.totalGamesProcessed)}
-              hint={`${dataset.bpmMethodVersion} · ORtg liga ${dataset.leagueOffensiveRating.toFixed(1)}`}
-              icon={<Trophy className="size-4" />}
-            />
-            <KpiCard
-              label="Filtered Players"
-              value={`${filteredBpmPlayers.length} / ${dataset.totalQualifiedPlayers}`}
-              hint="Qualifying dataset"
-              icon={<SlidersHorizontal className="size-4" />}
-            />
-            <KpiCard
-              label="League Leader (VORP)"
-              value={bpmMode === "RAW" ? "Final BPM only" : topVorpPlayer?.playerName ?? "-"}
-              hint={topVorpPlayer ? `VORP: ${topVorpPlayer.vorp > 0 ? "+" : ""}${topVorpPlayer.vorp.toFixed(2)} (${topVorpPlayer.teamCode})` : "Raw VORP tidak digunakan"}
-              accent="positive"
-            />
-            <KpiCard
-              label="League Leader (BPM)"
-              value={topBpmPlayer ? topBpmPlayer.playerName : "-"}
-              hint={topBpmPlayer ? `${bpmMode === "FINAL" ? "BPM" : "Raw BPM"}: ${(bpmMode === "FINAL" ? topBpmPlayer.bpm : topBpmPlayer.rawBpm) > 0 ? "+" : ""}${(bpmMode === "FINAL" ? topBpmPlayer.bpm : topBpmPlayer.rawBpm).toFixed(2)} (${topBpmPlayer.teamCode})` : ""}
-              accent="info"
-            />
-          </div>
-
           {/* Controls Panel */}
           <Card className="border shadow-xs">
             <CardContent className="p-4 space-y-4">
@@ -1182,34 +1067,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
 
         {/* TAB 4: DASHBOARD RAPM */}
         <TabsContent value="rapm" className="mt-4 space-y-6">
-          {/* KPI Summary Cards Grid */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label="Lineup Intervals"
-              value={dataset.rapmStints.toLocaleString("id-ID")}
-              hint={`${dataset.rapmGamesAccepted} pertandingan lolos validasi strict`}
-              icon={<Activity className="size-4" />}
-            />
-            <KpiCard
-              label="Input RAPM"
-              value={`${dataset.rapmGamesAccepted} / ${dataset.totalGamesProcessed}`}
-              hint={`${dataset.rapmGamesExcluded} pertandingan tidak lengkap`}
-              icon={<Info className="size-4" />}
-            />
-            <KpiCard
-              label="Regularisasi"
-              value="Ridge L2"
-              hint={`Lambda ${dataset.rapmLambda.toLocaleString("id-ID")} dari validasi silang`}
-              icon={<SlidersHorizontal className="size-4" />}
-            />
-            <KpiCard
-              label="Top RAPM Player"
-              value={topRapmPlayer?.playerName ?? "-"}
-              hint={topRapmPlayer ? `RAPM ${topRapmPlayer.rapm > 0 ? "+" : ""}${topRapmPlayer.rapm.toFixed(2)} (${topRapmPlayer.teamCode})` : "Tidak ada pemain sesuai filter"}
-              accent="positive"
-            />
-          </div>
-
           {/* Info Callout Banner */}
           <div className="rounded-lg border bg-muted/30 p-4 text-xs space-y-1">
             <div className="font-semibold flex items-center gap-1.5 text-foreground">
@@ -1471,24 +1328,6 @@ export function AdvancedClient({ dataset }: AdvancedClientProps) {
 
         {/* TAB 2: TEAM FOUR FACTORS */}
         <TabsContent value="four-factors" className="mt-4 space-y-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {fourFactorLeaders.map(({ definition, team }) => {
-              const Icon = factorIcons[definition.key];
-              const value = team ? definition.value(team) : null;
-              return (
-                <KpiCard
-                  key={definition.key}
-                  label={`${definition.label} Leader · ${definition.weight}%`}
-                  value={team?.teamCode ?? "-"}
-                  hint={team && value !== null
-                    ? `${team.teamName} · ${value.toFixed(1)}%`
-                    : "Data tidak tersedia"}
-                  icon={<Icon className="size-4" />}
-                />
-              );
-            })}
-          </div>
-
           <div className="border-y bg-muted/20 px-4 py-3">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-1">

@@ -34,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   Select,
   SelectContent,
@@ -42,6 +43,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PlayerNavTabs } from "@/components/players/player-nav-tabs";
+import { GamePhaseFilter } from "@/components/ibl/game-phase-filter";
+import type { GamePhase } from "@/lib/game-phase";
 import type {
   PlayerCompareStat,
   PlayerShotAreaStat,
@@ -62,7 +65,7 @@ interface PlayerCompareClientProps {
   selectedPlayerIds: number[];
   seasons: { seasonYear: number }[];
   currentSeason: number;
-  currentMinGames: number;
+  phase: GamePhase;
 }
 
 const PLAYER_COLORS = ["#10b981", "#3b82f6", "#f97316", "#8b5cf6"]; // Emerald, Blue, Orange, Purple
@@ -75,7 +78,7 @@ export function PlayerCompareClient({
   selectedPlayerIds,
   seasons,
   currentSeason,
-  currentMinGames,
+  phase,
 }: PlayerCompareClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -89,7 +92,7 @@ export function PlayerCompareClient({
   const [trendMetric, setTrendMetric] = useState<"points" | "rebounds" | "assists" | "efficiency" | "plusMinus">("points");
 
   // Update URL helper
-  const updateUrl = (newIds: number[], newSeason?: number, newMinGames?: number) => {
+  const updateUrl = (newIds: number[], newSeason?: number) => {
     const params = new URLSearchParams(searchParams.toString());
     if (newIds.length > 0) {
       params.set("ids", newIds.join(","));
@@ -97,10 +100,7 @@ export function PlayerCompareClient({
       params.delete("ids");
     }
     if (newSeason) params.set("season", String(newSeason));
-    if (newMinGames !== undefined) {
-      if (newMinGames > 0) params.set("minGames", String(newMinGames));
-      else params.delete("minGames");
-    }
+    params.delete("minGames");
 
     startTransition(() => {
       router.push(`/players/compare?${params.toString()}`);
@@ -111,14 +111,14 @@ export function PlayerCompareClient({
     if (selectedPlayerIds.length >= 4) return;
     if (selectedPlayerIds.includes(id)) return;
     const nextIds = [...selectedPlayerIds, id];
-    updateUrl(nextIds, currentSeason, currentMinGames);
+    updateUrl(nextIds, currentSeason);
     setSearchQuery("");
     setIsSearchOpen(false);
   };
 
   const handleRemovePlayer = (id: number) => {
     const nextIds = selectedPlayerIds.filter((pId) => pId !== id);
-    updateUrl(nextIds, currentSeason, currentMinGames);
+    updateUrl(nextIds, currentSeason);
   };
 
   // Filtered dropdown for search
@@ -296,7 +296,7 @@ export function PlayerCompareClient({
             <span className="font-semibold text-muted-foreground">Musim:</span>
             <Select
               value={String(currentSeason)}
-              onValueChange={(val) => updateUrl(selectedPlayerIds, Number(val), currentMinGames)}
+              onValueChange={(val) => updateUrl(selectedPlayerIds, Number(val))}
             >
               <SelectTrigger className="h-8 text-xs w-[110px]">
                 <SelectValue placeholder="Musim" />
@@ -309,26 +309,9 @@ export function PlayerCompareClient({
                 ))}
               </SelectContent>
             </Select>
+          <GamePhaseFilter defaultPhase="all" resetPage={false} value={phase} />
           </div>
 
-          {/* Min Games Filter */}
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="font-semibold text-muted-foreground">Min Game:</span>
-            <Select
-              value={String(currentMinGames)}
-              onValueChange={(val) => updateUrl(selectedPlayerIds, currentSeason, Number(val))}
-            >
-              <SelectTrigger className="h-8 text-xs w-[120px]">
-                <SelectValue placeholder="Min GP" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">Semua Game (&gt; 0)</SelectItem>
-                <SelectItem value="5">Min 5 GP</SelectItem>
-                <SelectItem value="10">Min 10 GP</SelectItem>
-                <SelectItem value="15">Min 15 GP</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
         </div>
 
         {/* Add Player Search Input */}
@@ -447,14 +430,26 @@ export function PlayerCompareClient({
                 >
                   Per Game
                 </Button>
-                <Button
-                  size="sm"
-                  variant={modePer40 ? "default" : "outline"}
-                  className="h-7 text-xs px-2.5"
-                  onClick={() => setModePer40(true)}
-                >
-                  Per 40 Mins
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      size="sm"
+                      variant={modePer40 ? "default" : "outline"}
+                      className="h-7 text-xs px-2.5"
+                      onClick={() => setModePer40(true)}
+                    >
+                      Per 40 Mins
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="max-w-[280px] text-xs leading-relaxed"
+                  >
+                    Menormalkan statistik seolah pemain bermain 40 menit:
+                    statistik dibagi total menit, lalu dikali 40. Nilai pemain
+                    dengan menit sedikit dapat terlihat ekstrem.
+                  </TooltipContent>
+                </Tooltip>
               </div>
             </CardHeader>
 

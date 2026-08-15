@@ -16,11 +16,13 @@ export async function resolveSeasonParam(
 }
 
 export function resolveGamePhaseParam(
-  raw: string | string[] | undefined
+  raw: string | string[] | undefined,
+  fallback: GamePhase = "regular"
 ): GamePhase {
   const value = Array.isArray(raw) ? raw[0] : raw;
+  if (value === undefined) return fallback;
   const parsed = gamePhaseSchema.safeParse(value);
-  return parsed.success ? parsed.data : "regular";
+  return parsed.success ? parsed.data : fallback;
 }
 
 /** Keep only the filename portion of a path for display (never the full disk path). */

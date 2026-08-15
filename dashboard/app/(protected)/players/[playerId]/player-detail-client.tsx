@@ -193,144 +193,108 @@ export function PlayerDetailClient({
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
+                <table className="min-w-[1280px] w-full text-xs">
                   <thead>
+                    <tr className="border-b bg-muted/20 text-[10px] uppercase tracking-wider text-muted-foreground">
+                      <th
+                        rowSpan={2}
+                        className="sticky left-0 z-10 min-w-[180px] bg-muted/20 p-3 text-left font-semibold"
+                      >
+                        Pemain
+                      </th>
+                      <th colSpan={6} className="p-3 text-center font-semibold">
+                        Scoring & Efisiensi
+                      </th>
+                      <th colSpan={8} className="p-3 text-center font-semibold">
+                        Rebound, Assist & Pertahanan
+                      </th>
+                      <th colSpan={4} className="p-3 text-center font-semibold">
+                        Akurasi & Persentase Tembakan
+                      </th>
+                    </tr>
                     <tr className="border-b bg-muted/40 text-muted-foreground">
-                      <th className="p-3 text-left font-medium w-1/2">Metrik</th>
-                      <th className="p-3 text-right font-medium w-1/2 font-mono">{profile.displayName}</th>
+                      <th className="p-3 text-right font-medium" title="Points per game">PTS</th>
+                      <th className="p-3 text-right font-medium" title="Efficiency per game">EFF</th>
+                      <th className="p-3 text-right font-medium" title="Effective field goal percentage">eFG%</th>
+                      <th className="p-3 text-right font-medium" title="True shooting percentage">TS%</th>
+                      <th className="p-3 text-right font-medium" title="Floor percentage">FLOOR%</th>
+                      <th className="p-3 text-right font-medium" title="Plus/minus per game">+/-</th>
+                      <th className="p-3 text-right font-medium" title="Rebounds per game">REB</th>
+                      <th className="p-3 text-right font-medium" title="Offensive rebounds per game">OREB</th>
+                      <th className="p-3 text-right font-medium" title="Defensive rebounds per game">DREB</th>
+                      <th className="p-3 text-right font-medium" title="Assists per game">AST</th>
+                      <th className="p-3 text-right font-medium" title="Steals per game">STL</th>
+                      <th className="p-3 text-right font-medium" title="Blocks per game">BLK</th>
+                      <th className="p-3 text-right font-medium" title="Turnovers per game">TOV</th>
+                      <th className="p-3 text-right font-medium" title="Personal fouls per game">PF</th>
+                      <th className="p-3 text-right font-medium" title="Field goal percentage">FG%</th>
+                      <th className="p-3 text-right font-medium" title="Two-point percentage">2P%</th>
+                      <th className="p-3 text-right font-medium" title="Three-point percentage">3P%</th>
+                      <th className="p-3 text-right font-medium" title="Free throw percentage">FT%</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y">
-                    {/* Category 1: Scoring & Efisiensi */}
-                    <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                      <td colSpan={2} className="px-3 py-1.5 uppercase tracking-wider">
-                        Scoring & Efisiensi
+                  <tbody>
+                    <tr className="border-b hover:bg-muted/30">
+                      <td className="sticky left-0 z-10 bg-background p-3 font-medium">
+                        {profile.displayName}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Points (PTS)</td>
                       <td className="p-3 text-right font-mono font-semibold">
                         {compareStat.pointsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Efficiency (EFF)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.efficiencyPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Effective FG% (eFG%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.efgPercent !== null ? `${compareStat.efgPercent.toFixed(1)}%` : "-"}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">True Shooting% (TS%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.tsPercent !== null ? `${compareStat.tsPercent.toFixed(1)}%` : "-"}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Floor Poss. % (FLOOR%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.floorPercent !== null ? `${compareStat.floorPercent.toFixed(1)}%` : "-"}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Plus/Minus (+/-)</td>
                       <td className="p-3 text-right font-mono">
                         {(() => {
                           const v = compareStat.plusMinusPerGame;
                           return v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1);
                         })()}
                       </td>
-                    </tr>
-
-                    {/* Category 2: Rebound, Assist & Pertahanan */}
-                    <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                      <td colSpan={2} className="px-3 py-1.5 uppercase tracking-wider">
-                        Rebound, Assist & Pertahanan
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Rebounds (REB)</td>
                       <td className="p-3 text-right font-mono font-semibold">
                         {compareStat.reboundsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Offensive REB</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.offReboundsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Defensive REB</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.defReboundsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Assists (AST)</td>
                       <td className="p-3 text-right font-mono font-semibold">
                         {compareStat.assistsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Steals (STL)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.stealsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Blocks (BLK)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.blocksPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Turnovers (TOV)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.turnoversPerGame.toFixed(1)}
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Personal Fouls</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.foulsPerGame.toFixed(1)}
                       </td>
-                    </tr>
-
-                    {/* Category 3: Akurasi & Persentase Tembakan */}
-                    <tr className="bg-muted/20 font-semibold text-[11px] text-muted-foreground">
-                      <td colSpan={2} className="px-3 py-1.5 uppercase tracking-wider">
-                        Akurasi & Persentase Tembakan
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Field Goal (FG%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.fgMadeTotal}/{compareStat.fgAttemptedTotal} (
                         {compareStat.fgPercent !== null ? `${compareStat.fgPercent.toFixed(1)}%` : "-"})
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">2-Point (2P%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.twoPtMadeTotal}/{compareStat.twoPtAttemptedTotal} (
                         {compareStat.twoPtPercent !== null ? `${compareStat.twoPtPercent.toFixed(1)}%` : "-"})
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">3-Point (3P%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.threePtMadeTotal}/{compareStat.threePtAttemptedTotal} (
                         {compareStat.threePtPercent !== null ? `${compareStat.threePtPercent.toFixed(1)}%` : "-"})
                       </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-medium">Free Throw (FT%)</td>
                       <td className="p-3 text-right font-mono">
                         {compareStat.ftMadeTotal}/{compareStat.ftAttemptedTotal} (
                         {compareStat.ftPercent !== null ? `${compareStat.ftPercent.toFixed(1)}%` : "-"})

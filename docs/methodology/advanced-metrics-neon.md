@@ -1,6 +1,6 @@
 # Penyimpanan Metrik Advanced di Neon
 
-> Status: **Aktif** | Terakhir diperbarui: **11 Agustus 2026**
+> Status: **Aktif** | Terakhir diperbarui: **12 Agustus 2026**
 
 ## Tujuan
 
@@ -70,9 +70,11 @@ dan hash sumber.
 ## Aktivasi dan Query Dashboard
 
 Hanya satu run per jenis metrik dan musim yang memiliki `is_active = true`.
-Dashboard memilih musim terbaru yang mempunyai tiga run aktif sekaligus. Dengan
-aturan ini, hasil BPM baru tidak dicampur dengan RAPM atau rating pemain dari
-musim lain.
+Filter musim halaman Advanced hanya menawarkan musim yang mempunyai tiga run
+aktif sekaligus. Jika baru satu musim yang lengkap, kontrol tetap menampilkan
+musim tersebut tetapi dinonaktifkan. Saat URL tidak menyebut musim, dashboard
+memilih musim lengkap terbaru. Dengan aturan ini, hasil BPM baru tidak dicampur
+dengan RAPM atau rating pemain dari musim lain.
 
 Four Factors tidak memakai tabel run di atas. Nilainya tetap dihitung oleh
 query server dari `team_game_stats` pada musim yang sama.

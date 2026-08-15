@@ -89,7 +89,6 @@ export async function getPlayersComparison(
   opts: {
     season?: number;
     phase?: GamePhase;
-    minGames?: number;
   }
 ): Promise<PlayerCompareStat[]> {
   if (!playerIds || playerIds.length === 0) return [];
@@ -221,7 +220,6 @@ export async function getPlayersComparison(
         from filtered f
         join primary_team pt on pt.player_id = f.player_id
         group by f.player_id, pt.team_id, pt.code, pt.name
-        ${opts.minGames ? sql`having count(distinct f.game_id) >= ${opts.minGames}` : sql``}
       )
       select
         agg.player_id::int as player_id,

@@ -6,16 +6,25 @@ import { cn } from "@/lib/utils";
 
 const PHASE_OPTIONS: GamePhase[] = ["regular", "playoffs", "all"];
 
-export function GamePhaseFilter({ value }: { value: GamePhase }) {
+export function GamePhaseFilter({
+  value,
+  defaultPhase = "regular",
+  resetPage = true,
+}: {
+  value: GamePhase;
+  defaultPhase?: GamePhase;
+  resetPage?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const updatePhase = (phase: GamePhase) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (phase === "regular") params.delete("phase");
+    if (phase === defaultPhase) params.delete("phase");
     else params.set("phase", phase);
-    params.set("page", "1");
+    if (resetPage) params.set("page", "1");
+    else params.delete("page");
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };

@@ -1,5 +1,5 @@
 import { seasonsDb, playerCompareDb, playersListDb } from "@/lib/db";
-import { resolveSeasonParam } from "@/lib/server-utils";
+import { resolveGamePhaseParam, resolveSeasonParam } from "@/lib/server-utils";
 import { PlayerCompareClient } from "./player-compare-client";
 import type { GamePhase } from "@/lib/game-phase";
 
@@ -14,8 +14,7 @@ export default async function PlayerComparePage({
 
   // Resolve season
   const season = await resolveSeasonParam(sp.season);
-  const phase: GamePhase = sp.phase as GamePhase;
-  const minGames = sp.minGames ? parseInt(String(sp.minGames), 10) : 0;
+  const phase: GamePhase = resolveGamePhaseParam(sp.phase, "all");
 
   // Fetch top players for search dropdown & default selection
   const [seasons, allPlayers] = await Promise.all([
@@ -56,7 +55,6 @@ export default async function PlayerComparePage({
     playerCompareDb.getPlayersComparison(selectedPlayerIds, {
       season,
       phase,
-      minGames,
     }),
     playerCompareDb.getPlayerShotDistributions(selectedPlayerIds, {
       season,
@@ -70,15 +68,17 @@ export default async function PlayerComparePage({
   ]);
 
   return (
-    <PlayerCompareClient
-      allPlayersList={allPlayersList}
-      compareStats={compareStats}
-      shotDistributions={shotDistributions}
-      gameTrends={gameTrends}
-      selectedPlayerIds={selectedPlayerIds}
-      seasons={seasons}
-      currentSeason={season}
-      currentMinGames={minGames}
-    />
+    <div className="p-6">
+      <PlayerCompareClient
+        allPlayersList={allPlayersList}
+        compareStats={compareStats}
+        shotDistributions={shotDistributions}
+        gameTrends={gameTrends}
+        selectedPlayerIds={selectedPlayerIds}
+        seasons={seasons}
+        currentSeason={season}
+        phase={phase}
+      />
+    </div>
   );
 }

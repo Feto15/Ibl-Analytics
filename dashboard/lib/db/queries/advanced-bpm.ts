@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { DataError, run } from "../client";
 import { canonicalTeamIdExpression } from "../team-identity";
 import { bool, int, num, str } from "./helpers";
+import type { SeasonOption } from "../types";
 
 export type ImpactReliability = "low" | "medium" | "high";
 
@@ -205,7 +206,30 @@ function numericRecord(value: unknown): Record<string, number> {
   );
 }
 
-export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
+export async function getAdvancedSeasons(): Promise<SeasonOption[]> {
+  const rows = await run<{
+    season_year: unknown;
+    competition_name: string;
+  }[]>(sql`
+    select ar.season_year::int as season_year, s.competition_name
+    from analytics_runs ar
+    join seasons s on s.season_year = ar.season_year
+    where ar.is_active
+      and ar.metric_type in ('bpm', 'rapm', 'individual_ratings')
+    group by ar.season_year, s.competition_name
+    having count(distinct ar.metric_type) = 3
+    order by ar.season_year desc
+  `);
+
+  return rows.map((row) => ({
+    seasonYear: int(row.season_year) ?? 0,
+    competitionName: row.competition_name,
+  }));
+}
+
+export async function getAdvancedImpactData(
+  requestedSeason?: number
+): Promise<AdvancedBpmDataset> {
   const runRows = await run<AnalyticsRunRow[]>(sql`
     with complete_seasons as (
       select season_year
@@ -218,7 +242,13 @@ export async function getAdvancedImpactData(): Promise<AdvancedBpmDataset> {
     select season_year, metric_type, method_version, record_count, quality
     from analytics_runs
     where is_active
-      and season_year = (select max(season_year) from complete_seasons)
+      and season_year = (
+        select season_year
+        from complete_seasons
+        ${requestedSeason ? sql`where season_year = ${requestedSeason}` : sql``}
+        order by season_year desc
+        limit 1
+      )
       and metric_type in ('bpm', 'rapm', 'individual_ratings')
   `);
   if (runRows.length !== 3) {
