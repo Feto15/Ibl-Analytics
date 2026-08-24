@@ -46,11 +46,31 @@ export function PlayersClient({
   const detailQuery = currentTeam
     ? `?season=${currentSeason}&team=${currentTeam}${phaseQuery}`
     : seasonQuery;
+  const rankByPlayer = useMemo(
+    () => new Map(
+      data.map((player, index) => [
+        player.playerId,
+        (pagination.page - 1) * pagination.pageSize + index + 1,
+      ])
+    ),
+    [data, pagination.page, pagination.pageSize]
+  );
 
   const groupBorder = "border-r border-border/50 pr-3";
 
   const columns = useMemo<SortableColumn<PlayerLeaderRow>[]>(
     () => [
+      {
+        key: "rank",
+        header: "#",
+        align: "right",
+        tooltip: "Peringkat mengikuti urutan tabel yang aktif",
+        cell: (row) => (
+          <span className="font-mono text-muted-foreground">
+            {rankByPlayer.get(row.playerId) ?? "-"}
+          </span>
+        ),
+      },
       {
         key: "player",
         header: "Pemain",
@@ -196,7 +216,7 @@ export function PlayersClient({
         sortValue: "plus_minus",
       },
     ],
-    [detailQuery, seasonQuery]
+    [detailQuery, rankByPlayer, seasonQuery]
   );
 
   return (

@@ -772,8 +772,20 @@ export function AdvancedClient({ dataset, seasons }: AdvancedClientProps) {
                   </div>
                 </div>
 
-                <div className="text-xs font-medium text-muted-foreground">
-                  Menampilkan <span className="font-semibold text-foreground">{filteredBpmPlayers.length}</span> pemain
+                <div className="flex items-center gap-3">
+                  <div className="text-xs font-medium text-muted-foreground">
+                    Menampilkan <span className="font-semibold text-foreground">{filteredBpmPlayers.length}</span> pemain
+                  </div>
+                  <Button size="sm" variant="outline" className="h-8 text-xs" asChild>
+                    <a
+                      href="https://www.basketball-reference.com/about/bpm2.html"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Referensi
+                      <ExternalLink className="size-3.5" />
+                    </a>
+                  </Button>
                 </div>
               </div>
 
@@ -1069,9 +1081,21 @@ export function AdvancedClient({ dataset, seasons }: AdvancedClientProps) {
         <TabsContent value="rapm" className="mt-4 space-y-6">
           {/* Info Callout Banner */}
           <div className="rounded-lg border bg-muted/30 p-4 text-xs space-y-1">
-            <div className="font-semibold flex items-center gap-1.5 text-foreground">
-              <Info className="size-4 text-blue-500 shrink-0" />
-              <span>Cara Membaca Rotation RAPM Estimate</span>
+            <div className="flex items-center justify-between gap-3">
+              <div className="font-semibold flex items-center gap-1.5 text-foreground">
+                <Info className="size-4 text-blue-500 shrink-0" />
+                <span>Cara Membaca Rotation RAPM Estimate</span>
+              </div>
+              <Button size="sm" variant="outline" className="h-8 shrink-0 text-xs" asChild>
+                <a
+                  href="https://www.sloansportsconference.com/research-papers/improved-nba-adjusted-using-regularization-and-out-of-sample-testing"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Referensi
+                  <ExternalLink className="size-3.5" />
+                </a>
+              </Button>
             </div>
             <p className="text-muted-foreground leading-relaxed">
               Model mengestimasi dampak rotasi 5v5 dari timeline Rotation Summary dan perubahan skor Play-by-Play. Possession pertandingan dihitung dari box score lalu dialokasikan berdasarkan durasi interval, sehingga hasil ini <strong>bukan possession-exact RAPM</strong>.
