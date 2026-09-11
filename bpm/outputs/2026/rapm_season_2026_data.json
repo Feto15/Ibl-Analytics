@@ -3,7 +3,7 @@
   "method_version": "structured-rotations-v2",
   "total_games_processed": 123,
   "total_stints_constructed": 3566,
-  "total_qualified_players": 168,
+  "total_qualified_players": 167,
   "league_average_offense": 101.4,
   "quality": {
     "lineup_source": "parsed_rotation_stints",
@@ -13,16 +13,16 @@
     "score_boundary_method": "pbp_event_order_around_substitutions",
     "rotation_coverage_threshold_pct": 98.0,
     "minimum_output_minutes": 15.0,
-    "players_in_regression": 179,
+    "players_in_regression": 178,
     "selected_ridge_lambda": 1000.0,
     "ridge_cv_folds": 3,
     "ridge_cv_weighted_mse": {
-      "30": 6016.10314973676,
-      "100": 5907.486226896944,
-      "300": 5852.206916937685,
-      "1000": 5845.814138053678,
-      "3000": 5868.661246459776,
-      "10000": 5903.821403853234
+      "30": 6008.861625575029,
+      "100": 5905.415012540887,
+      "300": 5852.780184241638,
+      "1000": 5846.479086487503,
+      "3000": 5868.950464317242,
+      "10000": 5903.914747745098
     },
     "games_available": 132,
     "games_with_selected_rotation_report": 132,
@@ -224,9 +224,9 @@
       "games_played": 26,
       "stint_minutes": 830.0,
       "stint_possessions": 1650.9,
-      "orapm": 6.59,
-      "drapm": -0.5,
-      "rapm": 6.09
+      "orapm": 6.6,
+      "drapm": -0.54,
+      "rapm": 6.06
     },
     {
       "player_name": "Joshua Bryan Ibarra",
@@ -234,9 +234,9 @@
       "games_played": 22,
       "stint_minutes": 674.1,
       "stint_possessions": 1330.0,
-      "orapm": 7.63,
-      "drapm": -1.66,
-      "rapm": 5.97
+      "orapm": 7.62,
+      "drapm": -1.69,
+      "rapm": 5.93
     },
     {
       "player_name": "Niven Antone Glover",
@@ -244,9 +244,9 @@
       "games_played": 9,
       "stint_minutes": 316.0,
       "stint_possessions": 642.3,
-      "orapm": 3.26,
-      "drapm": 2.54,
-      "rapm": 5.8
+      "orapm": 3.27,
+      "drapm": 2.52,
+      "rapm": 5.79
     },
     {
       "player_name": "Jeantal Cylla",
@@ -254,9 +254,9 @@
       "games_played": 22,
       "stint_minutes": 772.0,
       "stint_possessions": 1579.1,
-      "orapm": 3.08,
-      "drapm": 1.99,
-      "rapm": 5.07
+      "orapm": 3.06,
+      "drapm": 2.15,
+      "rapm": 5.21
     },
     {
       "player_name": "Jordan Oei",
@@ -265,8 +265,8 @@
       "stint_minutes": 338.3,
       "stint_possessions": 653.8,
       "orapm": 3.93,
-      "drapm": 0.76,
-      "rapm": 4.69
+      "drapm": 0.77,
+      "rapm": 4.7
     },
     {
       "player_name": "Travin Marquell Thibodeaux",
@@ -274,9 +274,9 @@
       "games_played": 28,
       "stint_minutes": 939.5,
       "stint_possessions": 1828.8,
-      "orapm": 5.06,
-      "drapm": -1.0,
-      "rapm": 4.06
+      "orapm": 5.07,
+      "drapm": -1.03,
+      "rapm": 4.04
     },
     {
       "player_name": "Aaron Craig Fuller",
@@ -284,9 +284,9 @@
       "games_played": 20,
       "stint_minutes": 699.2,
       "stint_possessions": 1389.4,
-      "orapm": 3.61,
-      "drapm": 0.41,
-      "rapm": 4.02
+      "orapm": 3.62,
+      "drapm": 0.37,
+      "rapm": 3.99
     },
     {
       "player_name": "Rayvonte Detra Rice",
@@ -294,9 +294,9 @@
       "games_played": 7,
       "stint_minutes": 256.5,
       "stint_possessions": 496.8,
-      "orapm": 3.34,
+      "orapm": 3.32,
       "drapm": 0.63,
-      "rapm": 3.97
+      "rapm": 3.95
     },
     {
       "player_name": "Chanceler James Gettys",
@@ -305,8 +305,8 @@
       "stint_minutes": 254.5,
       "stint_possessions": 492.7,
       "orapm": 2.16,
-      "drapm": 1.53,
-      "rapm": 3.69
+      "drapm": 1.52,
+      "rapm": 3.68
     },
     {
       "player_name": "Andakara Prastawa Dhyaksa",
@@ -314,9 +314,9 @@
       "games_played": 30,
       "stint_minutes": 662.3,
       "stint_possessions": 1249.0,
-      "orapm": 3.09,
+      "orapm": 3.1,
       "drapm": 0.48,
-      "rapm": 3.57
+      "rapm": 3.58
     },
     {
       "player_name": "Xavier Charles Cannefax",
@@ -325,8 +325,8 @@
       "stint_minutes": 395.0,
       "stint_possessions": 799.4,
       "orapm": 2.98,
-      "drapm": 0.38,
-      "rapm": 3.36
+      "drapm": 0.4,
+      "rapm": 3.38
     },
     {
       "player_name": "Dio Tirta Saputra",
@@ -334,9 +334,9 @@
       "games_played": 26,
       "stint_minutes": 584.0,
       "stint_possessions": 1162.5,
-      "orapm": 2.72,
-      "drapm": 0.58,
-      "rapm": 3.3
+      "orapm": 2.73,
+      "drapm": 0.53,
+      "rapm": 3.26
     },
     {
       "player_name": "Kentrell Debarus Barkley",
@@ -345,8 +345,8 @@
       "stint_minutes": 582.7,
       "stint_possessions": 1127.5,
       "orapm": 3.78,
-      "drapm": -0.66,
-      "rapm": 3.12
+      "drapm": -0.65,
+      "rapm": 3.13
     },
     {
       "player_name": "Antoni Erga",
@@ -355,8 +355,8 @@
       "stint_minutes": 735.6,
       "stint_possessions": 1430.0,
       "orapm": 1.88,
-      "drapm": 0.82,
-      "rapm": 2.7
+      "drapm": 0.83,
+      "rapm": 2.71
     },
     {
       "player_name": "Kevin Moses Eliazer Poetiray",
@@ -365,18 +365,8 @@
       "stint_minutes": 196.0,
       "stint_possessions": 383.6,
       "orapm": 0.66,
-      "drapm": 1.94,
-      "rapm": 2.6
-    },
-    {
-      "player_name": "Brandon Van Dorn Jawato",
-      "team_code": "PJB",
-      "games_played": 10,
-      "stint_minutes": 168.9,
-      "stint_possessions": 304.4,
-      "orapm": 0.84,
-      "drapm": 1.62,
-      "rapm": 2.46
+      "drapm": 1.95,
+      "rapm": 2.61
     },
     {
       "player_name": "Vincent Rivaldi Kosasih",
@@ -384,9 +374,19 @@
       "games_played": 26,
       "stint_minutes": 395.7,
       "stint_possessions": 752.0,
-      "orapm": -1.38,
-      "drapm": 3.83,
-      "rapm": 2.45
+      "orapm": -1.37,
+      "drapm": 3.85,
+      "rapm": 2.48
+    },
+    {
+      "player_name": "Brandon Van Dorn Jawato",
+      "team_code": "PJB",
+      "games_played": 10,
+      "stint_minutes": 168.9,
+      "stint_possessions": 304.4,
+      "orapm": 0.85,
+      "drapm": 1.61,
+      "rapm": 2.46
     },
     {
       "player_name": "Muhamad Arighi",
@@ -404,9 +404,9 @@
       "games_played": 16,
       "stint_minutes": 281.3,
       "stint_possessions": 573.0,
-      "orapm": -1.05,
-      "drapm": 3.25,
-      "rapm": 2.2
+      "orapm": -1.06,
+      "drapm": 3.23,
+      "rapm": 2.17
     },
     {
       "player_name": "Stephaun B Branch",
@@ -424,19 +424,9 @@
       "games_played": 23,
       "stint_minutes": 643.5,
       "stint_possessions": 1287.9,
-      "orapm": 2.5,
-      "drapm": -0.41,
-      "rapm": 2.09
-    },
-    {
-      "player_name": "Yesaya Alessandro Saudale",
-      "team_code": "THB",
-      "games_played": 12,
-      "stint_minutes": 377.0,
-      "stint_possessions": 764.3,
-      "orapm": 3.04,
-      "drapm": -1.16,
-      "rapm": 1.88
+      "orapm": 2.51,
+      "drapm": -0.39,
+      "rapm": 2.12
     },
     {
       "player_name": "R. Azzaryan Pradhitya",
@@ -444,9 +434,9 @@
       "games_played": 20,
       "stint_minutes": 432.8,
       "stint_possessions": 887.3,
-      "orapm": -0.13,
-      "drapm": 1.97,
-      "rapm": 1.84
+      "orapm": -0.12,
+      "drapm": 1.99,
+      "rapm": 1.87
     },
     {
       "player_name": "Avan Seputra",
@@ -454,9 +444,9 @@
       "games_played": 18,
       "stint_minutes": 466.1,
       "stint_possessions": 898.1,
-      "orapm": -0.06,
+      "orapm": -0.05,
       "drapm": 1.88,
-      "rapm": 1.82
+      "rapm": 1.83
     },
     {
       "player_name": "Troy Akeem Gillenwater",
@@ -465,8 +455,8 @@
       "stint_minutes": 503.9,
       "stint_possessions": 976.8,
       "orapm": 1.46,
-      "drapm": 0.36,
-      "rapm": 1.82
+      "drapm": 0.37,
+      "rapm": 1.83
     },
     {
       "player_name": "Daffa Dhoifullah",
@@ -474,19 +464,9 @@
       "games_played": 20,
       "stint_minutes": 579.5,
       "stint_possessions": 1184.1,
-      "orapm": -0.01,
-      "drapm": 1.79,
-      "rapm": 1.78
-    },
-    {
-      "player_name": "William Javonta Brown",
-      "team_code": "THB",
-      "games_played": 8,
-      "stint_minutes": 243.4,
-      "stint_possessions": 500.0,
-      "orapm": 0.27,
-      "drapm": 1.36,
-      "rapm": 1.63
+      "orapm": -0.0,
+      "drapm": 1.8,
+      "rapm": 1.8
     },
     {
       "player_name": "Adonnecy Joshua Bramah",
@@ -494,9 +474,29 @@
       "games_played": 20,
       "stint_minutes": 786.3,
       "stint_possessions": 1606.7,
-      "orapm": -1.57,
-      "drapm": 3.15,
-      "rapm": 1.58
+      "orapm": -1.56,
+      "drapm": 3.16,
+      "rapm": 1.6
+    },
+    {
+      "player_name": "William Javonta Brown",
+      "team_code": "THB",
+      "games_played": 8,
+      "stint_minutes": 243.4,
+      "stint_possessions": 500.0,
+      "orapm": 0.17,
+      "drapm": 1.38,
+      "rapm": 1.55
+    },
+    {
+      "player_name": "Darnell Deon Cowart Junior",
+      "team_code": "THB",
+      "games_played": 9,
+      "stint_minutes": 278.0,
+      "stint_possessions": 571.9,
+      "orapm": 0.62,
+      "drapm": 0.92,
+      "rapm": 1.54
     },
     {
       "player_name": "Indra Muhamad",
@@ -509,24 +509,14 @@
       "rapm": 1.53
     },
     {
-      "player_name": "Darnell Deon Cowart Junior",
-      "team_code": "THB",
-      "games_played": 9,
-      "stint_minutes": 278.0,
-      "stint_possessions": 571.9,
-      "orapm": 0.64,
-      "drapm": 0.87,
-      "rapm": 1.51
-    },
-    {
       "player_name": "Brandone Francis",
       "team_code": "RJM",
       "games_played": 11,
       "stint_minutes": 381.8,
       "stint_possessions": 755.8,
-      "orapm": 0.26,
+      "orapm": 0.28,
       "drapm": 1.22,
-      "rapm": 1.48
+      "rapm": 1.5
     },
     {
       "player_name": "Argus Sanyudy",
@@ -534,8 +524,8 @@
       "games_played": 16,
       "stint_minutes": 151.2,
       "stint_possessions": 292.6,
-      "orapm": 0.06,
-      "drapm": 1.4,
+      "orapm": 0.07,
+      "drapm": 1.39,
       "rapm": 1.46
     },
     {
@@ -564,9 +554,19 @@
       "games_played": 18,
       "stint_minutes": 548.4,
       "stint_possessions": 1062.7,
-      "orapm": 0.71,
-      "drapm": 0.43,
+      "orapm": 0.72,
+      "drapm": 0.42,
       "rapm": 1.14
+    },
+    {
+      "player_name": "Jordan Treyvon Ivy-Curry",
+      "team_code": "SMP",
+      "games_played": 13,
+      "stint_minutes": 314.3,
+      "stint_possessions": 624.0,
+      "orapm": 3.45,
+      "drapm": -2.42,
+      "rapm": 1.03
     },
     {
       "player_name": "Diftha Pratama",
@@ -575,18 +575,8 @@
       "stint_minutes": 356.8,
       "stint_possessions": 709.2,
       "orapm": 2.78,
-      "drapm": -1.79,
-      "rapm": 0.99
-    },
-    {
-      "player_name": "Jordan Treyvon Ivy-Curry",
-      "team_code": "SMP",
-      "games_played": 13,
-      "stint_minutes": 314.3,
-      "stint_possessions": 624.0,
-      "orapm": 3.44,
-      "drapm": -2.45,
-      "rapm": 0.99
+      "drapm": -1.78,
+      "rapm": 1.0
     },
     {
       "player_name": "Toluwalope Joseph Obasa",
@@ -595,8 +585,8 @@
       "stint_minutes": 373.0,
       "stint_possessions": 755.8,
       "orapm": 1.71,
-      "drapm": -0.73,
-      "rapm": 0.98
+      "drapm": -0.71,
+      "rapm": 1.0
     },
     {
       "player_name": "Giorgi Bezhanishvili",
@@ -605,8 +595,8 @@
       "stint_minutes": 269.7,
       "stint_possessions": 548.6,
       "orapm": 0.88,
-      "drapm": 0.03,
-      "rapm": 0.91
+      "drapm": 0.01,
+      "rapm": 0.89
     },
     {
       "player_name": "Daniel Timothy Wenas",
@@ -614,9 +604,9 @@
       "games_played": 18,
       "stint_minutes": 118.2,
       "stint_possessions": 228.8,
-      "orapm": -0.34,
-      "drapm": 1.24,
-      "rapm": 0.9
+      "orapm": -0.33,
+      "drapm": 1.2,
+      "rapm": 0.87
     },
     {
       "player_name": "Anto Febryanto Boyratan",
@@ -629,24 +619,24 @@
       "rapm": 0.81
     },
     {
+      "player_name": "Antonio Kurtis Hester",
+      "team_code": "RJM",
+      "games_played": 19,
+      "stint_minutes": 720.5,
+      "stint_possessions": 1406.7,
+      "orapm": -0.0,
+      "drapm": 0.71,
+      "rapm": 0.71
+    },
+    {
       "player_name": "Daniel William Tunasey Salamena",
       "team_code": "RSB",
       "games_played": 20,
       "stint_minutes": 295.2,
       "stint_possessions": 592.3,
       "orapm": 0.65,
-      "drapm": 0.09,
-      "rapm": 0.74
-    },
-    {
-      "player_name": "Antonio Kurtis Hester",
-      "team_code": "RJM",
-      "games_played": 19,
-      "stint_minutes": 720.5,
-      "stint_possessions": 1406.7,
-      "orapm": -0.01,
-      "drapm": 0.73,
-      "rapm": 0.72
+      "drapm": 0.03,
+      "rapm": 0.68
     },
     {
       "player_name": "Gregoryshon Derek Magee",
@@ -655,8 +645,8 @@
       "stint_minutes": 147.7,
       "stint_possessions": 296.1,
       "orapm": -0.34,
-      "drapm": 0.94,
-      "rapm": 0.6
+      "drapm": 0.97,
+      "rapm": 0.63
     },
     {
       "player_name": "Gregorio Claudie Wibowo",
@@ -665,8 +655,8 @@
       "stint_minutes": 258.9,
       "stint_possessions": 530.8,
       "orapm": -0.58,
-      "drapm": 1.17,
-      "rapm": 0.59
+      "drapm": 1.18,
+      "rapm": 0.6
     },
     {
       "player_name": "Radithyo Wibowo",
@@ -675,7 +665,17 @@
       "stint_minutes": 153.8,
       "stint_possessions": 302.9,
       "orapm": -0.88,
-      "drapm": 1.44,
+      "drapm": 1.46,
+      "rapm": 0.58
+    },
+    {
+      "player_name": "Radoslav Pekovic",
+      "team_code": "RSB",
+      "games_played": 10,
+      "stint_minutes": 296.9,
+      "stint_possessions": 578.1,
+      "orapm": -2.31,
+      "drapm": 2.87,
       "rapm": 0.56
     },
     {
@@ -684,9 +684,9 @@
       "games_played": 20,
       "stint_minutes": 702.1,
       "stint_possessions": 1394.7,
-      "orapm": 2.63,
-      "drapm": -2.08,
-      "rapm": 0.55
+      "orapm": 2.64,
+      "drapm": -2.11,
+      "rapm": 0.53
     },
     {
       "player_name": "Dino Butorac",
@@ -694,9 +694,9 @@
       "games_played": 3,
       "stint_minutes": 77.2,
       "stint_possessions": 159.0,
-      "orapm": -0.94,
-      "drapm": 1.47,
-      "rapm": 0.53
+      "orapm": -0.95,
+      "drapm": 1.46,
+      "rapm": 0.51
     },
     {
       "player_name": "Ater James Majok",
@@ -704,29 +704,9 @@
       "games_played": 15,
       "stint_minutes": 568.8,
       "stint_possessions": 1118.6,
-      "orapm": -0.19,
-      "drapm": 0.71,
-      "rapm": 0.52
-    },
-    {
-      "player_name": "Radoslav Pekovic",
-      "team_code": "RSB",
-      "games_played": 10,
-      "stint_minutes": 296.9,
-      "stint_possessions": 578.1,
-      "orapm": -2.32,
-      "drapm": 2.8,
-      "rapm": 0.48
-    },
-    {
-      "player_name": "Muhamad Hafizh",
-      "team_code": "RSB",
-      "games_played": 18,
-      "stint_minutes": 230.0,
-      "stint_possessions": 462.8,
-      "orapm": 0.96,
-      "drapm": -0.51,
-      "rapm": 0.45
+      "orapm": -0.17,
+      "drapm": 0.66,
+      "rapm": 0.49
     },
     {
       "player_name": "Rio Disi",
@@ -735,7 +715,17 @@
       "stint_minutes": 625.0,
       "stint_possessions": 1246.8,
       "orapm": -0.42,
-      "drapm": 0.86,
+      "drapm": 0.87,
+      "rapm": 0.45
+    },
+    {
+      "player_name": "Muhamad Hafizh",
+      "team_code": "RSB",
+      "games_played": 18,
+      "stint_minutes": 230.0,
+      "stint_possessions": 462.8,
+      "orapm": 0.96,
+      "drapm": -0.52,
       "rapm": 0.44
     },
     {
@@ -744,19 +734,9 @@
       "games_played": 28,
       "stint_minutes": 351.4,
       "stint_possessions": 691.2,
-      "orapm": -0.47,
-      "drapm": 0.9,
-      "rapm": 0.43
-    },
-    {
-      "player_name": "Kevin Kangu",
-      "team_code": "SWS",
-      "games_played": 20,
-      "stint_minutes": 684.2,
-      "stint_possessions": 1347.9,
-      "orapm": -1.82,
-      "drapm": 2.03,
-      "rapm": 0.21
+      "orapm": -0.46,
+      "drapm": 0.87,
+      "rapm": 0.41
     },
     {
       "player_name": "Andrew William Lensun",
@@ -769,6 +749,26 @@
       "rapm": 0.19
     },
     {
+      "player_name": "Kevin Kangu",
+      "team_code": "SWS",
+      "games_played": 20,
+      "stint_minutes": 684.2,
+      "stint_possessions": 1347.9,
+      "orapm": -1.81,
+      "drapm": 2.0,
+      "rapm": 0.19
+    },
+    {
+      "player_name": "Likemo Victor Deo Putra Conrad",
+      "team_code": "RJM",
+      "games_played": 7,
+      "stint_minutes": 37.0,
+      "stint_possessions": 71.7,
+      "orapm": -1.09,
+      "drapm": 1.19,
+      "rapm": 0.1
+    },
+    {
       "player_name": "Keefe Fitrano Yoshe",
       "team_code": "THB",
       "games_played": 7,
@@ -779,24 +779,14 @@
       "rapm": 0.09
     },
     {
-      "player_name": "Likemo Victor Deo Putra Conrad",
-      "team_code": "RJM",
-      "games_played": 7,
-      "stint_minutes": 37.0,
-      "stint_possessions": 71.7,
-      "orapm": -1.1,
-      "drapm": 1.19,
-      "rapm": 0.09
-    },
-    {
       "player_name": "Laurentius Steven Oei",
       "team_code": "DUB",
       "games_played": 4,
       "stint_minutes": 38.4,
       "stint_possessions": 79.9,
-      "orapm": -0.35,
+      "orapm": -0.36,
       "drapm": 0.41,
-      "rapm": 0.06
+      "rapm": 0.05
     },
     {
       "player_name": "Richard Kornelius",
@@ -805,8 +795,18 @@
       "stint_minutes": 83.6,
       "stint_possessions": 166.4,
       "orapm": -0.33,
-      "drapm": 0.37,
-      "rapm": 0.04
+      "drapm": 0.36,
+      "rapm": 0.03
+    },
+    {
+      "player_name": "Yesaya Alessandro Saudale",
+      "team_code": "THB",
+      "games_played": 18,
+      "stint_minutes": 545.2,
+      "stint_possessions": 1119.1,
+      "orapm": 1.85,
+      "drapm": -1.86,
+      "rapm": -0.01
     },
     {
       "player_name": "Arki Dikania Wisnu",
@@ -815,8 +815,8 @@
       "stint_minutes": 278.4,
       "stint_possessions": 563.4,
       "orapm": -1.3,
-      "drapm": 1.27,
-      "rapm": -0.03
+      "drapm": 1.23,
+      "rapm": -0.07
     },
     {
       "player_name": "Perrin Levon Buford",
@@ -824,9 +824,9 @@
       "games_played": 16,
       "stint_minutes": 585.9,
       "stint_possessions": 1086.5,
-      "orapm": 1.28,
-      "drapm": -1.36,
-      "rapm": -0.08
+      "orapm": 1.29,
+      "drapm": -1.38,
+      "rapm": -0.09
     },
     {
       "player_name": "Mas Kahono Alif Bintang",
@@ -835,8 +835,8 @@
       "stint_minutes": 72.6,
       "stint_possessions": 140.3,
       "orapm": -0.75,
-      "drapm": 0.64,
-      "rapm": -0.11
+      "drapm": 0.65,
+      "rapm": -0.1
     },
     {
       "player_name": "Julius Caesar Wongso",
@@ -844,9 +844,9 @@
       "games_played": 7,
       "stint_minutes": 37.3,
       "stint_possessions": 74.9,
-      "orapm": -0.22,
+      "orapm": -0.21,
       "drapm": 0.1,
-      "rapm": -0.12
+      "rapm": -0.11
     },
     {
       "player_name": "Althof Dwira Satrio",
@@ -854,9 +854,9 @@
       "games_played": 16,
       "stint_minutes": 254.1,
       "stint_possessions": 501.8,
-      "orapm": -1.09,
-      "drapm": 0.88,
-      "rapm": -0.21
+      "orapm": -1.08,
+      "drapm": 0.9,
+      "rapm": -0.18
     },
     {
       "player_name": "Karl Patrick Utiarahman",
@@ -865,8 +865,8 @@
       "stint_minutes": 22.4,
       "stint_possessions": 44.4,
       "orapm": -0.48,
-      "drapm": 0.27,
-      "rapm": -0.21
+      "drapm": 0.28,
+      "rapm": -0.2
     },
     {
       "player_name": "DANU SATRIA FAJAR APRILIANTO",
@@ -884,9 +884,9 @@
       "games_played": 20,
       "stint_minutes": 361.2,
       "stint_possessions": 735.8,
-      "orapm": -2.61,
-      "drapm": 2.35,
-      "rapm": -0.26
+      "orapm": -2.6,
+      "drapm": 2.32,
+      "rapm": -0.28
     },
     {
       "player_name": "A. A. Gede Agung Bagus Paramesvara",
@@ -894,9 +894,9 @@
       "games_played": 20,
       "stint_minutes": 159.8,
       "stint_possessions": 327.5,
-      "orapm": -1.41,
-      "drapm": 1.09,
-      "rapm": -0.32
+      "orapm": -1.44,
+      "drapm": 1.13,
+      "rapm": -0.31
     },
     {
       "player_name": "Henry Alexander Samuel Sualang",
@@ -905,8 +905,8 @@
       "stint_minutes": 267.4,
       "stint_possessions": 523.0,
       "orapm": -1.26,
-      "drapm": 0.93,
-      "rapm": -0.33
+      "drapm": 0.95,
+      "rapm": -0.31
     },
     {
       "player_name": "Gabriel Batistuta Risky",
@@ -914,19 +914,9 @@
       "games_played": 21,
       "stint_minutes": 285.8,
       "stint_possessions": 582.9,
-      "orapm": -3.49,
-      "drapm": 3.11,
-      "rapm": -0.38
-    },
-    {
-      "player_name": "David Liberty Nuban",
-      "team_code": "BHB",
-      "games_played": 28,
-      "stint_minutes": 650.3,
-      "stint_possessions": 1269.9,
-      "orapm": 1.67,
-      "drapm": -2.13,
-      "rapm": -0.46
+      "orapm": -3.59,
+      "drapm": 3.14,
+      "rapm": -0.45
     },
     {
       "player_name": "Gede Elgi Wimbardi",
@@ -934,19 +924,19 @@
       "games_played": 19,
       "stint_minutes": 324.1,
       "stint_possessions": 630.8,
-      "orapm": -2.07,
-      "drapm": 1.59,
-      "rapm": -0.48
+      "orapm": -2.06,
+      "drapm": 1.6,
+      "rapm": -0.46
     },
     {
-      "player_name": "Muhammad Rizal Falconi",
-      "team_code": "HTJ",
-      "games_played": 9,
-      "stint_minutes": 126.9,
-      "stint_possessions": 249.5,
-      "orapm": 0.07,
-      "drapm": -0.6,
-      "rapm": -0.53
+      "player_name": "David Liberty Nuban",
+      "team_code": "BHB",
+      "games_played": 28,
+      "stint_minutes": 650.3,
+      "stint_possessions": 1269.9,
+      "orapm": 1.68,
+      "drapm": -2.17,
+      "rapm": -0.49
     },
     {
       "player_name": "Oka Ananta Yogiswara",
@@ -959,14 +949,44 @@
       "rapm": -0.53
     },
     {
+      "player_name": "Muhammad Rizal Falconi",
+      "team_code": "HTJ",
+      "games_played": 9,
+      "stint_minutes": 126.9,
+      "stint_possessions": 249.5,
+      "orapm": 0.07,
+      "drapm": -0.61,
+      "rapm": -0.54
+    },
+    {
       "player_name": "Leonardo Effendy",
       "team_code": "RJM",
       "games_played": 10,
       "stint_minutes": 57.2,
       "stint_possessions": 111.4,
       "orapm": -1.26,
-      "drapm": 0.68,
+      "drapm": 0.7,
+      "rapm": -0.56
+    },
+    {
+      "player_name": "Joshua Marckus Cunningham",
+      "team_code": "THB",
+      "games_played": 14,
+      "stint_minutes": 513.2,
+      "stint_possessions": 1047.1,
+      "orapm": 0.71,
+      "drapm": -1.29,
       "rapm": -0.58
+    },
+    {
+      "player_name": "Christian Yudha",
+      "team_code": "PCF",
+      "games_played": 15,
+      "stint_minutes": 202.8,
+      "stint_possessions": 410.0,
+      "orapm": -1.87,
+      "drapm": 1.26,
+      "rapm": -0.61
     },
     {
       "player_name": "Serhii Pavlov",
@@ -975,17 +995,17 @@
       "stint_minutes": 697.4,
       "stint_possessions": 1373.8,
       "orapm": -1.67,
-      "drapm": 1.05,
-      "rapm": -0.62
+      "drapm": 1.02,
+      "rapm": -0.65
     },
     {
-      "player_name": "Christian Yudha",
-      "team_code": "PCF",
-      "games_played": 15,
-      "stint_minutes": 202.8,
-      "stint_possessions": 410.0,
-      "orapm": -1.88,
-      "drapm": 1.22,
+      "player_name": "Joao Vitor Franca Dos Santos",
+      "team_code": "THB",
+      "games_played": 13,
+      "stint_minutes": 477.5,
+      "stint_possessions": 974.3,
+      "orapm": 1.07,
+      "drapm": -1.73,
       "rapm": -0.66
     },
     {
@@ -995,8 +1015,8 @@
       "stint_minutes": 24.6,
       "stint_possessions": 49.8,
       "orapm": -1.37,
-      "drapm": 0.65,
-      "rapm": -0.72
+      "drapm": 0.64,
+      "rapm": -0.73
     },
     {
       "player_name": "Pandu Wiguna",
@@ -1009,23 +1029,13 @@
       "rapm": -0.75
     },
     {
-      "player_name": "Joao Vitor Franca Dos Santos",
-      "team_code": "THB",
-      "games_played": 13,
-      "stint_minutes": 477.5,
-      "stint_possessions": 974.3,
-      "orapm": 1.09,
-      "drapm": -1.85,
-      "rapm": -0.76
-    },
-    {
       "player_name": "Anthony James Peacock",
       "team_code": "PCF",
       "games_played": 5,
       "stint_minutes": 184.0,
       "stint_possessions": 387.3,
-      "orapm": -0.8,
-      "drapm": 0.03,
+      "orapm": -0.79,
+      "drapm": 0.02,
       "rapm": -0.77
     },
     {
@@ -1039,14 +1049,14 @@
       "rapm": -0.78
     },
     {
-      "player_name": "Joshua Marckus Cunningham",
-      "team_code": "THB",
-      "games_played": 14,
-      "stint_minutes": 513.2,
-      "stint_possessions": 1047.1,
-      "orapm": 0.63,
-      "drapm": -1.43,
-      "rapm": -0.8
+      "player_name": "Luis Jovan Golung",
+      "team_code": "HTJ",
+      "games_played": 6,
+      "stint_minutes": 51.4,
+      "stint_possessions": 101.3,
+      "orapm": -0.83,
+      "drapm": 0.0,
+      "rapm": -0.83
     },
     {
       "player_name": "Jason Prawira Djaja Atmaja",
@@ -1055,18 +1065,18 @@
       "stint_minutes": 267.3,
       "stint_possessions": 522.7,
       "orapm": -1.61,
-      "drapm": 0.8,
-      "rapm": -0.81
+      "drapm": 0.75,
+      "rapm": -0.86
     },
     {
-      "player_name": "Luis Jovan Golung",
+      "player_name": "Yogi Saputra Chan",
       "team_code": "HTJ",
-      "games_played": 6,
-      "stint_minutes": 51.4,
-      "stint_possessions": 101.3,
-      "orapm": -0.83,
-      "drapm": 0.01,
-      "rapm": -0.82
+      "games_played": 8,
+      "stint_minutes": 58.0,
+      "stint_possessions": 117.8,
+      "orapm": -0.28,
+      "drapm": -0.62,
+      "rapm": -0.9
     },
     {
       "player_name": "Danny Ray",
@@ -1075,28 +1085,8 @@
       "stint_minutes": 203.0,
       "stint_possessions": 404.6,
       "orapm": -0.77,
-      "drapm": -0.13,
-      "rapm": -0.9
-    },
-    {
-      "player_name": "Jabari Akins Quami Peter Narcis",
-      "team_code": "RSB",
-      "games_played": 10,
-      "stint_minutes": 329.9,
-      "stint_possessions": 671.8,
-      "orapm": 0.88,
-      "drapm": -1.79,
-      "rapm": -0.91
-    },
-    {
-      "player_name": "Yogi Saputra Chan",
-      "team_code": "HTJ",
-      "games_played": 8,
-      "stint_minutes": 58.0,
-      "stint_possessions": 117.8,
-      "orapm": -0.29,
-      "drapm": -0.66,
-      "rapm": -0.95
+      "drapm": -0.17,
+      "rapm": -0.94
     },
     {
       "player_name": "Andrian Danny Christianto",
@@ -1104,9 +1094,9 @@
       "games_played": 2,
       "stint_minutes": 18.8,
       "stint_possessions": 37.3,
-      "orapm": 0.17,
+      "orapm": 0.16,
       "drapm": -1.13,
-      "rapm": -0.96
+      "rapm": -0.97
     },
     {
       "player_name": "Jeffree David Withey",
@@ -1114,8 +1104,18 @@
       "games_played": 30,
       "stint_minutes": 944.7,
       "stint_possessions": 1783.7,
-      "orapm": 4.68,
-      "drapm": -5.65,
+      "orapm": 4.69,
+      "drapm": -5.66,
+      "rapm": -0.97
+    },
+    {
+      "player_name": "Juan Laurent Kokodiputra",
+      "team_code": "RSB",
+      "games_played": 19,
+      "stint_minutes": 262.4,
+      "stint_possessions": 517.3,
+      "orapm": -2.66,
+      "drapm": 1.69,
       "rapm": -0.97
     },
     {
@@ -1124,9 +1124,29 @@
       "games_played": 28,
       "stint_minutes": 980.0,
       "stint_possessions": 1910.8,
-      "orapm": 2.09,
-      "drapm": -3.07,
-      "rapm": -0.98
+      "orapm": 2.11,
+      "drapm": -3.1,
+      "rapm": -0.99
+    },
+    {
+      "player_name": "Abraham Damar Grahita",
+      "team_code": "SMP",
+      "games_played": 24,
+      "stint_minutes": 608.7,
+      "stint_possessions": 1218.2,
+      "orapm": 2.36,
+      "drapm": -3.36,
+      "rapm": -1.0
+    },
+    {
+      "player_name": "Jabari Akins Quami Peter Narcis",
+      "team_code": "RSB",
+      "games_played": 10,
+      "stint_minutes": 329.9,
+      "stint_possessions": 671.8,
+      "orapm": 0.89,
+      "drapm": -1.89,
+      "rapm": -1.0
     },
     {
       "player_name": "Muhammad Fhirdan Maulana Guntara",
@@ -1137,26 +1157,6 @@
       "orapm": 1.31,
       "drapm": -2.31,
       "rapm": -1.0
-    },
-    {
-      "player_name": "Abraham Damar Grahita",
-      "team_code": "SMP",
-      "games_played": 24,
-      "stint_minutes": 608.7,
-      "stint_possessions": 1218.2,
-      "orapm": 2.35,
-      "drapm": -3.37,
-      "rapm": -1.02
-    },
-    {
-      "player_name": "Juan Laurent Kokodiputra",
-      "team_code": "RSB",
-      "games_played": 19,
-      "stint_minutes": 262.4,
-      "stint_possessions": 517.3,
-      "orapm": -2.67,
-      "drapm": 1.65,
-      "rapm": -1.02
     },
     {
       "player_name": "Julian Alexandre Chalias",
@@ -1185,8 +1185,8 @@
       "stint_minutes": 49.6,
       "stint_possessions": 101.7,
       "orapm": -0.44,
-      "drapm": -0.61,
-      "rapm": -1.05
+      "drapm": -0.6,
+      "rapm": -1.04
     },
     {
       "player_name": "Raden Muhammad Raisha Ramadhan Ma'Mur",
@@ -1195,8 +1195,18 @@
       "stint_minutes": 29.6,
       "stint_possessions": 61.2,
       "orapm": 0.83,
-      "drapm": -1.88,
-      "rapm": -1.05
+      "drapm": -1.89,
+      "rapm": -1.06
+    },
+    {
+      "player_name": "Januar Kuntara",
+      "team_code": "HTJ",
+      "games_played": 13,
+      "stint_minutes": 155.2,
+      "stint_possessions": 314.6,
+      "orapm": -1.79,
+      "drapm": 0.7,
+      "rapm": -1.09
     },
     {
       "player_name": "Darren Vai Celosse",
@@ -1205,18 +1215,18 @@
       "stint_minutes": 123.8,
       "stint_possessions": 253.3,
       "orapm": -1.51,
-      "drapm": 0.42,
-      "rapm": -1.09
+      "drapm": 0.41,
+      "rapm": -1.1
     },
     {
-      "player_name": "Januar Kuntara",
-      "team_code": "HTJ",
-      "games_played": 13,
-      "stint_minutes": 155.2,
-      "stint_possessions": 314.6,
-      "orapm": -1.8,
-      "drapm": 0.66,
-      "rapm": -1.14
+      "player_name": "Leon Gilmore III",
+      "team_code": "SWS",
+      "games_played": 10,
+      "stint_minutes": 338.6,
+      "stint_possessions": 677.0,
+      "orapm": -1.21,
+      "drapm": 0.08,
+      "rapm": -1.13
     },
     {
       "player_name": "Almando Davin Nepa Bait",
@@ -1249,24 +1259,14 @@
       "rapm": -1.16
     },
     {
-      "player_name": "Leon Gilmore III",
-      "team_code": "SWS",
-      "games_played": 10,
-      "stint_minutes": 338.6,
-      "stint_possessions": 677.0,
-      "orapm": -1.21,
-      "drapm": 0.02,
-      "rapm": -1.19
-    },
-    {
       "player_name": "Agassi Yeshe Goantara",
       "team_code": "PJB",
       "games_played": 27,
       "stint_minutes": 660.3,
       "stint_possessions": 1244.9,
-      "orapm": -0.14,
-      "drapm": -1.07,
-      "rapm": -1.21
+      "orapm": -0.13,
+      "drapm": -1.06,
+      "rapm": -1.19
     },
     {
       "player_name": "Darryl Winata",
@@ -1304,9 +1304,29 @@
       "games_played": 20,
       "stint_minutes": 349.2,
       "stint_possessions": 719.2,
-      "orapm": -0.3,
-      "drapm": -1.12,
-      "rapm": -1.42
+      "orapm": -0.35,
+      "drapm": -1.08,
+      "rapm": -1.43
+    },
+    {
+      "player_name": "Chad Teron Brown",
+      "team_code": "SMP",
+      "games_played": 13,
+      "stint_minutes": 368.5,
+      "stint_possessions": 729.8,
+      "orapm": 1.21,
+      "drapm": -2.65,
+      "rapm": -1.44
+    },
+    {
+      "player_name": "Ponsianus Nyoman Indrawan",
+      "team_code": "KBS",
+      "games_played": 16,
+      "stint_minutes": 160.1,
+      "stint_possessions": 305.6,
+      "orapm": -0.98,
+      "drapm": -0.47,
+      "rapm": -1.45
     },
     {
       "player_name": "Yehezkiel Mahesvara Rahadiyanto",
@@ -1315,38 +1335,8 @@
       "stint_minutes": 91.3,
       "stint_possessions": 179.1,
       "orapm": -0.1,
-      "drapm": -1.33,
-      "rapm": -1.43
-    },
-    {
-      "player_name": "Ponsianus Nyoman Indrawan",
-      "team_code": "KBS",
-      "games_played": 16,
-      "stint_minutes": 160.1,
-      "stint_possessions": 305.6,
-      "orapm": -0.99,
-      "drapm": -0.46,
+      "drapm": -1.35,
       "rapm": -1.45
-    },
-    {
-      "player_name": "Chad Teron Brown",
-      "team_code": "SMP",
-      "games_played": 13,
-      "stint_minutes": 368.5,
-      "stint_possessions": 729.8,
-      "orapm": 1.2,
-      "drapm": -2.68,
-      "rapm": -1.48
-    },
-    {
-      "player_name": "Imanuel Mailensun",
-      "team_code": "SWS",
-      "games_played": 20,
-      "stint_minutes": 158.4,
-      "stint_possessions": 311.7,
-      "orapm": -2.86,
-      "drapm": 1.38,
-      "rapm": -1.48
     },
     {
       "player_name": "Putu J. Satria Pande",
@@ -1355,28 +1345,18 @@
       "stint_minutes": 154.2,
       "stint_possessions": 289.4,
       "orapm": -0.22,
-      "drapm": -1.26,
+      "drapm": -1.25,
+      "rapm": -1.47
+    },
+    {
+      "player_name": "Imanuel Mailensun",
+      "team_code": "SWS",
+      "games_played": 20,
+      "stint_minutes": 158.4,
+      "stint_possessions": 311.7,
+      "orapm": -2.85,
+      "drapm": 1.37,
       "rapm": -1.48
-    },
-    {
-      "player_name": "Hardianus Hardianus",
-      "team_code": "DUB",
-      "games_played": 26,
-      "stint_minutes": 426.3,
-      "stint_possessions": 842.9,
-      "orapm": -0.72,
-      "drapm": -0.77,
-      "rapm": -1.49
-    },
-    {
-      "player_name": "Yeremia Yeremia",
-      "team_code": "RJM",
-      "games_played": 15,
-      "stint_minutes": 123.0,
-      "stint_possessions": 244.9,
-      "orapm": -2.04,
-      "drapm": 0.55,
-      "rapm": -1.49
     },
     {
       "player_name": "Aven Ryan Pratama",
@@ -1385,8 +1365,18 @@
       "stint_minutes": 117.0,
       "stint_possessions": 226.6,
       "orapm": -3.71,
-      "drapm": 2.2,
-      "rapm": -1.51
+      "drapm": 2.19,
+      "rapm": -1.52
+    },
+    {
+      "player_name": "Hardianus Hardianus",
+      "team_code": "DUB",
+      "games_played": 26,
+      "stint_minutes": 426.3,
+      "stint_possessions": 842.9,
+      "orapm": -0.72,
+      "drapm": -0.8,
+      "rapm": -1.52
     },
     {
       "player_name": "Kennie Elbert Kristanto",
@@ -1394,8 +1384,8 @@
       "games_played": 3,
       "stint_minutes": 36.0,
       "stint_possessions": 72.8,
-      "orapm": -0.31,
-      "drapm": -1.21,
+      "orapm": -0.32,
+      "drapm": -1.2,
       "rapm": -1.52
     },
     {
@@ -1409,14 +1399,14 @@
       "rapm": -1.52
     },
     {
-      "player_name": "Fernando Fransco Manansang",
-      "team_code": "SMP",
-      "games_played": 11,
-      "stint_minutes": 45.7,
-      "stint_possessions": 91.5,
-      "orapm": 0.27,
-      "drapm": -1.83,
-      "rapm": -1.56
+      "player_name": "Yeremia Yeremia",
+      "team_code": "RJM",
+      "games_played": 15,
+      "stint_minutes": 123.0,
+      "stint_possessions": 244.9,
+      "orapm": -2.03,
+      "drapm": 0.49,
+      "rapm": -1.54
     },
     {
       "player_name": "Calvin Chrissler",
@@ -1424,9 +1414,19 @@
       "games_played": 10,
       "stint_minutes": 39.1,
       "stint_possessions": 75.4,
-      "orapm": -1.02,
-      "drapm": -0.55,
-      "rapm": -1.57
+      "orapm": -1.01,
+      "drapm": -0.54,
+      "rapm": -1.55
+    },
+    {
+      "player_name": "Fernando Fransco Manansang",
+      "team_code": "SMP",
+      "games_played": 11,
+      "stint_minutes": 45.7,
+      "stint_possessions": 91.5,
+      "orapm": 0.27,
+      "drapm": -1.82,
+      "rapm": -1.55
     },
     {
       "player_name": "Darryl Sebastian",
@@ -1435,8 +1435,8 @@
       "stint_minutes": 74.1,
       "stint_possessions": 144.9,
       "orapm": -0.87,
-      "drapm": -0.73,
-      "rapm": -1.6
+      "drapm": -0.74,
+      "rapm": -1.61
     },
     {
       "player_name": "Rendy Wijaya",
@@ -1445,27 +1445,17 @@
       "stint_minutes": 143.3,
       "stint_possessions": 284.7,
       "orapm": -2.58,
-      "drapm": 0.98,
-      "rapm": -1.6
+      "drapm": 0.96,
+      "rapm": -1.62
     },
     {
-      "player_name": "Sahid Muhamad Abdul Kasim",
-      "team_code": "HTJ",
-      "games_played": 16,
-      "stint_minutes": 153.7,
-      "stint_possessions": 304.4,
-      "orapm": 1.22,
-      "drapm": -2.85,
-      "rapm": -1.63
-    },
-    {
-      "player_name": "Jarvis Terrell Summers",
-      "team_code": "HTJ",
-      "games_played": 5,
-      "stint_minutes": 170.3,
-      "stint_possessions": 342.0,
-      "orapm": -0.08,
-      "drapm": -1.56,
+      "player_name": "Rheza Saputra Butarbutar",
+      "team_code": "SMP",
+      "games_played": 14,
+      "stint_minutes": 50.6,
+      "stint_possessions": 102.1,
+      "orapm": -1.34,
+      "drapm": -0.3,
       "rapm": -1.64
     },
     {
@@ -1479,13 +1469,23 @@
       "rapm": -1.65
     },
     {
-      "player_name": "Rheza Saputra Butarbutar",
-      "team_code": "SMP",
-      "games_played": 14,
-      "stint_minutes": 50.6,
-      "stint_possessions": 102.1,
-      "orapm": -1.34,
-      "drapm": -0.31,
+      "player_name": "Jarvis Terrell Summers",
+      "team_code": "HTJ",
+      "games_played": 5,
+      "stint_minutes": 170.3,
+      "stint_possessions": 342.0,
+      "orapm": -0.08,
+      "drapm": -1.57,
+      "rapm": -1.65
+    },
+    {
+      "player_name": "Sahid Muhamad Abdul Kasim",
+      "team_code": "HTJ",
+      "games_played": 16,
+      "stint_minutes": 153.7,
+      "stint_possessions": 304.4,
+      "orapm": 1.21,
+      "drapm": -2.86,
       "rapm": -1.65
     },
     {
@@ -1494,9 +1494,19 @@
       "games_played": 18,
       "stint_minutes": 301.8,
       "stint_possessions": 587.6,
-      "orapm": 0.09,
-      "drapm": -1.75,
-      "rapm": -1.66
+      "orapm": 0.08,
+      "drapm": -1.78,
+      "rapm": -1.7
+    },
+    {
+      "player_name": "Amorie Anthony Archibald",
+      "team_code": "PJB",
+      "games_played": 14,
+      "stint_minutes": 401.6,
+      "stint_possessions": 773.5,
+      "orapm": 3.15,
+      "drapm": -4.87,
+      "rapm": -1.72
     },
     {
       "player_name": "Hans Abraham",
@@ -1504,8 +1514,8 @@
       "games_played": 20,
       "stint_minutes": 132.9,
       "stint_possessions": 262.0,
-      "orapm": 0.29,
-      "drapm": -2.01,
+      "orapm": 0.3,
+      "drapm": -2.02,
       "rapm": -1.72
     },
     {
@@ -1519,24 +1529,14 @@
       "rapm": -1.73
     },
     {
-      "player_name": "Amorie Anthony Archibald",
-      "team_code": "PJB",
-      "games_played": 14,
-      "stint_minutes": 401.6,
-      "stint_possessions": 773.5,
-      "orapm": 3.14,
-      "drapm": -4.88,
-      "rapm": -1.74
-    },
-    {
       "player_name": "Yosua Otto Sunarko Judaprajitna",
       "team_code": "THB",
       "games_played": 13,
       "stint_minutes": 66.5,
       "stint_possessions": 135.4,
-      "orapm": -2.65,
+      "orapm": -2.64,
       "drapm": 0.85,
-      "rapm": -1.8
+      "rapm": -1.79
     },
     {
       "player_name": "Rashad Deandre Vaughn",
@@ -1544,9 +1544,9 @@
       "games_played": 8,
       "stint_minutes": 280.1,
       "stint_possessions": 542.1,
-      "orapm": -1.28,
-      "drapm": -0.6,
-      "rapm": -1.88
+      "orapm": -1.27,
+      "drapm": -0.58,
+      "rapm": -1.85
     },
     {
       "player_name": "Mckenzie Zachary Moore",
@@ -1564,9 +1564,9 @@
       "games_played": 20,
       "stint_minutes": 338.3,
       "stint_possessions": 662.6,
-      "orapm": -4.09,
-      "drapm": 2.15,
-      "rapm": -1.94
+      "orapm": -4.08,
+      "drapm": 2.1,
+      "rapm": -1.98
     },
     {
       "player_name": "Syadzili Aufa Rizal",
@@ -1574,9 +1574,19 @@
       "games_played": 11,
       "stint_minutes": 46.1,
       "stint_possessions": 93.2,
-      "orapm": -1.35,
+      "orapm": -1.36,
       "drapm": -0.67,
-      "rapm": -2.02
+      "rapm": -2.03
+    },
+    {
+      "player_name": "Jalen Leonard Jones",
+      "team_code": "SMP",
+      "games_played": 24,
+      "stint_minutes": 732.7,
+      "stint_possessions": 1464.8,
+      "orapm": 3.59,
+      "drapm": -5.69,
+      "rapm": -2.1
     },
     {
       "player_name": "James Muwardi",
@@ -1595,8 +1605,8 @@
       "stint_minutes": 246.8,
       "stint_possessions": 489.4,
       "orapm": -3.1,
-      "drapm": 0.98,
-      "rapm": -2.12
+      "drapm": 0.96,
+      "rapm": -2.14
     },
     {
       "player_name": "Bryan Fernando Korisano",
@@ -1605,28 +1615,8 @@
       "stint_minutes": 151.2,
       "stint_possessions": 304.2,
       "orapm": -1.56,
-      "drapm": -0.57,
-      "rapm": -2.13
-    },
-    {
-      "player_name": "Jalen Leonard Jones",
-      "team_code": "SMP",
-      "games_played": 24,
-      "stint_minutes": 732.7,
-      "stint_possessions": 1464.8,
-      "orapm": 3.58,
-      "drapm": -5.71,
-      "rapm": -2.13
-    },
-    {
-      "player_name": "Yesaya A. Saudale",
-      "team_code": "THB",
-      "games_played": 6,
-      "stint_minutes": 168.2,
-      "stint_possessions": 354.8,
-      "orapm": -1.11,
-      "drapm": -1.05,
-      "rapm": -2.16
+      "drapm": -0.62,
+      "rapm": -2.18
     },
     {
       "player_name": "Habib Tito Aji",
@@ -1654,9 +1644,9 @@
       "games_played": 25,
       "stint_minutes": 434.9,
       "stint_possessions": 875.3,
-      "orapm": -0.32,
-      "drapm": -2.17,
-      "rapm": -2.49
+      "orapm": -0.31,
+      "drapm": -2.22,
+      "rapm": -2.53
     },
     {
       "player_name": "Arthur Vadel Krisma Putra",
@@ -1665,8 +1655,8 @@
       "stint_minutes": 59.7,
       "stint_possessions": 119.8,
       "orapm": -2.23,
-      "drapm": -0.3,
-      "rapm": -2.53
+      "drapm": -0.32,
+      "rapm": -2.55
     },
     {
       "player_name": "Mochammad Nabizar Atilla Taqwa",
@@ -1675,8 +1665,8 @@
       "stint_minutes": 143.0,
       "stint_possessions": 279.7,
       "orapm": -3.08,
-      "drapm": 0.52,
-      "rapm": -2.56
+      "drapm": 0.51,
+      "rapm": -2.57
     },
     {
       "player_name": "Nuke Tri Saputra",
@@ -1684,19 +1674,9 @@
       "games_played": 15,
       "stint_minutes": 186.4,
       "stint_possessions": 360.5,
-      "orapm": -1.86,
+      "orapm": -1.85,
       "drapm": -0.77,
-      "rapm": -2.63
-    },
-    {
-      "player_name": "Reggie William Mononimbar",
-      "team_code": "RSB",
-      "games_played": 20,
-      "stint_minutes": 463.2,
-      "stint_possessions": 922.7,
-      "orapm": -1.79,
-      "drapm": -0.95,
-      "rapm": -2.74
+      "rapm": -2.62
     },
     {
       "player_name": "Vander Lee Blue II",
@@ -1704,9 +1684,19 @@
       "games_played": 13,
       "stint_minutes": 449.2,
       "stint_possessions": 893.4,
-      "orapm": -1.16,
-      "drapm": -1.61,
-      "rapm": -2.77
+      "orapm": -1.14,
+      "drapm": -1.57,
+      "rapm": -2.71
+    },
+    {
+      "player_name": "Reggie William Mononimbar",
+      "team_code": "RSB",
+      "games_played": 20,
+      "stint_minutes": 463.2,
+      "stint_possessions": 922.7,
+      "orapm": -1.77,
+      "drapm": -0.97,
+      "rapm": -2.74
     },
     {
       "player_name": "David Ebenezer Frans",
@@ -1714,9 +1704,9 @@
       "games_played": 15,
       "stint_minutes": 86.6,
       "stint_possessions": 167.2,
-      "orapm": -2.03,
+      "orapm": -2.02,
       "drapm": -0.77,
-      "rapm": -2.8
+      "rapm": -2.79
     },
     {
       "player_name": "Fatur Dzikri Shihab",
@@ -1725,28 +1715,8 @@
       "stint_minutes": 59.2,
       "stint_possessions": 120.1,
       "orapm": -3.79,
-      "drapm": 0.98,
-      "rapm": -2.81
-    },
-    {
-      "player_name": "Alexandro Manuel",
-      "team_code": "RJM",
-      "games_played": 13,
-      "stint_minutes": 111.0,
-      "stint_possessions": 219.4,
-      "orapm": -1.18,
-      "drapm": -1.67,
-      "rapm": -2.85
-    },
-    {
-      "player_name": "Mohammed Aymane Garudi Arip",
-      "team_code": "THB",
-      "games_played": 19,
-      "stint_minutes": 175.0,
-      "stint_possessions": 357.8,
-      "orapm": -2.32,
-      "drapm": -0.56,
-      "rapm": -2.88
+      "drapm": 0.99,
+      "rapm": -2.8
     },
     {
       "player_name": "Justin Jaya Wiyanto",
@@ -1754,9 +1724,29 @@
       "games_played": 22,
       "stint_minutes": 240.0,
       "stint_possessions": 487.5,
-      "orapm": -1.7,
+      "orapm": -1.63,
       "drapm": -1.2,
-      "rapm": -2.9
+      "rapm": -2.83
+    },
+    {
+      "player_name": "Mohammed Aymane Garudi Arip",
+      "team_code": "THB",
+      "games_played": 19,
+      "stint_minutes": 175.0,
+      "stint_possessions": 357.8,
+      "orapm": -2.27,
+      "drapm": -0.56,
+      "rapm": -2.83
+    },
+    {
+      "player_name": "Alexandro Manuel",
+      "team_code": "RJM",
+      "games_played": 13,
+      "stint_minutes": 111.0,
+      "stint_possessions": 219.4,
+      "orapm": -1.17,
+      "drapm": -1.69,
+      "rapm": -2.86
     },
     {
       "player_name": "Henry Cornelis Lakay",
@@ -1765,18 +1755,8 @@
       "stint_minutes": 351.3,
       "stint_possessions": 694.7,
       "orapm": -1.9,
-      "drapm": -1.03,
-      "rapm": -2.93
-    },
-    {
-      "player_name": "Winston Swenjaya",
-      "team_code": "THB",
-      "games_played": 22,
-      "stint_minutes": 213.1,
-      "stint_possessions": 433.0,
-      "orapm": -2.98,
-      "drapm": 0.02,
-      "rapm": -2.96
+      "drapm": -1.04,
+      "rapm": -2.94
     },
     {
       "player_name": "Deon Marshall Thompson",
@@ -1785,8 +1765,18 @@
       "stint_minutes": 271.7,
       "stint_possessions": 525.1,
       "orapm": -0.89,
-      "drapm": -2.09,
-      "rapm": -2.98
+      "drapm": -2.06,
+      "rapm": -2.95
+    },
+    {
+      "player_name": "Winston Swenjaya",
+      "team_code": "THB",
+      "games_played": 22,
+      "stint_minutes": 213.1,
+      "stint_possessions": 433.0,
+      "orapm": -2.91,
+      "drapm": -0.05,
+      "rapm": -2.96
     },
     {
       "player_name": "Rakeem Maleek Christmas",
@@ -1794,9 +1784,9 @@
       "games_played": 19,
       "stint_minutes": 628.8,
       "stint_possessions": 1243.1,
-      "orapm": -0.83,
-      "drapm": -2.27,
-      "rapm": -3.1
+      "orapm": -0.82,
+      "drapm": -2.26,
+      "rapm": -3.08
     },
     {
       "player_name": "Widyanta Putra Teja",
@@ -1804,9 +1794,9 @@
       "games_played": 21,
       "stint_minutes": 294.1,
       "stint_possessions": 589.4,
-      "orapm": -1.62,
-      "drapm": -1.52,
-      "rapm": -3.14
+      "orapm": -1.61,
+      "drapm": -1.51,
+      "rapm": -3.12
     },
     {
       "player_name": "Surliyadin Surliyadin",
@@ -1815,8 +1805,8 @@
       "stint_minutes": 300.6,
       "stint_possessions": 594.4,
       "orapm": -3.39,
-      "drapm": -0.25,
-      "rapm": -3.64
+      "drapm": -0.2,
+      "rapm": -3.59
     },
     {
       "player_name": "M Sandy Ibrahim Aziz",
@@ -1824,9 +1814,9 @@
       "games_played": 23,
       "stint_minutes": 325.1,
       "stint_possessions": 651.8,
-      "orapm": -2.07,
-      "drapm": -1.85,
-      "rapm": -3.92
+      "orapm": -2.06,
+      "drapm": -1.84,
+      "rapm": -3.9
     },
     {
       "player_name": "Victory Jacob Emilio Lobbu",
@@ -1834,9 +1824,9 @@
       "games_played": 17,
       "stint_minutes": 112.9,
       "stint_possessions": 218.8,
-      "orapm": -2.94,
-      "drapm": -0.98,
-      "rapm": -3.92
+      "orapm": -2.95,
+      "drapm": -0.99,
+      "rapm": -3.94
     },
     {
       "player_name": "Muhammed Aofar Hedyan",
@@ -1844,9 +1834,9 @@
       "games_played": 19,
       "stint_minutes": 353.5,
       "stint_possessions": 702.1,
-      "orapm": -0.88,
-      "drapm": -3.25,
-      "rapm": -4.13
+      "orapm": -0.87,
+      "drapm": -3.23,
+      "rapm": -4.1
     },
     {
       "player_name": "Nicholas Julian Hornsby",
@@ -1854,9 +1844,9 @@
       "games_played": 19,
       "stint_minutes": 686.9,
       "stint_possessions": 1365.9,
-      "orapm": -1.47,
-      "drapm": -2.74,
-      "rapm": -4.21
+      "orapm": -1.46,
+      "drapm": -2.71,
+      "rapm": -4.17
     },
     {
       "player_name": "Teemo Teemo",
@@ -1864,9 +1854,9 @@
       "games_played": 20,
       "stint_minutes": 530.4,
       "stint_possessions": 1043.8,
-      "orapm": -4.47,
-      "drapm": 0.25,
-      "rapm": -4.22
+      "orapm": -4.46,
+      "drapm": 0.21,
+      "rapm": -4.25
     },
     {
       "player_name": "Hendrick Xavi Yonga",
@@ -1874,9 +1864,9 @@
       "games_played": 26,
       "stint_minutes": 410.7,
       "stint_possessions": 782.5,
-      "orapm": -0.32,
-      "drapm": -3.91,
-      "rapm": -4.23
+      "orapm": -0.33,
+      "drapm": -3.93,
+      "rapm": -4.26
     },
     {
       "player_name": "Dame Diagne",
@@ -1885,8 +1875,8 @@
       "stint_minutes": 289.3,
       "stint_possessions": 578.8,
       "orapm": -2.64,
-      "drapm": -2.51,
-      "rapm": -5.15
+      "drapm": -2.52,
+      "rapm": -5.16
     },
     {
       "player_name": "Darious Lee Moten",
@@ -1894,9 +1884,9 @@
       "games_played": 30,
       "stint_minutes": 900.1,
       "stint_possessions": 1698.1,
-      "orapm": 2.37,
-      "drapm": -8.46,
-      "rapm": -6.09
+      "orapm": 2.38,
+      "drapm": -8.45,
+      "rapm": -6.07
     }
   ]
 }

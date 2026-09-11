@@ -2,7 +2,7 @@
   "season_year": 2026,
   "method_version": "bpm-2.0-ibl-season-v2",
   "total_games_processed": 132,
-  "total_qualified_players": 179,
+  "total_qualified_players": 178,
   "quality": {
     "formula_version": "bpm-2.0-ibl-season-v2",
     "season_games_denominator": 32,
@@ -71,8 +71,8 @@
         "defensive_rating": 108.9067
       },
       "THB": {
-        "bpm": -13.0439,
-        "obpm": -6.7487,
+        "bpm": -13.0266,
+        "obpm": -6.7394,
         "offensive_rating": 99.9578,
         "defensive_rating": 104.4028
       }
@@ -104,8 +104,8 @@
       "raw_obpm": 8.69,
       "raw_dbpm": 6.1,
       "rapm": -0.97,
-      "orapm": 4.68,
-      "drapm": -5.65,
+      "orapm": 4.69,
+      "drapm": -5.66,
       "stint_minutes": 944.7
     },
     {
@@ -126,9 +126,9 @@
       "raw_bpm": 21.47,
       "raw_obpm": 15.06,
       "raw_dbpm": 6.4,
-      "rapm": 4.06,
-      "orapm": 5.06,
-      "drapm": -1.0,
+      "rapm": 4.04,
+      "orapm": 5.07,
+      "drapm": -1.03,
       "stint_minutes": 939.5
     },
     {
@@ -172,9 +172,9 @@
       "raw_bpm": 10.47,
       "raw_obpm": 6.93,
       "raw_dbpm": 3.54,
-      "rapm": -6.09,
-      "orapm": 2.37,
-      "drapm": -8.46,
+      "rapm": -6.07,
+      "orapm": 2.38,
+      "drapm": -8.45,
       "stint_minutes": 900.1
     },
     {
@@ -195,9 +195,9 @@
       "raw_bpm": 17.3,
       "raw_obpm": 10.8,
       "raw_dbpm": 6.5,
-      "rapm": -0.08,
-      "orapm": 1.28,
-      "drapm": -1.36,
+      "rapm": -0.09,
+      "orapm": 1.29,
+      "drapm": -1.38,
       "stint_minutes": 585.9
     },
     {
@@ -218,9 +218,9 @@
       "raw_bpm": 20.53,
       "raw_obpm": 11.6,
       "raw_dbpm": 8.94,
-      "rapm": 6.09,
-      "orapm": 6.59,
-      "drapm": -0.5,
+      "rapm": 6.06,
+      "orapm": 6.6,
+      "drapm": -0.54,
       "stint_minutes": 830.0
     },
     {
@@ -241,9 +241,9 @@
       "raw_bpm": 13.11,
       "raw_obpm": 7.74,
       "raw_dbpm": 5.37,
-      "rapm": -0.98,
-      "orapm": 2.09,
-      "drapm": -3.07,
+      "rapm": -0.99,
+      "orapm": 2.11,
+      "drapm": -3.1,
       "stint_minutes": 980.0
     },
     {
@@ -264,9 +264,9 @@
       "raw_bpm": 13.99,
       "raw_obpm": 9.79,
       "raw_dbpm": 4.21,
-      "rapm": -2.13,
-      "orapm": 3.58,
-      "drapm": -5.71,
+      "rapm": -2.1,
+      "orapm": 3.59,
+      "drapm": -5.69,
       "stint_minutes": 732.7
     },
     {
@@ -287,8 +287,8 @@
       "raw_bpm": 9.77,
       "raw_obpm": 5.72,
       "raw_dbpm": 4.04,
-      "rapm": 3.57,
-      "orapm": 3.09,
+      "rapm": 3.58,
+      "orapm": 3.1,
       "drapm": 0.48,
       "stint_minutes": 662.3
     },
@@ -310,9 +310,9 @@
       "raw_bpm": 15.65,
       "raw_obpm": 10.34,
       "raw_dbpm": 5.31,
-      "rapm": -1.74,
-      "orapm": 3.14,
-      "drapm": -4.88,
+      "rapm": -1.72,
+      "orapm": 3.15,
+      "drapm": -4.87,
       "stint_minutes": 401.6
     },
     {
@@ -333,9 +333,9 @@
       "raw_bpm": 5.28,
       "raw_obpm": 3.41,
       "raw_dbpm": 1.86,
-      "rapm": -1.21,
-      "orapm": -0.14,
-      "drapm": -1.07,
+      "rapm": -1.19,
+      "orapm": -0.13,
+      "drapm": -1.06,
       "stint_minutes": 660.3
     },
     {
@@ -356,9 +356,9 @@
       "raw_bpm": 17.55,
       "raw_obpm": 11.41,
       "raw_dbpm": 6.14,
-      "rapm": -4.21,
-      "orapm": -1.47,
-      "drapm": -2.74,
+      "rapm": -4.17,
+      "orapm": -1.46,
+      "drapm": -2.71,
       "stint_minutes": 686.9
     },
     {
@@ -379,9 +379,9 @@
       "raw_bpm": 9.74,
       "raw_obpm": 5.66,
       "raw_dbpm": 4.08,
-      "rapm": 2.09,
-      "orapm": 2.5,
-      "drapm": -0.41,
+      "rapm": 2.12,
+      "orapm": 2.51,
+      "drapm": -0.39,
       "stint_minutes": 643.5
     },
     {
@@ -402,9 +402,9 @@
       "raw_bpm": 15.21,
       "raw_obpm": 11.88,
       "raw_dbpm": 3.33,
-      "rapm": 5.97,
-      "orapm": 7.63,
-      "drapm": -1.66,
+      "rapm": 5.93,
+      "orapm": 7.62,
+      "drapm": -1.69,
       "stint_minutes": 674.1
     },
     {
@@ -425,9 +425,9 @@
       "raw_bpm": 18.36,
       "raw_obpm": 11.8,
       "raw_dbpm": 6.57,
-      "rapm": 0.55,
-      "orapm": 2.63,
-      "drapm": -2.08,
+      "rapm": 0.53,
+      "orapm": 2.64,
+      "drapm": -2.11,
       "stint_minutes": 702.1
     },
     {
@@ -448,9 +448,9 @@
       "raw_bpm": 17.48,
       "raw_obpm": 11.32,
       "raw_dbpm": 6.17,
-      "rapm": 5.8,
-      "orapm": 3.26,
-      "drapm": 2.54,
+      "rapm": 5.79,
+      "orapm": 3.27,
+      "drapm": 2.52,
       "stint_minutes": 316.0
     },
     {
@@ -471,9 +471,9 @@
       "raw_bpm": 17.93,
       "raw_obpm": 11.34,
       "raw_dbpm": 6.59,
-      "rapm": 0.99,
-      "orapm": 3.44,
-      "drapm": -2.45,
+      "rapm": 1.03,
+      "orapm": 3.45,
+      "drapm": -2.42,
       "stint_minutes": 314.3
     },
     {
@@ -494,9 +494,9 @@
       "raw_bpm": 7.95,
       "raw_obpm": 2.44,
       "raw_dbpm": 5.51,
-      "rapm": -4.23,
-      "orapm": -0.32,
-      "drapm": -3.91,
+      "rapm": -4.26,
+      "orapm": -0.33,
+      "drapm": -3.93,
       "stint_minutes": 410.7
     },
     {
@@ -517,9 +517,9 @@
       "raw_bpm": 14.73,
       "raw_obpm": 11.74,
       "raw_dbpm": 2.99,
-      "rapm": 1.82,
+      "rapm": 1.83,
       "orapm": 1.46,
-      "drapm": 0.36,
+      "drapm": 0.37,
       "stint_minutes": 503.9
     },
     {
@@ -540,9 +540,9 @@
       "raw_bpm": 12.34,
       "raw_obpm": 9.3,
       "raw_dbpm": 3.04,
-      "rapm": -1.48,
-      "orapm": 1.2,
-      "drapm": -2.68,
+      "rapm": -1.44,
+      "orapm": 1.21,
+      "drapm": -2.65,
       "stint_minutes": 368.5
     },
     {
@@ -563,9 +563,9 @@
       "raw_bpm": 17.89,
       "raw_obpm": 13.38,
       "raw_dbpm": 4.51,
-      "rapm": 3.12,
+      "rapm": 3.13,
       "orapm": 3.78,
-      "drapm": -0.66,
+      "drapm": -0.65,
       "stint_minutes": 582.7
     },
     {
@@ -586,9 +586,9 @@
       "raw_bpm": 5.82,
       "raw_obpm": 2.28,
       "raw_dbpm": 3.55,
-      "rapm": -1.02,
-      "orapm": 2.35,
-      "drapm": -3.37,
+      "rapm": -1.0,
+      "orapm": 2.36,
+      "drapm": -3.36,
       "stint_minutes": 608.7
     },
     {
@@ -609,9 +609,9 @@
       "raw_bpm": 15.57,
       "raw_obpm": 12.24,
       "raw_dbpm": 3.33,
-      "rapm": 4.02,
-      "orapm": 3.61,
-      "drapm": 0.41,
+      "rapm": 3.99,
+      "orapm": 3.62,
+      "drapm": 0.37,
       "stint_minutes": 699.2
     },
     {
@@ -632,9 +632,9 @@
       "raw_bpm": 4.13,
       "raw_obpm": 1.06,
       "raw_dbpm": 3.06,
-      "rapm": 2.45,
-      "orapm": -1.38,
-      "drapm": 3.83,
+      "rapm": 2.48,
+      "orapm": -1.37,
+      "drapm": 3.85,
       "stint_minutes": 395.7
     },
     {
@@ -655,9 +655,9 @@
       "raw_bpm": 11.4,
       "raw_obpm": 8.05,
       "raw_dbpm": 3.35,
-      "rapm": 0.91,
+      "rapm": 0.89,
       "orapm": 0.88,
-      "drapm": 0.03,
+      "drapm": 0.01,
       "stint_minutes": 269.7
     },
     {
@@ -701,9 +701,9 @@
       "raw_bpm": 11.6,
       "raw_obpm": 7.9,
       "raw_dbpm": 3.7,
-      "rapm": -3.1,
-      "orapm": -0.83,
-      "drapm": -2.27,
+      "rapm": -3.08,
+      "orapm": -0.82,
+      "drapm": -2.26,
       "stint_minutes": 628.8
     },
     {
@@ -724,9 +724,9 @@
       "raw_bpm": 5.11,
       "raw_obpm": 1.87,
       "raw_dbpm": 3.24,
-      "rapm": 2.7,
+      "rapm": 2.71,
       "orapm": 1.88,
-      "drapm": 0.82,
+      "drapm": 0.83,
       "stint_minutes": 735.6
     },
     {
@@ -747,8 +747,8 @@
       "raw_bpm": 17.81,
       "raw_obpm": 11.65,
       "raw_dbpm": 6.16,
-      "rapm": 3.97,
-      "orapm": 3.34,
+      "rapm": 3.95,
+      "orapm": 3.32,
       "drapm": 0.63,
       "stint_minutes": 256.5
     },
@@ -770,9 +770,9 @@
       "raw_bpm": 8.37,
       "raw_obpm": 2.36,
       "raw_dbpm": 6.01,
-      "rapm": -5.15,
+      "rapm": -5.16,
       "orapm": -2.64,
-      "drapm": -2.51,
+      "drapm": -2.52,
       "stint_minutes": 289.3
     },
     {
@@ -793,9 +793,9 @@
       "raw_bpm": 6.86,
       "raw_obpm": 2.39,
       "raw_dbpm": 4.46,
-      "rapm": -3.92,
-      "orapm": -2.07,
-      "drapm": -1.85,
+      "rapm": -3.9,
+      "orapm": -2.06,
+      "drapm": -1.84,
       "stint_minutes": 325.1
     },
     {
@@ -816,9 +816,9 @@
       "raw_bpm": 7.73,
       "raw_obpm": 4.11,
       "raw_dbpm": 3.62,
-      "rapm": 0.44,
+      "rapm": 0.45,
       "orapm": -0.42,
-      "drapm": 0.86,
+      "drapm": 0.87,
       "stint_minutes": 625.0
     },
     {
@@ -839,9 +839,9 @@
       "raw_bpm": 5.22,
       "raw_obpm": 2.68,
       "raw_dbpm": 2.54,
-      "rapm": -0.46,
-      "orapm": 1.67,
-      "drapm": -2.13,
+      "rapm": -0.49,
+      "orapm": 1.68,
+      "drapm": -2.17,
       "stint_minutes": 650.3
     },
     {
@@ -862,9 +862,9 @@
       "raw_bpm": 18.3,
       "raw_obpm": 12.9,
       "raw_dbpm": 5.4,
-      "rapm": 3.69,
+      "rapm": 3.68,
       "orapm": 2.16,
-      "drapm": 1.53,
+      "drapm": 1.52,
       "stint_minutes": 254.5
     },
     {
@@ -885,9 +885,9 @@
       "raw_bpm": 11.45,
       "raw_obpm": 6.6,
       "raw_dbpm": 4.85,
-      "rapm": -2.77,
-      "orapm": -1.16,
-      "drapm": -1.61,
+      "rapm": -2.71,
+      "orapm": -1.14,
+      "drapm": -1.57,
       "stint_minutes": 449.2
     },
     {
@@ -908,9 +908,9 @@
       "raw_bpm": 5.9,
       "raw_obpm": 1.62,
       "raw_dbpm": 4.28,
-      "rapm": -3.14,
-      "orapm": -1.62,
-      "drapm": -1.52,
+      "rapm": -3.12,
+      "orapm": -1.61,
+      "drapm": -1.51,
       "stint_minutes": 294.1
     },
     {
@@ -931,9 +931,9 @@
       "raw_bpm": 6.95,
       "raw_obpm": 3.72,
       "raw_dbpm": 3.22,
-      "rapm": 3.3,
-      "orapm": 2.72,
-      "drapm": 0.58,
+      "rapm": 3.26,
+      "orapm": 2.73,
+      "drapm": 0.53,
       "stint_minutes": 584.0
     },
     {
@@ -968,18 +968,18 @@
       "ppg": 24.4,
       "rpg": 6.4,
       "apg": 4.7,
-      "estimated_pos": 2.65,
+      "estimated_pos": 2.67,
       "estimated_role": 1.3,
-      "bpm": 1.2,
-      "obpm": 3.32,
-      "dbpm": -2.12,
-      "vorp": 1.93,
-      "raw_bpm": 14.25,
-      "raw_obpm": 10.07,
+      "bpm": 1.23,
+      "obpm": 3.34,
+      "dbpm": -2.11,
+      "vorp": 1.95,
+      "raw_bpm": 14.26,
+      "raw_obpm": 10.08,
       "raw_dbpm": 4.18,
-      "rapm": 5.07,
-      "orapm": 3.08,
-      "drapm": 1.99,
+      "rapm": 5.21,
+      "orapm": 3.06,
+      "drapm": 2.15,
       "stint_minutes": 772.0
     },
     {
@@ -1000,9 +1000,9 @@
       "raw_bpm": 4.47,
       "raw_obpm": 0.11,
       "raw_dbpm": 4.36,
-      "rapm": -1.48,
+      "rapm": -1.47,
       "orapm": -0.22,
-      "drapm": -1.26,
+      "drapm": -1.25,
       "stint_minutes": 154.2
     },
     {
@@ -1047,8 +1047,8 @@
       "raw_obpm": -1.18,
       "raw_dbpm": 2.63,
       "rapm": 2.46,
-      "orapm": 0.84,
-      "drapm": 1.62,
+      "orapm": 0.85,
+      "drapm": 1.61,
       "stint_minutes": 168.9
     },
     {
@@ -1069,9 +1069,9 @@
       "raw_bpm": 13.83,
       "raw_obpm": 10.48,
       "raw_dbpm": 3.35,
-      "rapm": -1.64,
+      "rapm": -1.65,
       "orapm": -0.08,
-      "drapm": -1.56,
+      "drapm": -1.57,
       "stint_minutes": 170.3
     },
     {
@@ -1092,9 +1092,9 @@
       "raw_bpm": 6.74,
       "raw_obpm": 3.21,
       "raw_dbpm": 3.53,
-      "rapm": -0.26,
-      "orapm": -2.61,
-      "drapm": 2.35,
+      "rapm": -0.28,
+      "orapm": -2.6,
+      "drapm": 2.32,
       "stint_minutes": 361.2
     },
     {
@@ -1161,9 +1161,9 @@
       "raw_bpm": 5.68,
       "raw_obpm": 0.77,
       "raw_dbpm": 4.91,
-      "rapm": -2.12,
+      "rapm": -2.14,
       "orapm": -3.1,
-      "drapm": 0.98,
+      "drapm": 0.96,
       "stint_minutes": 246.8
     },
     {
@@ -1184,9 +1184,9 @@
       "raw_bpm": 3.96,
       "raw_obpm": 2.61,
       "raw_dbpm": 1.35,
-      "rapm": 0.43,
-      "orapm": -0.47,
-      "drapm": 0.9,
+      "rapm": 0.41,
+      "orapm": -0.46,
+      "drapm": 0.87,
       "stint_minutes": 351.4
     },
     {
@@ -1207,9 +1207,9 @@
       "raw_bpm": 5.25,
       "raw_obpm": 2.09,
       "raw_dbpm": 3.15,
-      "rapm": -1.49,
+      "rapm": -1.52,
       "orapm": -0.72,
-      "drapm": -0.77,
+      "drapm": -0.8,
       "stint_minutes": 426.3
     },
     {
@@ -1253,9 +1253,9 @@
       "raw_bpm": 0.2,
       "raw_obpm": -2.48,
       "raw_dbpm": 2.67,
-      "rapm": -3.92,
-      "orapm": -2.94,
-      "drapm": -0.98,
+      "rapm": -3.94,
+      "orapm": -2.95,
+      "drapm": -0.99,
       "stint_minutes": 112.9
     },
     {
@@ -1269,16 +1269,16 @@
       "apg": 2.2,
       "estimated_pos": 5.0,
       "estimated_role": 2.3,
-      "bpm": -0.15,
-      "obpm": 3.1,
-      "dbpm": -3.25,
+      "bpm": -0.14,
+      "obpm": 3.11,
+      "dbpm": -3.24,
       "vorp": 0.69,
       "raw_bpm": 12.89,
       "raw_obpm": 9.85,
       "raw_dbpm": 3.04,
-      "rapm": -0.76,
-      "orapm": 1.09,
-      "drapm": -1.85,
+      "rapm": -0.66,
+      "orapm": 1.07,
+      "drapm": -1.73,
       "stint_minutes": 477.5
     },
     {
@@ -1345,9 +1345,9 @@
       "raw_bpm": 4.65,
       "raw_obpm": 2.32,
       "raw_dbpm": 2.33,
-      "rapm": 0.9,
-      "orapm": -0.34,
-      "drapm": 1.24,
+      "rapm": 0.87,
+      "orapm": -0.33,
+      "drapm": 1.2,
       "stint_minutes": 118.2
     },
     {
@@ -1368,9 +1368,9 @@
       "raw_bpm": 4.92,
       "raw_obpm": 0.51,
       "raw_dbpm": 4.41,
-      "rapm": -0.03,
+      "rapm": -0.07,
       "orapm": -1.3,
-      "drapm": 1.27,
+      "drapm": 1.23,
       "stint_minutes": 278.4
     },
     {
@@ -1392,8 +1392,8 @@
       "raw_obpm": 0.41,
       "raw_dbpm": 4.51,
       "rapm": -1.72,
-      "orapm": 0.29,
-      "drapm": -2.01,
+      "orapm": 0.3,
+      "drapm": -2.02,
       "stint_minutes": 132.9
     },
     {
@@ -1460,9 +1460,9 @@
       "raw_bpm": 8.13,
       "raw_obpm": 4.08,
       "raw_dbpm": 4.05,
-      "rapm": -1.63,
-      "orapm": 1.22,
-      "drapm": -2.85,
+      "rapm": -1.65,
+      "orapm": 1.21,
+      "drapm": -2.86,
       "stint_minutes": 153.7
     },
     {
@@ -1483,9 +1483,9 @@
       "raw_bpm": 7.47,
       "raw_obpm": 3.12,
       "raw_dbpm": 4.35,
-      "rapm": -1.05,
+      "rapm": -1.06,
       "orapm": 0.83,
-      "drapm": -1.88,
+      "drapm": -1.89,
       "stint_minutes": 29.6
     },
     {
@@ -1520,18 +1520,18 @@
       "ppg": 14.7,
       "rpg": 9.3,
       "apg": 3.5,
-      "estimated_pos": 3.6,
+      "estimated_pos": 3.62,
       "estimated_role": 2.55,
-      "bpm": -1.7,
-      "obpm": 0.66,
-      "dbpm": -2.36,
-      "vorp": 0.12,
+      "bpm": -1.68,
+      "obpm": 0.67,
+      "dbpm": -2.35,
+      "vorp": 0.13,
       "raw_bpm": 11.35,
       "raw_obpm": 7.41,
       "raw_dbpm": 3.94,
-      "rapm": -0.8,
-      "orapm": 0.63,
-      "drapm": -1.43,
+      "rapm": -0.58,
+      "orapm": 0.71,
+      "drapm": -1.29,
       "stint_minutes": 513.2
     },
     {
@@ -1552,9 +1552,9 @@
       "raw_bpm": 9.0,
       "raw_obpm": 6.72,
       "raw_dbpm": 2.28,
-      "rapm": -0.91,
-      "orapm": 0.88,
-      "drapm": -1.79,
+      "rapm": -1.0,
+      "orapm": 0.89,
+      "drapm": -1.89,
       "stint_minutes": 329.9
     },
     {
@@ -1575,9 +1575,9 @@
       "raw_bpm": 2.75,
       "raw_obpm": 0.3,
       "raw_dbpm": 2.45,
-      "rapm": -2.49,
-      "orapm": -0.32,
-      "drapm": -2.17,
+      "rapm": -2.53,
+      "orapm": -0.31,
+      "drapm": -2.22,
       "stint_minutes": 434.9
     },
     {
@@ -1598,9 +1598,9 @@
       "raw_bpm": 8.55,
       "raw_obpm": 3.32,
       "raw_dbpm": 5.23,
-      "rapm": -0.82,
+      "rapm": -0.83,
       "orapm": -0.83,
-      "drapm": 0.01,
+      "drapm": 0.0,
       "stint_minutes": 51.4
     },
     {
@@ -1759,9 +1759,9 @@
       "raw_bpm": -3.06,
       "raw_obpm": -4.66,
       "raw_dbpm": 1.6,
-      "rapm": -0.21,
+      "rapm": -0.2,
       "orapm": -0.48,
-      "drapm": 0.27,
+      "drapm": 0.28,
       "stint_minutes": 22.4
     },
     {
@@ -1782,9 +1782,9 @@
       "raw_bpm": 2.31,
       "raw_obpm": -1.44,
       "raw_dbpm": 3.75,
-      "rapm": 0.56,
+      "rapm": 0.58,
       "orapm": -0.88,
-      "drapm": 1.44,
+      "drapm": 1.46,
       "stint_minutes": 153.8
     },
     {
@@ -1828,9 +1828,9 @@
       "raw_bpm": 8.51,
       "raw_obpm": 3.93,
       "raw_dbpm": 4.57,
-      "rapm": 0.74,
+      "rapm": 0.68,
       "orapm": 0.65,
-      "drapm": 0.09,
+      "drapm": 0.03,
       "stint_minutes": 295.2
     },
     {
@@ -1874,9 +1874,9 @@
       "raw_bpm": 10.28,
       "raw_obpm": 7.47,
       "raw_dbpm": 2.81,
-      "rapm": -1.88,
-      "orapm": -1.28,
-      "drapm": -0.6,
+      "rapm": -1.85,
+      "orapm": -1.27,
+      "drapm": -0.58,
       "stint_minutes": 280.1
     },
     {
@@ -1911,14 +1911,14 @@
       "ppg": 0.0,
       "rpg": 0.0,
       "apg": 0.0,
-      "estimated_pos": 2.98,
+      "estimated_pos": 3.0,
       "estimated_role": 4.16,
-      "bpm": -20.9,
-      "obpm": -12.0,
+      "bpm": -20.88,
+      "obpm": -11.97,
       "dbpm": -8.9,
       "vorp": -0.06,
-      "raw_bpm": -7.86,
-      "raw_obpm": -5.25,
+      "raw_bpm": -7.85,
+      "raw_obpm": -5.23,
       "raw_dbpm": -2.61,
       "rapm": 0.0,
       "orapm": 0.0,
@@ -1944,8 +1944,8 @@
       "raw_obpm": -2.77,
       "raw_dbpm": 2.78,
       "rapm": -1.52,
-      "orapm": -0.31,
-      "drapm": -1.21,
+      "orapm": -0.32,
+      "drapm": -1.2,
       "stint_minutes": 36.0
     },
     {
@@ -1966,9 +1966,9 @@
       "raw_bpm": 4.0,
       "raw_obpm": 3.3,
       "raw_dbpm": 0.71,
-      "rapm": -1.56,
+      "rapm": -1.55,
       "orapm": 0.27,
-      "drapm": -1.83,
+      "drapm": -1.82,
       "stint_minutes": 45.7
     },
     {
@@ -2012,9 +2012,9 @@
       "raw_bpm": 5.95,
       "raw_obpm": 0.92,
       "raw_dbpm": 5.03,
-      "rapm": -4.13,
-      "orapm": -0.88,
-      "drapm": -3.25,
+      "rapm": -4.1,
+      "orapm": -0.87,
+      "drapm": -3.23,
       "stint_minutes": 353.5
     },
     {
@@ -2081,8 +2081,8 @@
       "raw_bpm": -1.55,
       "raw_obpm": -3.93,
       "raw_dbpm": 2.38,
-      "rapm": 0.06,
-      "orapm": -0.35,
+      "rapm": 0.05,
+      "orapm": -0.36,
       "drapm": 0.41,
       "stint_minutes": 38.4
     },
@@ -2104,9 +2104,9 @@
       "raw_bpm": -2.23,
       "raw_obpm": -4.37,
       "raw_dbpm": 2.14,
-      "rapm": -1.57,
-      "orapm": -1.02,
-      "drapm": -0.55,
+      "rapm": -1.55,
+      "orapm": -1.01,
+      "drapm": -0.54,
       "stint_minutes": 39.1
     },
     {
@@ -2127,9 +2127,9 @@
       "raw_bpm": 3.55,
       "raw_obpm": -1.2,
       "raw_dbpm": 4.75,
-      "rapm": -1.05,
+      "rapm": -1.04,
       "orapm": -0.44,
-      "drapm": -0.61,
+      "drapm": -0.6,
       "stint_minutes": 49.6
     },
     {
@@ -2150,10 +2150,33 @@
       "raw_bpm": 8.02,
       "raw_obpm": 4.02,
       "raw_dbpm": 3.99,
-      "rapm": -3.64,
+      "rapm": -3.59,
       "orapm": -3.39,
-      "drapm": -0.25,
+      "drapm": -0.2,
       "stint_minutes": 300.6
+    },
+    {
+      "player_name": "Keefe Fitrano Yoshe",
+      "team_code": "THB",
+      "games_played": 7,
+      "total_minutes": 31.1,
+      "mpg": 4.4,
+      "ppg": 1.0,
+      "rpg": 0.6,
+      "apg": 0.1,
+      "estimated_pos": 3.38,
+      "estimated_role": 4.06,
+      "bpm": -8.36,
+      "obpm": -3.91,
+      "dbpm": -4.44,
+      "vorp": -0.15,
+      "raw_bpm": 4.67,
+      "raw_obpm": 2.83,
+      "raw_dbpm": 1.84,
+      "rapm": 0.09,
+      "orapm": -0.55,
+      "drapm": 0.64,
+      "stint_minutes": 31.1
     },
     {
       "player_name": "M. Aulaz Ariezky",
@@ -2196,33 +2219,10 @@
       "raw_bpm": 5.8,
       "raw_obpm": 2.88,
       "raw_dbpm": 2.92,
-      "rapm": 0.99,
+      "rapm": 1.0,
       "orapm": 2.78,
-      "drapm": -1.79,
+      "drapm": -1.78,
       "stint_minutes": 356.8
-    },
-    {
-      "player_name": "Keefe Fitrano Yoshe",
-      "team_code": "THB",
-      "games_played": 7,
-      "total_minutes": 31.1,
-      "mpg": 4.4,
-      "ppg": 1.0,
-      "rpg": 0.6,
-      "apg": 0.1,
-      "estimated_pos": 3.36,
-      "estimated_role": 4.06,
-      "bpm": -8.38,
-      "obpm": -3.92,
-      "dbpm": -4.46,
-      "vorp": -0.16,
-      "raw_bpm": 4.67,
-      "raw_obpm": 2.83,
-      "raw_dbpm": 1.84,
-      "rapm": 0.09,
-      "orapm": -0.55,
-      "drapm": 0.64,
-      "stint_minutes": 31.1
     },
     {
       "player_name": "Matthew Bryan Maranata",
@@ -2265,9 +2265,9 @@
       "raw_bpm": 5.07,
       "raw_obpm": -0.32,
       "raw_dbpm": 5.39,
-      "rapm": -1.14,
-      "orapm": -1.8,
-      "drapm": 0.66,
+      "rapm": -1.09,
+      "orapm": -1.79,
+      "drapm": 0.7,
       "stint_minutes": 155.2
     },
     {
@@ -2288,9 +2288,9 @@
       "raw_bpm": -1.23,
       "raw_obpm": -4.08,
       "raw_dbpm": 2.86,
-      "rapm": -2.53,
+      "rapm": -2.55,
       "orapm": -2.23,
-      "drapm": -0.3,
+      "drapm": -0.32,
       "stint_minutes": 59.7
     },
     {
@@ -2311,9 +2311,9 @@
       "raw_bpm": 5.49,
       "raw_obpm": 0.97,
       "raw_dbpm": 4.52,
-      "rapm": -0.21,
-      "orapm": -1.09,
-      "drapm": 0.88,
+      "rapm": -0.18,
+      "orapm": -1.08,
+      "drapm": 0.9,
       "stint_minutes": 254.1
     },
     {
@@ -2325,17 +2325,17 @@
       "ppg": 1.7,
       "rpg": 0.5,
       "apg": 0.2,
-      "estimated_pos": 2.95,
+      "estimated_pos": 2.97,
       "estimated_role": 3.67,
-      "bpm": -5.73,
-      "obpm": -3.62,
+      "bpm": -5.71,
+      "obpm": -3.6,
       "dbpm": -2.11,
       "vorp": -0.19,
-      "raw_bpm": 7.31,
-      "raw_obpm": 3.13,
-      "raw_dbpm": 4.19,
-      "rapm": -1.8,
-      "orapm": -2.65,
+      "raw_bpm": 7.32,
+      "raw_obpm": 3.14,
+      "raw_dbpm": 4.18,
+      "rapm": -1.79,
+      "orapm": -2.64,
       "drapm": 0.85,
       "stint_minutes": 66.5
     },
@@ -2357,9 +2357,9 @@
       "raw_bpm": 4.55,
       "raw_obpm": 1.77,
       "raw_dbpm": 2.79,
-      "rapm": -0.53,
+      "rapm": -0.54,
       "orapm": 0.07,
-      "drapm": -0.6,
+      "drapm": -0.61,
       "stint_minutes": 126.9
     },
     {
@@ -2380,9 +2380,9 @@
       "raw_bpm": 0.76,
       "raw_obpm": -0.78,
       "raw_dbpm": 1.55,
-      "rapm": -2.13,
+      "rapm": -2.18,
       "orapm": -1.56,
-      "drapm": -0.57,
+      "drapm": -0.62,
       "stint_minutes": 151.2
     },
     {
@@ -2449,8 +2449,8 @@
       "raw_bpm": -1.13,
       "raw_obpm": -3.1,
       "raw_dbpm": 1.97,
-      "rapm": -0.96,
-      "orapm": 0.17,
+      "rapm": -0.97,
+      "orapm": 0.16,
       "drapm": -1.13,
       "stint_minutes": 18.8
     },
@@ -2465,16 +2465,16 @@
       "apg": 0.4,
       "estimated_pos": 5.0,
       "estimated_role": 3.85,
-      "bpm": -3.32,
+      "bpm": -3.3,
       "obpm": -0.83,
-      "dbpm": -2.49,
+      "dbpm": -2.48,
       "vorp": -0.25,
       "raw_bpm": 9.72,
       "raw_obpm": 5.91,
       "raw_dbpm": 3.81,
-      "rapm": 1.63,
-      "orapm": 0.27,
-      "drapm": 1.36,
+      "rapm": 1.55,
+      "orapm": 0.17,
+      "drapm": 1.38,
       "stint_minutes": 243.4
     },
     {
@@ -2495,9 +2495,9 @@
       "raw_bpm": 2.65,
       "raw_obpm": 0.58,
       "raw_dbpm": 2.08,
-      "rapm": 0.04,
+      "rapm": 0.03,
       "orapm": -0.33,
-      "drapm": 0.37,
+      "drapm": 0.36,
       "stint_minutes": 83.6
     },
     {
@@ -2541,9 +2541,9 @@
       "raw_bpm": 0.23,
       "raw_obpm": -0.66,
       "raw_dbpm": 0.9,
-      "rapm": -1.65,
+      "rapm": -1.64,
       "orapm": -1.34,
-      "drapm": -0.31,
+      "drapm": -0.3,
       "stint_minutes": 50.6
     },
     {
@@ -2587,9 +2587,9 @@
       "raw_bpm": 14.8,
       "raw_obpm": 11.68,
       "raw_dbpm": 3.12,
-      "rapm": 0.72,
-      "orapm": -0.01,
-      "drapm": 0.73,
+      "rapm": 0.71,
+      "orapm": -0.0,
+      "drapm": 0.71,
       "stint_minutes": 720.5
     },
     {
@@ -2633,9 +2633,9 @@
       "raw_bpm": 6.81,
       "raw_obpm": 4.8,
       "raw_dbpm": 2.01,
-      "rapm": -0.9,
+      "rapm": -0.94,
       "orapm": -0.77,
-      "drapm": -0.13,
+      "drapm": -0.17,
       "stint_minutes": 203.0
     },
     {
@@ -2647,18 +2647,18 @@
       "ppg": 16.4,
       "rpg": 8.0,
       "apg": 4.6,
-      "estimated_pos": 2.95,
+      "estimated_pos": 2.97,
       "estimated_role": 2.3,
-      "bpm": -3.63,
-      "obpm": -1.87,
-      "dbpm": -1.77,
+      "bpm": -3.6,
+      "obpm": -1.84,
+      "dbpm": -1.76,
       "vorp": -0.35,
-      "raw_bpm": 9.41,
-      "raw_obpm": 4.88,
+      "raw_bpm": 9.43,
+      "raw_obpm": 4.9,
       "raw_dbpm": 4.53,
-      "rapm": 1.51,
-      "orapm": 0.64,
-      "drapm": 0.87,
+      "rapm": 1.54,
+      "orapm": 0.62,
+      "drapm": 0.92,
       "stint_minutes": 278.0
     },
     {
@@ -2679,9 +2679,9 @@
       "raw_bpm": 2.72,
       "raw_obpm": -0.52,
       "raw_dbpm": 3.24,
-      "rapm": -1.02,
-      "orapm": -2.67,
-      "drapm": 1.65,
+      "rapm": -0.97,
+      "orapm": -2.66,
+      "drapm": 1.69,
       "stint_minutes": 262.4
     },
     {
@@ -2702,8 +2702,8 @@
       "raw_bpm": 1.13,
       "raw_obpm": -0.94,
       "raw_dbpm": 2.07,
-      "rapm": 0.09,
-      "orapm": -1.1,
+      "rapm": 0.1,
+      "orapm": -1.09,
       "drapm": 1.19,
       "stint_minutes": 37.0
     },
@@ -2725,9 +2725,9 @@
       "raw_bpm": -2.97,
       "raw_obpm": -3.9,
       "raw_dbpm": 0.94,
-      "rapm": -0.95,
-      "orapm": -0.29,
-      "drapm": -0.66,
+      "rapm": -0.9,
+      "orapm": -0.28,
+      "drapm": -0.62,
       "stint_minutes": 58.0
     },
     {
@@ -2748,9 +2748,9 @@
       "raw_bpm": 8.49,
       "raw_obpm": 5.67,
       "raw_dbpm": 2.82,
-      "rapm": -2.98,
+      "rapm": -2.95,
       "orapm": -0.89,
-      "drapm": -2.09,
+      "drapm": -2.06,
       "stint_minutes": 271.7
     },
     {
@@ -2771,8 +2771,8 @@
       "raw_bpm": 0.62,
       "raw_obpm": -4.85,
       "raw_dbpm": 5.47,
-      "rapm": -0.12,
-      "orapm": -0.22,
+      "rapm": -0.11,
+      "orapm": -0.21,
       "drapm": 0.1,
       "stint_minutes": 37.3
     },
@@ -2794,9 +2794,9 @@
       "raw_bpm": 7.11,
       "raw_obpm": 3.3,
       "raw_dbpm": 3.8,
-      "rapm": 0.48,
-      "orapm": -2.32,
-      "drapm": 2.8,
+      "rapm": 0.56,
+      "orapm": -2.31,
+      "drapm": 2.87,
       "stint_minutes": 296.9
     },
     {
@@ -2817,9 +2817,9 @@
       "raw_bpm": -1.77,
       "raw_obpm": -4.44,
       "raw_dbpm": 2.67,
-      "rapm": -0.72,
+      "rapm": -0.73,
       "orapm": -1.37,
-      "drapm": 0.65,
+      "drapm": 0.64,
       "stint_minutes": 24.6
     },
     {
@@ -2841,8 +2841,8 @@
       "raw_obpm": 3.36,
       "raw_dbpm": 3.52,
       "rapm": -1.45,
-      "orapm": -0.99,
-      "drapm": -0.46,
+      "orapm": -0.98,
+      "drapm": -0.47,
       "stint_minutes": 160.1
     },
     {
@@ -2863,9 +2863,9 @@
       "raw_bpm": 5.85,
       "raw_obpm": 0.76,
       "raw_dbpm": 5.09,
-      "rapm": 0.45,
+      "rapm": 0.44,
       "orapm": 0.96,
-      "drapm": -0.51,
+      "drapm": -0.52,
       "stint_minutes": 230.0
     },
     {
@@ -2909,33 +2909,10 @@
       "raw_bpm": 3.16,
       "raw_obpm": -0.17,
       "raw_dbpm": 3.33,
-      "rapm": -0.58,
+      "rapm": -0.56,
       "orapm": -1.26,
-      "drapm": 0.68,
+      "drapm": 0.7,
       "stint_minutes": 57.2
-    },
-    {
-      "player_name": "Yesaya Alessandro Saudale",
-      "team_code": "THB",
-      "games_played": 12,
-      "total_minutes": 377.0,
-      "mpg": 31.4,
-      "ppg": 9.6,
-      "rpg": 5.2,
-      "apg": 5.8,
-      "estimated_pos": 1.6,
-      "estimated_role": 2.42,
-      "bpm": -3.85,
-      "obpm": -4.15,
-      "dbpm": 0.3,
-      "vorp": -0.55,
-      "raw_bpm": 9.19,
-      "raw_obpm": 2.59,
-      "raw_dbpm": 6.6,
-      "rapm": 1.88,
-      "orapm": 3.04,
-      "drapm": -1.16,
-      "stint_minutes": 377.0
     },
     {
       "player_name": "Mohammed Aymane Garudi Arip",
@@ -2946,17 +2923,17 @@
       "ppg": 1.3,
       "rpg": 1.5,
       "apg": 0.6,
-      "estimated_pos": 2.83,
+      "estimated_pos": 2.85,
       "estimated_role": 4.78,
-      "bpm": -6.61,
-      "obpm": -5.95,
+      "bpm": -6.59,
+      "obpm": -5.92,
       "dbpm": -0.66,
       "vorp": -0.63,
       "raw_bpm": 6.44,
-      "raw_obpm": 0.8,
-      "raw_dbpm": 5.63,
-      "rapm": -2.88,
-      "orapm": -2.32,
+      "raw_obpm": 0.82,
+      "raw_dbpm": 5.62,
+      "rapm": -2.83,
+      "orapm": -2.27,
       "drapm": -0.56,
       "stint_minutes": 175.0
     },
@@ -2978,9 +2955,9 @@
       "raw_bpm": 12.82,
       "raw_obpm": 7.46,
       "raw_dbpm": 5.36,
-      "rapm": 0.53,
-      "orapm": -0.94,
-      "drapm": 1.47,
+      "rapm": 0.51,
+      "orapm": -0.95,
+      "drapm": 1.46,
       "stint_minutes": 77.2
     },
     {
@@ -3001,8 +2978,8 @@
       "raw_bpm": 6.95,
       "raw_obpm": 1.88,
       "raw_dbpm": 5.07,
-      "rapm": -2.63,
-      "orapm": -1.86,
+      "rapm": -2.62,
+      "orapm": -1.85,
       "drapm": -0.77,
       "stint_minutes": 186.4
     },
@@ -3015,17 +2992,17 @@
       "ppg": 0.7,
       "rpg": 0.5,
       "apg": 0.1,
-      "estimated_pos": 2.4,
+      "estimated_pos": 2.42,
       "estimated_role": 4.83,
-      "bpm": -22.93,
-      "obpm": -14.77,
-      "dbpm": -8.16,
+      "bpm": -22.91,
+      "obpm": -14.76,
+      "dbpm": -8.15,
       "vorp": -0.75,
-      "raw_bpm": -9.89,
-      "raw_obpm": -8.03,
-      "raw_dbpm": -1.86,
-      "rapm": -2.02,
-      "orapm": -1.35,
+      "raw_bpm": -9.88,
+      "raw_obpm": -8.02,
+      "raw_dbpm": -1.87,
+      "rapm": -2.03,
+      "orapm": -1.36,
       "drapm": -0.67,
       "stint_minutes": 46.1
     },
@@ -3047,9 +3024,9 @@
       "raw_bpm": -4.68,
       "raw_obpm": -6.42,
       "raw_dbpm": 1.74,
-      "rapm": -2.81,
+      "rapm": -2.8,
       "orapm": -3.79,
-      "drapm": 0.98,
+      "drapm": 0.99,
       "stint_minutes": 59.2
     },
     {
@@ -3070,8 +3047,8 @@
       "raw_bpm": 4.07,
       "raw_obpm": -0.53,
       "raw_dbpm": 4.6,
-      "rapm": -2.8,
-      "orapm": -2.03,
+      "rapm": -2.79,
+      "orapm": -2.02,
       "drapm": -0.77,
       "stint_minutes": 86.6
     },
@@ -3139,9 +3116,9 @@
       "raw_bpm": 2.25,
       "raw_obpm": -0.28,
       "raw_dbpm": 2.53,
-      "rapm": -1.51,
+      "rapm": -1.52,
       "orapm": -3.71,
-      "drapm": 2.2,
+      "drapm": 2.19,
       "stint_minutes": 117.0
     },
     {
@@ -3162,9 +3139,9 @@
       "raw_bpm": 3.5,
       "raw_obpm": 0.47,
       "raw_dbpm": 3.04,
-      "rapm": -1.6,
+      "rapm": -1.61,
       "orapm": -0.87,
-      "drapm": -0.73,
+      "drapm": -0.74,
       "stint_minutes": 74.1
     },
     {
@@ -3191,29 +3168,6 @@
       "stint_minutes": 87.4
     },
     {
-      "player_name": "Yesaya A. Saudale",
-      "team_code": "THB",
-      "games_played": 6,
-      "total_minutes": 168.1,
-      "mpg": 28.0,
-      "ppg": 4.3,
-      "rpg": 5.3,
-      "apg": 6.5,
-      "estimated_pos": 1.67,
-      "estimated_role": 3.14,
-      "bpm": -8.85,
-      "obpm": -7.9,
-      "dbpm": -0.94,
-      "vorp": -0.9,
-      "raw_bpm": 4.2,
-      "raw_obpm": -1.16,
-      "raw_dbpm": 5.35,
-      "rapm": -2.16,
-      "orapm": -1.11,
-      "drapm": -1.05,
-      "stint_minutes": 168.2
-    },
-    {
       "player_name": "A. A. Gede Agung Bagus Paramesvara",
       "team_code": "THB",
       "games_played": 20,
@@ -3222,18 +3176,18 @@
       "ppg": 1.6,
       "rpg": 1.3,
       "apg": 0.2,
-      "estimated_pos": 3.61,
+      "estimated_pos": 3.63,
       "estimated_role": 4.88,
-      "bpm": -9.23,
+      "bpm": -9.22,
       "obpm": -5.44,
-      "dbpm": -3.79,
+      "dbpm": -3.78,
       "vorp": -0.9,
       "raw_bpm": 3.81,
       "raw_obpm": 1.3,
       "raw_dbpm": 2.51,
-      "rapm": -0.32,
-      "orapm": -1.41,
-      "drapm": 1.09,
+      "rapm": -0.31,
+      "orapm": -1.44,
+      "drapm": 1.13,
       "stint_minutes": 159.8
     },
     {
@@ -3277,9 +3231,9 @@
       "raw_bpm": 3.12,
       "raw_obpm": -0.52,
       "raw_dbpm": 3.64,
-      "rapm": -2.85,
-      "orapm": -1.18,
-      "drapm": -1.67,
+      "rapm": -2.86,
+      "orapm": -1.17,
+      "drapm": -1.69,
       "stint_minutes": 111.0
     },
     {
@@ -3291,18 +3245,18 @@
       "ppg": 4.0,
       "rpg": 0.7,
       "apg": 0.2,
-      "estimated_pos": 2.33,
+      "estimated_pos": 2.35,
       "estimated_role": 4.28,
-      "bpm": -7.13,
-      "obpm": -4.0,
+      "bpm": -7.11,
+      "obpm": -3.97,
       "dbpm": -3.14,
-      "vorp": -1.15,
-      "raw_bpm": 5.91,
-      "raw_obpm": 2.75,
-      "raw_dbpm": 3.16,
-      "rapm": -0.38,
-      "orapm": -3.49,
-      "drapm": 3.11,
+      "vorp": -1.14,
+      "raw_bpm": 5.92,
+      "raw_obpm": 2.77,
+      "raw_dbpm": 3.15,
+      "rapm": -0.45,
+      "orapm": -3.59,
+      "drapm": 3.14,
       "stint_minutes": 285.8
     },
     {
@@ -3324,8 +3278,8 @@
       "raw_obpm": -0.24,
       "raw_dbpm": 2.87,
       "rapm": 1.46,
-      "orapm": 0.06,
-      "drapm": 1.4,
+      "orapm": 0.07,
+      "drapm": 1.39,
       "stint_minutes": 151.2
     },
     {
@@ -3346,8 +3300,8 @@
       "raw_bpm": 11.04,
       "raw_obpm": 7.35,
       "raw_dbpm": 3.69,
-      "rapm": 1.48,
-      "orapm": 0.26,
+      "rapm": 1.5,
+      "orapm": 0.28,
       "drapm": 1.22,
       "stint_minutes": 381.8
     },
@@ -3369,9 +3323,9 @@
       "raw_bpm": 1.88,
       "raw_obpm": 0.12,
       "raw_dbpm": 1.76,
-      "rapm": -1.49,
-      "orapm": -2.04,
-      "drapm": 0.55,
+      "rapm": -1.54,
+      "orapm": -2.03,
+      "drapm": 0.49,
       "stint_minutes": 123.0
     },
     {
@@ -3383,19 +3337,42 @@
       "ppg": 3.9,
       "rpg": 1.6,
       "apg": 1.1,
-      "estimated_pos": 2.6,
+      "estimated_pos": 2.62,
       "estimated_role": 4.17,
-      "bpm": -7.03,
-      "obpm": -4.69,
+      "bpm": -7.0,
+      "obpm": -4.67,
       "dbpm": -2.33,
-      "vorp": -1.37,
-      "raw_bpm": 6.02,
-      "raw_obpm": 2.05,
+      "vorp": -1.36,
+      "raw_bpm": 6.03,
+      "raw_obpm": 2.07,
       "raw_dbpm": 3.96,
-      "rapm": -1.42,
-      "orapm": -0.3,
-      "drapm": -1.12,
+      "rapm": -1.43,
+      "orapm": -0.35,
+      "drapm": -1.08,
       "stint_minutes": 349.2
+    },
+    {
+      "player_name": "Yesaya Alessandro Saudale",
+      "team_code": "THB",
+      "games_played": 18,
+      "total_minutes": 545.1,
+      "mpg": 30.3,
+      "ppg": 7.8,
+      "rpg": 5.3,
+      "apg": 6.0,
+      "estimated_pos": 1.52,
+      "estimated_role": 2.64,
+      "bpm": -5.57,
+      "obpm": -5.44,
+      "dbpm": -0.13,
+      "vorp": -1.52,
+      "raw_bpm": 7.46,
+      "raw_obpm": 1.3,
+      "raw_dbpm": 6.16,
+      "rapm": -0.01,
+      "orapm": 1.85,
+      "drapm": -1.86,
+      "stint_minutes": 545.2
     },
     {
       "player_name": "Mas Kahono Alif Bintang",
@@ -3415,9 +3392,9 @@
       "raw_bpm": 2.88,
       "raw_obpm": -1.68,
       "raw_dbpm": 4.56,
-      "rapm": -0.11,
+      "rapm": -0.1,
       "orapm": -0.75,
-      "drapm": 0.64,
+      "drapm": 0.65,
       "stint_minutes": 72.6
     },
     {
@@ -3438,9 +3415,9 @@
       "raw_bpm": 8.73,
       "raw_obpm": 4.31,
       "raw_dbpm": 4.42,
-      "rapm": 0.6,
+      "rapm": 0.63,
       "orapm": -0.34,
-      "drapm": 0.94,
+      "drapm": 0.97,
       "stint_minutes": 147.7
     },
     {
@@ -3452,17 +3429,17 @@
       "ppg": 2.9,
       "rpg": 0.9,
       "apg": 1.1,
-      "estimated_pos": 2.13,
+      "estimated_pos": 2.15,
       "estimated_role": 4.09,
-      "bpm": -11.88,
-      "obpm": -7.6,
-      "dbpm": -4.28,
+      "bpm": -11.85,
+      "obpm": -7.58,
+      "dbpm": -4.27,
       "vorp": -1.85,
-      "raw_bpm": 1.16,
-      "raw_obpm": -0.85,
+      "raw_bpm": 1.18,
+      "raw_obpm": -0.84,
       "raw_dbpm": 2.01,
-      "rapm": -2.9,
-      "orapm": -1.7,
+      "rapm": -2.83,
+      "orapm": -1.63,
       "drapm": -1.2,
       "stint_minutes": 240.0
     },
@@ -3484,9 +3461,9 @@
       "raw_bpm": 2.14,
       "raw_obpm": 0.28,
       "raw_dbpm": 1.86,
-      "rapm": -1.43,
+      "rapm": -1.45,
       "orapm": -0.1,
-      "drapm": -1.33,
+      "drapm": -1.35,
       "stint_minutes": 91.3
     },
     {
@@ -3507,9 +3484,9 @@
       "raw_bpm": 0.47,
       "raw_obpm": -2.18,
       "raw_dbpm": 2.65,
-      "rapm": 2.6,
+      "rapm": 2.61,
       "orapm": 0.66,
-      "drapm": 1.94,
+      "drapm": 1.95,
       "stint_minutes": 196.0
     },
     {
@@ -3521,18 +3498,18 @@
       "ppg": 1.1,
       "rpg": 1.1,
       "apg": 1.3,
-      "estimated_pos": 1.93,
+      "estimated_pos": 1.95,
       "estimated_role": 4.15,
-      "bpm": -14.18,
-      "obpm": -9.32,
-      "dbpm": -4.87,
-      "vorp": -2.03,
-      "raw_bpm": -1.14,
-      "raw_obpm": -2.57,
-      "raw_dbpm": 1.43,
+      "bpm": -14.15,
+      "obpm": -9.3,
+      "dbpm": -4.85,
+      "vorp": -2.02,
+      "raw_bpm": -1.12,
+      "raw_obpm": -2.56,
+      "raw_dbpm": 1.44,
       "rapm": -2.96,
-      "orapm": -2.98,
-      "drapm": 0.02,
+      "orapm": -2.91,
+      "drapm": -0.05,
       "stint_minutes": 213.1
     },
     {
@@ -3553,9 +3530,9 @@
       "raw_bpm": 6.82,
       "raw_obpm": 3.37,
       "raw_dbpm": 3.45,
-      "rapm": 4.69,
+      "rapm": 4.7,
       "orapm": 3.93,
-      "drapm": 0.76,
+      "drapm": 0.77,
       "stint_minutes": 338.3
     },
     {
@@ -3576,9 +3553,9 @@
       "raw_bpm": -1.06,
       "raw_obpm": -3.42,
       "raw_dbpm": 2.36,
-      "rapm": -1.09,
+      "rapm": -1.1,
       "orapm": -1.51,
-      "drapm": 0.42,
+      "drapm": 0.41,
       "stint_minutes": 123.8
     },
     {
@@ -3599,9 +3576,9 @@
       "raw_bpm": 9.7,
       "raw_obpm": 4.88,
       "raw_dbpm": 4.81,
-      "rapm": 0.52,
-      "orapm": -0.19,
-      "drapm": 0.71,
+      "rapm": 0.49,
+      "orapm": -0.17,
+      "drapm": 0.66,
       "stint_minutes": 568.8
     },
     {
@@ -3623,8 +3600,8 @@
       "raw_obpm": 4.95,
       "raw_dbpm": 1.5,
       "rapm": -0.77,
-      "orapm": -0.8,
-      "drapm": 0.03,
+      "orapm": -0.79,
+      "drapm": 0.02,
       "stint_minutes": 184.0
     },
     {
@@ -3646,8 +3623,8 @@
       "raw_obpm": 2.27,
       "raw_dbpm": 3.32,
       "rapm": 1.14,
-      "orapm": 0.71,
-      "drapm": 0.43,
+      "orapm": 0.72,
+      "drapm": 0.42,
       "stint_minutes": 548.4
     },
     {
@@ -3669,8 +3646,8 @@
       "raw_obpm": 2.46,
       "raw_dbpm": 5.68,
       "rapm": -1.48,
-      "orapm": -2.86,
-      "drapm": 1.38,
+      "orapm": -2.85,
+      "drapm": 1.37,
       "stint_minutes": 158.4
     },
     {
@@ -3691,9 +3668,9 @@
       "raw_bpm": 3.17,
       "raw_obpm": 1.86,
       "raw_dbpm": 1.31,
-      "rapm": -0.81,
+      "rapm": -0.86,
       "orapm": -1.61,
-      "drapm": 0.8,
+      "drapm": 0.75,
       "stint_minutes": 267.3
     },
     {
@@ -3715,8 +3692,8 @@
       "raw_obpm": -0.77,
       "raw_dbpm": 2.61,
       "rapm": -2.74,
-      "orapm": -1.79,
-      "drapm": -0.95,
+      "orapm": -1.77,
+      "drapm": -0.97,
       "stint_minutes": 463.2
     },
     {
@@ -3737,9 +3714,9 @@
       "raw_bpm": 4.04,
       "raw_obpm": 0.73,
       "raw_dbpm": 3.31,
-      "rapm": -1.66,
-      "orapm": 0.09,
-      "drapm": -1.75,
+      "rapm": -1.7,
+      "orapm": 0.08,
+      "drapm": -1.78,
       "stint_minutes": 301.8
     },
     {
@@ -3760,9 +3737,9 @@
       "raw_bpm": 4.77,
       "raw_obpm": 2.43,
       "raw_dbpm": 2.34,
-      "rapm": -0.66,
-      "orapm": -1.88,
-      "drapm": 1.22,
+      "rapm": -0.61,
+      "orapm": -1.87,
+      "drapm": 1.26,
       "stint_minutes": 202.8
     },
     {
@@ -3783,8 +3760,8 @@
       "raw_bpm": 4.14,
       "raw_obpm": 2.21,
       "raw_dbpm": 1.93,
-      "rapm": 1.82,
-      "orapm": -0.06,
+      "rapm": 1.83,
+      "orapm": -0.05,
       "drapm": 1.88,
       "stint_minutes": 466.1
     },
@@ -3806,9 +3783,9 @@
       "raw_bpm": 1.16,
       "raw_obpm": -1.09,
       "raw_dbpm": 2.25,
-      "rapm": -2.56,
+      "rapm": -2.57,
       "orapm": -3.08,
-      "drapm": 0.52,
+      "drapm": 0.51,
       "stint_minutes": 143.0
     },
     {
@@ -3829,9 +3806,9 @@
       "raw_bpm": -0.53,
       "raw_obpm": -2.27,
       "raw_dbpm": 1.75,
-      "rapm": -1.6,
+      "rapm": -1.62,
       "orapm": -2.58,
-      "drapm": 0.98,
+      "drapm": 0.96,
       "stint_minutes": 143.3
     },
     {
@@ -3852,9 +3829,9 @@
       "raw_bpm": 18.42,
       "raw_obpm": 13.12,
       "raw_dbpm": 5.3,
-      "rapm": 1.58,
-      "orapm": -1.57,
-      "drapm": 3.15,
+      "rapm": 1.6,
+      "orapm": -1.56,
+      "drapm": 3.16,
       "stint_minutes": 786.3
     },
     {
@@ -3898,9 +3875,9 @@
       "raw_bpm": 7.04,
       "raw_obpm": 3.57,
       "raw_dbpm": 3.48,
-      "rapm": 2.2,
-      "orapm": -1.05,
-      "drapm": 3.25,
+      "rapm": 2.17,
+      "orapm": -1.06,
+      "drapm": 3.23,
       "stint_minutes": 281.3
     },
     {
@@ -3921,9 +3898,9 @@
       "raw_bpm": 5.16,
       "raw_obpm": 1.36,
       "raw_dbpm": 3.8,
-      "rapm": 0.59,
+      "rapm": 0.6,
       "orapm": -0.58,
-      "drapm": 1.17,
+      "drapm": 1.18,
       "stint_minutes": 258.9
     },
     {
@@ -3944,9 +3921,9 @@
       "raw_bpm": 0.49,
       "raw_obpm": -1.64,
       "raw_dbpm": 2.12,
-      "rapm": -0.48,
-      "orapm": -2.07,
-      "drapm": 1.59,
+      "rapm": -0.46,
+      "orapm": -2.06,
+      "drapm": 1.6,
       "stint_minutes": 324.1
     },
     {
@@ -3967,9 +3944,9 @@
       "raw_bpm": 9.42,
       "raw_obpm": 5.31,
       "raw_dbpm": 4.11,
-      "rapm": 0.98,
+      "rapm": 1.0,
       "orapm": 1.71,
-      "drapm": -0.73,
+      "drapm": -0.71,
       "stint_minutes": 373.0
     },
     {
@@ -3990,9 +3967,9 @@
       "raw_bpm": 10.19,
       "raw_obpm": 6.65,
       "raw_dbpm": 3.54,
-      "rapm": 3.36,
+      "rapm": 3.38,
       "orapm": 2.98,
-      "drapm": 0.38,
+      "drapm": 0.4,
       "stint_minutes": 395.0
     },
     {
@@ -4013,9 +3990,9 @@
       "raw_bpm": 10.46,
       "raw_obpm": 6.12,
       "raw_dbpm": 4.35,
-      "rapm": -1.19,
+      "rapm": -1.13,
       "orapm": -1.21,
-      "drapm": 0.02,
+      "drapm": 0.08,
       "stint_minutes": 338.6
     },
     {
@@ -4036,9 +4013,9 @@
       "raw_bpm": 5.27,
       "raw_obpm": 3.38,
       "raw_dbpm": 1.89,
-      "rapm": -0.33,
+      "rapm": -0.31,
       "orapm": -1.26,
-      "drapm": 0.93,
+      "drapm": 0.95,
       "stint_minutes": 267.4
     },
     {
@@ -4059,9 +4036,9 @@
       "raw_bpm": 5.21,
       "raw_obpm": 0.76,
       "raw_dbpm": 4.45,
-      "rapm": 1.84,
-      "orapm": -0.13,
-      "drapm": 1.97,
+      "rapm": 1.87,
+      "orapm": -0.12,
+      "drapm": 1.99,
       "stint_minutes": 432.8
     },
     {
@@ -4082,9 +4059,9 @@
       "raw_bpm": 3.21,
       "raw_obpm": 1.11,
       "raw_dbpm": 2.1,
-      "rapm": -1.94,
-      "orapm": -4.09,
-      "drapm": 2.15,
+      "rapm": -1.98,
+      "orapm": -4.08,
+      "drapm": 2.1,
       "stint_minutes": 338.3
     },
     {
@@ -4105,9 +4082,9 @@
       "raw_bpm": 3.62,
       "raw_obpm": -0.14,
       "raw_dbpm": 3.76,
-      "rapm": -2.93,
+      "rapm": -2.94,
       "orapm": -1.9,
-      "drapm": -1.03,
+      "drapm": -1.04,
       "stint_minutes": 351.3
     },
     {
@@ -4128,9 +4105,9 @@
       "raw_bpm": 6.43,
       "raw_obpm": 3.25,
       "raw_dbpm": 3.18,
-      "rapm": 1.78,
-      "orapm": -0.01,
-      "drapm": 1.79,
+      "rapm": 1.8,
+      "orapm": -0.0,
+      "drapm": 1.8,
       "stint_minutes": 579.5
     },
     {
@@ -4151,9 +4128,9 @@
       "raw_bpm": 13.76,
       "raw_obpm": 10.46,
       "raw_dbpm": 3.3,
-      "rapm": -0.62,
+      "rapm": -0.65,
       "orapm": -1.67,
-      "drapm": 1.05,
+      "drapm": 1.02,
       "stint_minutes": 697.4
     },
     {
@@ -4174,9 +4151,9 @@
       "raw_bpm": 12.81,
       "raw_obpm": 8.98,
       "raw_dbpm": 3.83,
-      "rapm": 0.21,
-      "orapm": -1.82,
-      "drapm": 2.03,
+      "rapm": 0.19,
+      "orapm": -1.81,
+      "drapm": 2.0,
       "stint_minutes": 684.2
     },
     {
@@ -4197,9 +4174,9 @@
       "raw_bpm": 4.21,
       "raw_obpm": 1.38,
       "raw_dbpm": 2.83,
-      "rapm": -4.22,
-      "orapm": -4.47,
-      "drapm": 0.25,
+      "rapm": -4.25,
+      "orapm": -4.46,
+      "drapm": 0.21,
       "stint_minutes": 530.4
     }
   ]

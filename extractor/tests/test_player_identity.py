@@ -24,6 +24,21 @@ class PlayerIdentityConfigTest(unittest.TestCase):
             config.category_for_name("Darnell D. Cowart Junior"),
             "import",
         )
+        for name in (
+            "Yesaya A. Saudale",
+            "Yesaya Alessandro M J Saudale",
+            "Yesaya Alessandro Michael Joseph Saudale",
+            "Yesaya Alessandro Saudale",
+        ):
+            self.assertEqual(
+                config.canonical_name(name),
+                "yesaya alessandro saudale",
+            )
+            self.assertEqual(
+                config.display_name_for(name),
+                "Yesaya Alessandro Saudale",
+            )
+            self.assertEqual(config.category_for_name(name), "local")
 
     def test_rejects_conflicting_or_invalid_aliases(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
